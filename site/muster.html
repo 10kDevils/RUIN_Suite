@@ -78,7 +78,7 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 .pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);text-decoration:none;color:var(--gold2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
 .pn a:hover{background:rgba(255,255,255,.05)}
 @media (max-width:820px){.hero .wrap,.shares{grid-template-columns:1fr}}
-/* RUIN window mock (Core 0.2.0): Blizzard portrait frame, themed page header, tabs along the bottom */
+/* RUIN window mock: Blizzard portrait frame, themed page header, tabs along the bottom */
 .wow{--th:#2f5bd3;position:relative;box-sizing:border-box;margin:30px 4px 50px 26px;padding:28px 7px 7px;background:linear-gradient(#26241f,#181714);border:3px solid #57524b;border-radius:6px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #34312c,0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);font-family:'Alegreya Sans',Optima,'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.45;color:#e8e2d6;text-align:left;min-width:600px}
 .wow-por{position:absolute;left:-26px;top:-26px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 32%,color-mix(in srgb,var(--th) 70%,#fff 10%),color-mix(in srgb,var(--th) 55%,#000) 72%);border:3px solid #c9a24a;box-shadow:0 0 0 2px #000,0 5px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:3}
 .wow-por svg{width:34px;height:34px}
@@ -148,7 +148,7 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 .wow-subs span{font-size:13px;font-weight:700;color:#ffd100;padding:4px 14px 5px;background:color-mix(in srgb,var(--th) 9%,transparent)}
 .wow-subs span.on{color:#fff;background:color-mix(in srgb,var(--th) 38%,transparent);box-shadow:inset 0 -2px 0 #ffd100}
 
-/* 0.3.7: the RUIN Gaming Companion App look (from the RUIN Companion brief) */
+/* the RUIN Gaming Companion App look */
 .brand .bt{display:flex;flex-direction:column;line-height:1}
 .brand small{display:block;font-family:'Alegreya Sans',Optima,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .wow{background:#070b13;border:1px solid #2a4466;border-radius:3px;box-shadow:0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);padding:84px 8px 8px;margin:10px 0 20px;color:#e9edf4}
@@ -224,10 +224,6 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 <h1 class="h1">Muster</h1>
 <p class="lede">Raid nights, PvP pushes and leveling groups for the whole org. Officers (and the ranks they allow) post, members sign up by role, and nobody forgets when it starts.</p>
 <div class="chips">
-<span class="chip">Version 0.9.0</span>
-<span class="chip">/muster</span>
-<span class="chip">/muster rally</span>
-<span class="chip">/muster spot</span>
 <span class="chip">Needs RUIN Core</span>
 </div>
 </div>
@@ -248,7 +244,6 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 </div>
 </div>
 </section>
-
 <section class="sec">
 <div class="wrap">
 <p class="label">How it plays</p>
@@ -262,30 +257,6 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 </div>
 </div>
 </section>
-
-<section class="sec">
-<div class="wrap">
-<p class="label">New in 0.4.1</p>
-<h2 class="h2">Know the enemy, plan the operation, keep the loot straight</h2>
-<p class="intro">Since 0.4.2 Muster has five tabs: Events, Plan (Groups and Squads), Loot (Reserves and Drops), Wanted (Most Wanted and Bounties) and Sightings. World boss and buff timers moved to Finder.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Automatic Most Wanted</h3><p style="margin:0;color:var(--muted)">When an enemy player kills a RUIN member, the org learns who, from the game's death recap. The Wanted tab ranks this week's killers of RUIN members; officers post a bounty from a row, and a Most Wanted player near you raises a warning.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Slayers</h3><p style="margin:0;color:var(--muted)">RUIN members' honorable kills count on the Slayers list, and killing someone on the Most Wanted list is announced.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">War Room</h3><p style="margin:0;color:var(--muted)">Plan any event as an operation: squads with a leader and an objective, Auto squads from the sign-ups, and an after-action report. Everyone signed up sees their orders, and the reminder names their squad.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Loot notes</h3><p style="margin:0;color:var(--muted)">Who got what: main spec, off spec, bank or disenchant, points and a note. Drops your group loots are a click away, members say which drop they hope for, and everyone sees each player's loot this season.</p></div></div>
-</div>
-</section>
-
-<section class="sec alt" id="rally">
-<div class="wrap">
-<p class="label">New in 0.3.3</p>
-<h2 class="h2">Rallies and bounties</h2>
-<p class="intro">Meeting places for the org, and bounties confirmed by a witness.</p>
-<div class="flow">
-<div class="fstep"><span class="n">1</span><h3>Call a rally</h3><p>Tick Rally here when you post an event, or type /muster rally where you stand. Everyone gets an alert and a pin on the world map and minimap.</p></div>
-<div class="fstep"><span class="n">2</span><h3>Know when it's contested</h3><p>When a sighting reports enemies within about 300 yards, the rally is marked CONTESTED for ten minutes and the org is told.</p></div>
-<div class="fstep"><span class="n">3</span><h3>Post a bounty</h3><p>Officers put a price on a rival guild or player. It reaches every RUIN member and lasts a week.</p></div>
-<div class="fstep"><span class="n">4</span><h3>Claim with a witness</h3><p>Kill one, target the body and claim, by button, /muster claim or a key binding. Another RUIN member nearby confirms it.</p></div>
-</div>
-</div>
-</section>
-
 <section class="sec alt">
 <div class="wrap">
 <p class="label">In the RUIN window</p>
@@ -303,121 +274,37 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 <p class="muted" style="margin-top:12px;font-size:14px">Example events.</p>
 </div>
 </section>
-
 <section class="sec">
 <div class="wrap">
-<p class="label">New in 0.9.0</p>
-<h2 class="h2">Who showed up</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Attendance</h3><p style="margin:0;color:var(--muted)">Loot > Attendance shows each player's events attended, sign-ups, misses and rate this season, next to their loot.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Event reminders</h3><p style="margin:0;color:var(--muted)">30 and 5 minutes before an event you signed up for, Muster reminds you, with your role.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Rally point on every row</h3><p style="margin:0;color:var(--muted)">Event rows always show the rally zone and distance beside the role buttons, and "You are here" when you're there.</p></div></div>
+<p class="label">Operations</p>
+<h2 class="h2">Plan it. Run it. Remember it.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Groups and squads</h3><p style="margin:0;color:var(--muted)">Build groups and squads from everyone who signed up, by role.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Reminders</h3><p style="margin:0;color:var(--muted)">A reminder before every event you signed up for, with your role.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Attendance</h3><p style="margin:0;color:var(--muted)">Who showed up, who signed up, and who missed, for every player this season.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Loot, kept straight</h3><p style="margin:0;color:var(--muted)">Reserves and drops recorded for every event, next to attendance.</p></div></div>
 </div>
 </section>
-<section class="sec alt">
+<section class="sec alt" id="rally">
 <div class="wrap">
-<p class="label">New in 0.8.0</p>
-<h2 class="h2">Events everyone sees</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Guild Calendar</h3><p style="margin:0;color:var(--muted)">Posting an event also puts it on the in-game Guild Calendar as a sign-up event, weekly if it repeats.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Slayers on WoW Forever</h3><p style="margin:0;color:var(--muted)">Honorable kills are counted, so the Slayers list fills as RUIN members win fights.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Wanted comes first</h3><p style="margin:0;color:var(--muted)">Muster opens on the Wanted tab.</p></div></div>
+<p class="label">Rallies and bounties</p>
+<h2 class="h2">Rallies and bounties</h2>
+<p class="intro">Meeting places for the org, and bounties confirmed by a witness.</p>
+<div class="flow">
+<div class="fstep"><span class="n">1</span><h3>Call a rally</h3><p>Call a rally where you stand. Everyone gets an alert and a pin on their map.</p></div>
+<div class="fstep"><span class="n">2</span><h3>Know when it's contested</h3><p>When enemies are spotted nearby, the rally is marked contested and the whole org knows.</p></div>
+<div class="fstep"><span class="n">3</span><h3>Post a bounty</h3><p>Officers put a price on a rival guild or player. It reaches every RUIN member and lasts a week.</p></div>
+<div class="fstep"><span class="n">4</span><h3>Claim with a witness</h3><p>Claim the kill, and a RUIN member nearby confirms it.</p></div>
+</div>
 </div>
 </section>
-
 <section class="sec">
 <div class="wrap">
-<p class="label">Where it lives</p>
-<h2 class="h2">Out of sight until it's time</h2>
-<div class="lives">
-<div class="live"><div class="k">RUIN window</div><div class="v">Muster page</div><p>Upcoming events, role counts and one-press sign-up, under an ember header with flickering torches.</p></div>
-<div class="live"><div class="k">On screen</div><div class="v">Alerts</div><p>New events, and a reminder 15 minutes before yours.</p></div>
-<div class="live"><div class="k">Slash command</div><div class="v">/muster</div><p>Open the event list.</p></div>
-<div class="live"><div class="k">Key binding</div><div class="v">Open Muster</div><p>Check who's coming tonight in one press.</p></div>
-</div>
-</div>
-</section>
-
-<section class="sec alt">
-<div class="wrap shares">
-<div>
-<p class="label">What it shares with RUIN</p>
-<h2 class="h2">Events and sign-ups</h2>
-<p class="muted">Officers' events, and each member's sign-up with their role. Times are stored as one moment in time and shown in each player's local time.</p>
-<div class="facts"><span class="fact">event title, time, type</span><span class="fact">sign-ups by role</span><span class="fact">rosters</span><span class="fact">soft reserves</span><span class="fact">rally points</span><span class="fact">bounties and claims</span></div>
-</div>
-<div>
-<p class="label">New in 0.7.0</p>
-<ul class="list">
-<li>A new look with the rest of the suite: Muster's own rally-flag icon and a header of rally pennants</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.6.0</p>
-<ul class="list">
-<li>Distances to a rally point work on WoW Forever's client</li>
-<li>Leaves combat log setup to RUIN Core, so restricted events are never registered</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.4.2</p>
-<ul class="list">
-<li>Five tabs instead of eight: Events, Plan (Groups and Squads), Loot (Reserves and Drops), Wanted (Most Wanted and Bounties), Sightings</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.4.1</p>
-<ul class="list">
-<li>An automatic Most Wanted list from the death recap, with Slayers, Recent, a Bounty button and a warning when a wanted player is near</li>
-<li>The War Room: squads, leaders, objectives and after-action reports on any event</li>
-<li>Loot notes: awards with points, recent drops, members' wishes, loot this season</li>
-<li>World boss and buff timers moved to RUIN Finder (/muster timer still works)</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.9</p>
-<ul class="list">
-<li>Each guild's officers choose which ranks can create events and rallies (Settings, RUIN Core 0.3.17); those members manage their own events</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.8</p>
-<ul class="list">
-<li>New event: pick the day from a list (Thu 10/22), then type the hour and minute and choose AM or PM, all in your own time</li>
-<li>Event times read like Thu 10/22 8:00 PM, and a start time that has passed is refused</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.7</p>
-<ul class="list">
-<li>The event list comes first; officers press New event to open the form</li>
-<li>Leave appears only on events you signed up for, and role buttons say what they do on hover</li>
-<li>Sightings alert choices moved into an Alerts button; buff timers read Drops in, Announce, Now</li>
-<li>The whole page wears Muster's orange</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.6</p>
-<ul class="list">
-<li>Its tab sits in the RUIN window in the order Guild, Finder, Muster, Pathfinder, Codex, Exchange, Settings</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.4</p>
-<ul class="list">
-<li>Sightings and Timers pages from the retired Intel: one-press reports with map pins, an under-attack call, and world boss and buff timers</li>
-<li>Find group on boss, rare and enemy sightings lists you in RUIN Finder</li>
-<li>/muster spot, /muster timer, and key bindings for enemy groups and under attack</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.3</p>
-<ul class="list">
-<li>Rally points: an event's meeting place pinned on everyone's map, and marked contested when a sighting shows enemies nearby</li>
-<li>Bounties on rival guilds and players, confirmed by a RUIN witness</li>
-<li>/muster rally, /muster bounty, /muster claim, /muster confirm, and a claim key binding</li>
-<li>The RUIN Gaming Companion App look: a navy window, the gold RUIN mark and tabs across the top; loads on retail as well as wow forever, with settings kept per game</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.0</p>
-<ul class="list">
-<li>Descriptions and role limits, with have/need shown for every role</li>
-<li>Recurring weekly events</li>
-<li>A raid roster with groups of five and a bench, and soft reserves</li>
-<li>Open slots listed on the Finder board automatically</li>
-</ul>
-<p class="muted" style="margin-top:18px">To try posting without being an officer, tick Practice mode on the Muster page or type <span style="font-family:'IBM Plex Mono',monospace;color:#f2d48a">/muster practice</span>. Practice events and sign-ups stay on your own screen.</p>
-</div>
-</div>
-</section>
-
-<section class="sec" id="sightings">
-<div class="wrap">
-<p class="label">New in 0.3.4 · From the retired Intel</p>
-<h2 class="h2">Sightings</h2>
-<p class="intro">Muster already reacts to what happens in the world, so RUIN Intel folded into it. See something, press one button, and every RUIN member gets the alert.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Report what you see</h3><p style="margin:0;color:var(--muted)">Enemy group, under attack, world boss, rare, buff drop or other, with your location. Type /muster spot, or /intel, or bind a key for enemy groups and for under attack.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Alerts and pins</h3><p style="margin:0;color:var(--muted)">Everyone gets an alert and a pin on the world map and minimap that fades over 30 minutes. The Sightings page keeps the feed.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Find group</h3><p style="margin:0;color:var(--muted)">Boss, rare and enemy sightings have a Find group button that lists you in RUIN Finder for that activity. That is the one part of Intel that belongs to Finder.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">World boss and buff timers</h3><p style="margin:0;color:var(--muted)">Moved to RUIN Finder in 0.4.1 (Finder → Timers). /muster timer passes on to it.</p></div></div>
+<p class="label">PvP</p>
+<h2 class="h2">Know the enemy.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Most Wanted</h3><p style="margin:0;color:var(--muted)">Built automatically from who keeps killing RUIN members, with a warning when one is near.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Sightings</h3><p style="margin:0;color:var(--muted)">See enemies, a boss or a rare? One press alerts every RUIN member.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Slayers</h3><p style="margin:0;color:var(--muted)">See who's taking the fight to the enemy, by honorable kills.</p></div></div>
 </div>
 </section>
 
 <footer class="foot">
 <div class="wrap">
-<span>RUIN Muster 0.9.0 · part of the RUIN Gaming Companion App · requires RUIN Core</span>
+<span>RUIN Muster · part of the RUIN Gaming Companion App · requires RUIN Core</span>
 <div class="pn"><a href="exchange.html">Previous: Exchange</a><a href="index.html">Back to Core</a></div>
 </div>
 </footer>

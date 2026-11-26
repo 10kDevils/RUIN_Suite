@@ -73,7 +73,7 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 .pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);text-decoration:none;color:var(--gold2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
 .pn a:hover{background:rgba(255,255,255,.05)}
 @media (max-width:820px){.hero .wrap,.route,.shares{grid-template-columns:1fr}}
-/* RUIN window mock (Core 0.2.0): Blizzard portrait frame, themed page header, tabs along the bottom */
+/* RUIN window mock: Blizzard portrait frame, themed page header, tabs along the bottom */
 .wow{--th:#2f5bd3;position:relative;box-sizing:border-box;margin:30px 4px 50px 26px;padding:28px 7px 7px;background:linear-gradient(#26241f,#181714);border:3px solid #57524b;border-radius:6px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #34312c,0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);font-family:'Alegreya Sans',Optima,'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.45;color:#e8e2d6;text-align:left;min-width:600px}
 .wow-por{position:absolute;left:-26px;top:-26px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 32%,color-mix(in srgb,var(--th) 70%,#fff 10%),color-mix(in srgb,var(--th) 55%,#000) 72%);border:3px solid #c9a24a;box-shadow:0 0 0 2px #000,0 5px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:3}
 .wow-por svg{width:34px;height:34px}
@@ -144,7 +144,7 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 @keyframes pf-glow{0%,100%{box-shadow:0 0 0 1px #000,0 14px 34px rgba(0,0,0,.55)}15%{box-shadow:0 0 0 1px #000,0 0 18px 4px rgba(143,210,122,.75),0 14px 34px rgba(0,0,0,.55)}45%{box-shadow:0 0 0 1px #000,0 14px 34px rgba(0,0,0,.55)}}
 @media (prefers-reduced-motion:reduce){.tracker,.tracker .spark{animation:none}.tracker .spark{display:none}}
 
-/* 0.3.7: the RUIN Gaming Companion App look (from the RUIN Companion brief) */
+/* the RUIN Gaming Companion App look */
 .brand .bt{display:flex;flex-direction:column;line-height:1}
 .brand small{display:block;font-family:'Alegreya Sans',Optima,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .wow{background:#070b13;border:1px solid #2a4466;border-radius:3px;box-shadow:0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);padding:84px 8px 8px;margin:10px 0 20px;color:#e9edf4}
@@ -222,10 +222,8 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 <div>
 <p class="eyebrow">RUIN Gaming Companion App · Leveling</p>
 <h1 class="h1">Pathfinder</h1>
-<p class="lede">Questing routes, one step at a time. A small tracker tells you what to do next and ticks itself off as you go, RUIN's quest database fills in the map, and you see who in RUIN has the same quests.</p>
+<p class="lede">Leveling routes planned for speed, one step at a time. A small tracker shows what to do next and checks itself off as you go.</p>
 <div class="chips">
-<span class="chip">Version 0.9.0</span>
-<span class="chip">/path</span>
 <span class="chip">Needs RUIN Core</span>
 <span class="chip">Built-in quest database</span>
 </div>
@@ -243,21 +241,13 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 </section>
 <section class="sec">
 <div class="wrap">
-<p class="label">New in 0.9.0 · Routes that level you faster</p>
-<h2 class="h2">Planned for experience an hour</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">New Alliance 1-60 routes</h3><p style="margin:0;color:var(--muted)">Every levelling route is planned from the quest database for the most experience an hour solo, moving zone to zone, and ends by suggesting the next one to three routes.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Start at home</h3><p style="margin:0;color:var(--muted)">Your starting area's routes stay in your race's own zone until its quests run out, then tell you where to move on to.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Suggested for you</h3><p style="margin:0;color:var(--muted)">The Routes page opens with the best routes for your level. Every route name starts with its levels, and each list is sorted by level.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Session time</h3><p style="margin:0;color:var(--muted)">Pick how long you'll play: the Guide shows the step to stop at and the level you'll reach.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Class quests and groups</h3><p style="margin:0;color:var(--muted)">The next class quest for your class and level, a Group button that lists you on Finder for elite steps, and Follow my party leader.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Quests from dropped items</h3><p style="margin:0;color:var(--muted)">For a quest a looted item starts, Mark on Map shows where that item drops, nearest you first.</p></div></div>
+<p class="label">Leveling routes</p>
+<h2 class="h2">Level faster. Skip the guesswork.</h2>
+<p class="intro">Routes planned for the most experience an hour, one clear step at a time.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Planned for speed</h3><p style="margin:0;color:var(--muted)">Every Alliance route from 1 to 60 is planned for the most experience an hour, zone by zone, and ends by suggesting what to take next.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Start at home</h3><p style="margin:0;color:var(--muted)">Begin in your race's own zone, then move on when its quests run out.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Suggested for you</h3><p style="margin:0;color:var(--muted)">The best routes for your level come first, each named by the levels it covers.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Play on your schedule</h3><p style="margin:0;color:var(--muted)">Tell it how long you'll play, and it shows where to stop and the level you'll reach.</p></div></div>
 </div>
 </section>
 <section class="sec alt">
-<div class="wrap">
-<p class="label">New in 0.8.0 · Your game, your look</p>
-<h2 class="h2">Eight looks for the frames you see most</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">One Customization page</h3><p style="margin:0;color:var(--muted)">In RUIN's Settings > Customization: Game Frames, Tracker, Waypoint and Controls on one roomy page, with All styles to set everything at once.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Eight looks</h3><p style="margin:0;color:var(--muted)">Blizzard, RUIN, Ink, and Pathfinder, Finder, Muster, Codex or Exchange colors, for the minimap, objective tracker, world map and quest log, tracker and waypoint. Each has its own background opacity.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">A modern minimap</h3><p style="margin:0;color:var(--muted)">A flat frame with the zone, coordinates, calendar, day and night, mail and clock in its corners, and an N that turns with the map.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Quest log and tracker</h3><p style="margin:0;color:var(--muted)">Flat quest markers, titles that stand out from objectives, and zone headers you can't miss.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">A smarter waypoint</h3><p style="margin:0;color:var(--muted)">Travel time at your real speed, on foot, mounted or flying, and a waypoint that rises toward the horizon for faraway spots.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">View Location</h3><p style="margin:0;color:var(--muted)">From the Quests page, track a quest and open your map right on it.</p></div></div>
-</div>
-</section>
-
-
-<section class="sec">
 <div class="wrap route">
 <div>
 <p class="label">How it plays</p>
@@ -289,96 +279,32 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 </div>
 </div>
 </section>
-
-<section class="sec alt">
-<div class="wrap">
-<p class="label">New in 0.3.13 · The quest database and shared quests</p>
-<h2 class="h2">Your quest log, with RUIN beside you</h2>
-<p class="intro">Pathfinder reads its quest database while you play: where each quest starts and ends, where its targets are, its level and objectives. The new Quests page lists your log and, for every quest, who in RUIN has it too.</p>
-<div class="three">
-<div class="card"><div class="k">Every step on the map</div><p>Steps without a place get one from the database: the quest giver, the hand-in, or the nearest spot of the targets. Hover a step for its details.</p></div>
-<div class="card"><div class="k">Skip what you've done</div><p>Steps for quests you've already finished, or already have, tick themselves off, so a route picks up wherever you are.</p></div>
-<div class="card"><div class="k">Who has it</div><p>"Westfall Stew: Cara and Eve have it, Eve is ready to hand in." Show it on the map, or invite them with one button. Steps others are on say "2 in RUIN".</p></div>
-<div class="card"><div class="k">Draft a route</div><p>One button makes a route of the quests the database lists for your zone and level, ready to start or polish with the recorder.</p></div>
-</div>
-<p class="muted" style="margin-top:14px">The built-in Alliance routes were checked against the WoW Forever quest database: every quest step carries its quest ID, wrong givers and broken chains were fixed (Elwynn, Westfall, Dun Morogh, Duskwood, Redridge on Forever's redrawn map), and missing quests were added.</p>
-</div>
-</section>
-
-<section class="sec alt">
-<div class="wrap">
-<p class="label">Where it lives</p>
-<h2 class="h2">Out of the way until you need it</h2>
-<div class="lives">
-<div class="live"><div class="k">On screen</div><div class="v">Route tracker</div><p>Current step, progress, and how many RUIN members are on it.</p></div>
-<div class="live"><div class="k">Key bindings</div><div class="v">Next step · Previous step</div><p>Step either way without opening a menu. Find them under RUIN Pathfinder in Key Bindings.</p></div>
-<div class="live"><div class="k">Slash commands</div><div class="v">/path · /path next</div><p>Open the page, step forward or back, hide the tracker.</p></div>
-<div class="live"><div class="k">RUIN window</div><div class="v">Pathfinder page</div><p>Choose a route, see every step, and who else is on it, under a green header with a walker on the trail.</p></div>
-</div>
-</div>
-</section>
-
 <section class="sec">
-<div class="wrap shares">
-<div>
-<p class="label">What it shares with RUIN</p>
-<h2 class="h2">Your place on the route</h2>
-<p class="muted">The route you chose and your step number, when it changes and every two minutes. The quest IDs in your log, which are ready to hand in, and which of your route's quests you've done, when they change and every five minutes (Share with RUIN turns it off).</p>
-<div class="facts"><span class="fact">route</span><span class="fact">step number</span><span class="fact">quest IDs in your log</span><span class="fact">routes you choose to share</span></div>
-</div>
-<div>
-<p class="label">New in 0.4.2</p>
-<ul class="list">
-<li>Reads the quest database for quest givers, hand-ins, objective places and drafted routes</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.14</p>
-<ul class="list">
-<li>The route recorder names the gear you get, never an item number</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.13</p>
-<ul class="list">
-<li>Quest database: places for every step, quest details on hover, quests you've done skipped, routes drafted for your zone</li>
-<li>A Quests page: your log, who in RUIN has each quest, Show on map and Invite them</li>
-<li>Alliance routes checked against the WoW Forever quest database, with quest IDs on every step</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.12</p>
-<ul class="list">
-<li>Built-in Alliance routes for levels 1–30: Elwynn, Dun Morogh, Teldrassil, Zephras Isle, Westfall, Loch Modan, Darkshore, Redridge, Duskwood, Wetlands, Ashenvale and the Hall of Thanes</li>
-<li>Officers publish routes to every RUIN member, or approve one a member shared; RUIN routes carry an officer badge</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.9</p>
-<ul class="list">
-<li>Sub-pages are now Guide, Routes and Record, so the route you're on and your library are easy to tell apart</li>
-<li>Recording uses plain step names (Go to, Accept quest, Turn in) and the page wears Pathfinder's green</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.8</p>
-<ul class="list">
-<li>Its tab sits in the RUIN window in the order Guild, Finder, Muster, Pathfinder, Codex, Exchange, Settings</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.6</p>
-<ul class="list">
-<li>Steps read as a checklist, with marker colors for quests, turn-ins, class quests, trainers and waypoints, and a map legend</li>
-<li>A class track: your next trainer visit, a reminder on each even level, and class quest and trainer steps for route authors</li>
-<li>The recorder shows a Recording: ON badge, takes notes with /path mark, and writes down level-ups, gear you get and the minutes between steps</li>
-<li>Recorded quest IDs let steps point to the quest giver and the hand-in</li>
-<li>"Waypoint set: (quest) (252 yards)" in chat when a new step begins</li>
-<li>The RUIN Gaming Companion App look: a navy window, the gold RUIN mark and tabs across the top</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.0</p>
-<ul class="list">
-<li>A waypoint arrow and map pin for every step, with the quest database's locations</li>
-<li>A recorder, so RUIN route authors write routes by playing them</li>
-<li>Share routes as import strings, or send them to everyone in RUIN</li>
-<li>Follow a partner's route, for leveling pairs</li>
-</ul>
-<p class="muted" style="margin-top:18px">The two built-in sample routes, Valley of Trials and Northshire, use WoW Classic quest names and approximate coordinates, which WoW Forever may have changed.</p>
-</div>
+<div class="wrap">
+<p class="label">Quests</p>
+<h2 class="h2">Your quest log, with RUIN beside you.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Every quest on your map</h3><p style="margin:0;color:var(--muted)">Where each quest starts, where its targets are, and where to hand it in.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Quests from drops</h3><p style="margin:0;color:var(--muted)">For a quest a looted item starts, it shows you where that item drops.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Gentle reminders</h3><p style="margin:0;color:var(--muted)">A nudge when you walk past a quest you need, or into the area of one you could take.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Class quests</h3><p style="margin:0;color:var(--muted)">Your next class quest, and who gives it, as soon as you can take it.</p></div></div>
 </div>
 </section>
+<section class="sec alt">
+<div class="wrap">
+<p class="label">Together</p>
+<h2 class="h2">Better with friends.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Follow your leader</h3><p style="margin:0;color:var(--muted)">In a party on the same route, your steps move with your leader's.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Group up for elites</h3><p style="margin:0;color:var(--muted)">When a step needs a group, one click lists you on RUIN Finder.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">See who's with you</h3><p style="margin:0;color:var(--muted)">Know which RUIN members are on your route, and how far along they are.</p></div></div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<p class="label">Waypoint</p>
+<h2 class="h2">A waypoint that knows the way.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Real travel time</h3><p style="margin:0;color:var(--muted)">How long it takes to get there, on foot, mounted or flying.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Easy to spot</h3><p style="margin:0;color:var(--muted)">Far-off spots rise toward the horizon, so the waypoint is always in view.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Make it yours</h3><p style="margin:0;color:var(--muted)">Choose what it shows and how it looks, with a live preview.</p></div></div>
+</div>
+</section>
+
 
 <footer class="foot">
 <div class="wrap">
-<span>RUIN Pathfinder 0.9.0 · part of the RUIN Gaming Companion App · requires RUIN Core</span>
+<span>RUIN Pathfinder · part of the RUIN Gaming Companion App · requires RUIN Core</span>
 <div class="pn"><a href="finder.html">Previous: Finder</a><a href="codex.html">Next: Codex</a></div>
 </div>
 </footer>

@@ -75,7 +75,7 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 .pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);text-decoration:none;color:var(--gold2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
 .pn a:hover{background:rgba(255,255,255,.05)}
 @media (max-width:820px){.hero .wrap,.shares{grid-template-columns:1fr}.journal{grid-template-columns:1fr}.jlist{flex-direction:row;flex-wrap:wrap}.boss{grid-template-columns:1fr;gap:0}}
-/* RUIN window mock (Core 0.2.0): Blizzard portrait frame, themed page header, tabs along the bottom */
+/* RUIN window mock: Blizzard portrait frame, themed page header, tabs along the bottom */
 .wow{--th:#2f5bd3;position:relative;box-sizing:border-box;margin:30px 4px 50px 26px;padding:28px 7px 7px;background:linear-gradient(#26241f,#181714);border:3px solid #57524b;border-radius:6px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #34312c,0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);font-family:'Alegreya Sans',Optima,'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.45;color:#e8e2d6;text-align:left;min-width:600px}
 .wow-por{position:absolute;left:-26px;top:-26px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 32%,color-mix(in srgb,var(--th) 70%,#fff 10%),color-mix(in srgb,var(--th) 55%,#000) 72%);border:3px solid #c9a24a;box-shadow:0 0 0 2px #000,0 5px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:3}
 .wow-por svg{width:34px;height:34px}
@@ -141,7 +141,7 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 .mo-scan{right:10px;bottom:4px;font:500 9px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.2em;color:#8ed6f5;animation:mo-pulse 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.wow-mo *,.wow-mo *::before,.wow-mo *::after{animation:none!important}}
 
-/* 0.3.7: the RUIN Gaming Companion App look (from the RUIN Companion brief) */
+/* the RUIN Gaming Companion App look */
 .brand .bt{display:flex;flex-direction:column;line-height:1}
 .brand small{display:block;font-family:'Alegreya Sans',Optima,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .wow{background:#070b13;border:1px solid #2a4466;border-radius:3px;box-shadow:0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);padding:84px 8px 8px;margin:10px 0 20px;color:#e9edf4}
@@ -217,10 +217,6 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 <h1 class="h1">Codex</h1>
 <p class="lede">Add the macros everyone else uses, learn the macro tricks few people know, see what each boss drops before you zone in, and tell at a glance whether that new piece is worth wearing.</p>
 <div class="chips">
-<span class="chip">Version 0.9.0</span>
-<span class="chip">/codex deadmines</span>
-<span class="chip">/codex macros</span>
-<span class="chip">/codex commands</span>
 <span class="chip">Needs RUIN Core</span>
 </div>
 </div>
@@ -243,55 +239,11 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 </section>
 <section class="sec">
 <div class="wrap">
-<p class="label">New in 0.9.0</p>
-<h2 class="h2">The right reward</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">The best quest reward for you</h3><p style="margin:0;color:var(--muted)">When a quest offers a choice, Codex weighs each reward against what you wear and marks the best upgrade, or the one to sell.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Best in Slot for Exchange</h3><p style="margin:0;color:var(--muted)">Exchange's Add my Best in Slot takes the pieces from your list that can be bought and watches the auction house for them.</p></div></div>
+<p class="label">Loot</p>
+<h2 class="h2">Know what's worth keeping.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Upgrades at a glance</h3><p style="margin:0;color:var(--muted)">Hover any gear to see how it compares with what you wear, by slot.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">The right reward</h3><p style="margin:0;color:var(--muted)">When a quest offers a choice, Codex marks the best upgrade for you, or the one to sell.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">What each boss drops</h3><p style="margin:0;color:var(--muted)">Every boss's loot before you zone in, with what RUIN has already found.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Best in Slot, on watch</h3><p style="margin:0;color:var(--muted)">Send the pieces you can buy to RUIN Exchange's watch list.</p></div></div>
 </div>
 </section>
-<section class="sec alt">
-<div class="wrap">
-<p class="label">New in 0.8.0 · Better loot browsing</p>
-<h2 class="h2">Find your upgrades at a glance</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Scarlet Monastery, four ways</h3><p style="margin:0;color:var(--muted)">Graveyard, Library, Armory and Cathedral each have their own page, bosses and loot.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Bosses stand apart</h3><p style="margin:0;color:var(--muted)">Each boss gets its own band with its drops and kills; rares are tagged.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">A loot filter</h3><p style="margin:0;color:var(--muted)">Show one armor or weapon type, one-hand, two-hand or ranged, what your class can use, or only your upgrades.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Green upgrade arrows</h3><p style="margin:0;color:var(--muted)">A green arrow beside every item that's an upgrade for you, from Ruinous Forever Planner when it's installed.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Sorted your way</h3><p style="margin:0;color:var(--muted)">Dungeons by level or A-Z, raids grouped by 10, 20 and 40 players.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Rechecked stat weights</h3><p style="margin:0;color:var(--muted)">Weapon damage counts at its real worth, casters value mana while leveling, and your enchants count.</p></div></div>
-</div>
-</section>
-
-
-<section class="sec alt" id="macros">
-<div class="wrap">
-<p class="label">Macros and commands</p>
-<h2 class="h2">Popular macros, one click away</h2>
-<p class="muted" style="max-width:62ch;font-size:19px;margin:0 0 26px">113 ready-made macros for every class and spec, plus shared ones for everyone: combat, utility, quality of life, leveling, raid and PvP. Filter by class, spec, tag or search, read what each one does, and add it to your macros.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Add it yourself</h3><p style="margin:0;color:var(--muted)">Add to account or Add to character creates the macro for you. In combat it waits until you leave it. Names stay unique, and your free slots (120 account, 30 character) are shown.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Filled in from your bags</h3><p style="margin:0;color:var(--muted)">Food, drink, potions, bandages and Healthstones are looked up in your bags, so the macro uses what you actually carry.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Spells you don't know yet</h3><p style="margin:0;color:var(--muted)">Each macro lists the spells it needs and flags the ones you haven't learned, so low-level characters know what to expect.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">New in 0.3.10 · Commands</h3><p style="margin:0;color:var(--muted)">47 less-known commands and conditions, like /castsequence and [@targettarget], each with a working example to copy into the game's macro window or add in one click.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Safe by design</h3><p style="margin:0;color:var(--muted)">Macros are checked before they can be added: 255 characters at most, no /run, /script or /console. Ones that talk in chat ask first. Copy text is there when the client can't create macros.</p></div></div>
-</div>
-</section>
-
-<section class="sec" id="loot">
-<div class="wrap">
-<p class="label">New in 0.3.10 · Boss loot</p>
-<h2 class="h2">What each boss drops</h2>
-<p class="muted" style="max-width:62ch;font-size:19px;margin:0 0 26px">The Journal lists every boss with the items it drops, a drop chance where the list has one, and a mark on the ones RUIN members have already looted. Lists come from loot data files, so RUIN can fill in WoW Forever's real tables dungeon by dungeon; until then the Deadmines shows WoW Classic's list, clearly marked as not yet checked on Forever.</p>
-<div class="three">
-<div class="card"><div class="k">Per boss</div><p>Rhahk'Zor, Sneed, Gilnid, Mr. Smite, Captain Greenskin, Edwin VanCleef: each with its items, hover any of them for the tooltip.</p></div>
-<div class="card"><div class="k">What RUIN looted</div><p>"Looted 2x by RUIN" beside listed items, and anything RUIN looted that no list has yet, so the gaps fill themselves.</p></div>
-<div class="card"><div class="k">Open data</div><p>One simple file per set of dungeons: boss name, then item IDs. A data addon can add lists too. Verified lists say so.</p></div>
-</div>
-<p class="muted" style="margin-top:14px;font-size:15px">Gear Path and best-in-slot lists left Codex in 0.3.10: RUIN will track gear with a dedicated gear addon.</p>
-</div>
-</section>
-
-<section class="sec">
-<div class="wrap">
-<p class="label">What it does</p>
-<h2 class="h2">Three answers before every run</h2>
-<div class="three">
-<div class="card"><div class="k">The journal</div><p>Every dungeon's and raid's level range, where it is, and each boss with a one-line tip and its loot. Inside a dungeon, Codex opens on it, and you can plan a RUIN run for the day and time you pick.</p></div>
-<div class="card"><div class="k">Learned drops</div><p>When anyone in RUIN loots an uncommon or better item in a dungeon, it's added to that dungeon's list for everyone. The org builds the loot table by playing.</p></div>
-<div class="card"><div class="k">The upgrade line</div><p>Hover any gear and Codex compares it with what you're wearing and names the slot: "+18% upgrade over your chest", or "-8% vs your ring 2". For rings and trinkets it compares against the weaker of your two.</p></div>
-</div>
-</div>
-</section>
-
 <section class="sec alt">
 <div class="wrap">
 <p class="label">In the RUIN window</p>
@@ -318,90 +270,30 @@ a{color:#f2d48a}a:hover{color:#fff1c4}
 <p class="note" style="text-align:left">The loot list is WoW Classic's sample, not yet checked on Forever; the "looted" marks are examples.</p>
 </div>
 </section>
-
 <section class="sec">
 <div class="wrap">
-<p class="label">Where it lives</p>
-<h2 class="h2">On every tooltip, one page deep</h2>
-<div class="lives">
-<div class="live"><div class="k">Item tooltips</div><div class="v">Upgrade + drop lines</div><p>Works on bags, loot windows, chat links and vendors.</p></div>
-<div class="live"><div class="k">RUIN window</div><div class="v">Codex page</div><p>The journal and every drop RUIN has learned, under a violet header with a rune-lit tome.</p></div>
-<div class="live"><div class="k">Slash command</div><div class="v">/codex &lt;dungeon&gt;</div><p>Jump straight to an entry: /codex wailing.</p></div>
-<div class="live"><div class="k">Key binding</div><div class="v">Open Codex</div><p>Check the next boss without leaving the fight for long.</p></div>
+<p class="label">What it does</p>
+<h2 class="h2">Three answers before every run</h2>
+<div class="three">
+<div class="card"><div class="k">The journal</div><p>Every dungeon's and raid's level range, where it is, and each boss with a one-line tip and its loot. Inside a dungeon, Codex opens on it, and you can plan a RUIN run for the day and time you pick.</p></div>
+<div class="card"><div class="k">Learned drops</div><p>When anyone in RUIN loots an uncommon or better item in a dungeon, it's added to that dungeon's list for everyone. The org builds the loot table by playing.</p></div>
+<div class="card"><div class="k">The upgrade line</div><p>Hover any gear and Codex compares it with what you're wearing and names the slot: "+18% upgrade over your chest", or "-8% vs your ring 2". For rings and trinkets it compares against the weaker of your two.</p></div>
 </div>
+</div>
+</section>
+<section class="sec alt" id="macros">
+<div class="wrap">
+<p class="label">Macros</p>
+<h2 class="h2">Popular macros, one click away</h2>
+<p class="muted" style="max-width:62ch;font-size:19px;margin:0 0 26px">113 ready-made macros for every class and spec, plus shared ones for everyone: combat, utility, quality of life, leveling, raid and PvP. Filter by class, spec, tag or search, read what each one does, and add it to your macros.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Add it yourself</h3><p style="margin:0;color:var(--muted)">Add any macro to your account or character in one click, even mid-fight: it waits until combat ends.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Filled in from your bags</h3><p style="margin:0;color:var(--muted)">Food, drink, potions, bandages and Healthstones are looked up in your bags, so the macro uses what you actually carry.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Spells you don't know yet</h3><p style="margin:0;color:var(--muted)">Each macro lists the spells it needs and flags the ones you haven't learned, so low-level characters know what to expect.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Macro tricks</h3><p style="margin:0;color:var(--muted)">Little-known macro commands, each with a working example you can add in one click.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Safe by design</h3><p style="margin:0;color:var(--muted)">Every macro is checked before it's added, and ones that talk in chat ask first.</p></div></div>
 </div>
 </section>
 
-<section class="sec alt">
-<div class="wrap shares">
-<div>
-<p class="label">What it shares with RUIN</p>
-<h2 class="h2">Your loot, never twice</h2>
-<p class="muted">Only items you loot yourself inside a dungeon, with the dungeon's name. Because each member reports only their own loot, a group of five doesn't count one drop five times.</p>
-<div class="facts"><span class="fact">item ID</span><span class="fact">dungeon name</span></div>
-</div>
-<div>
-<p class="label">New in 0.4.2</p>
-<ul class="list">
-<li>Groupmates without RUIN count: one RUIN member of the group reports their loot, once</li>
-<li>Only real loot lines count; quest items and roll results don't</li>
-<li>Members who were offline catch up on drops when they connect</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.12</p>
-<ul class="list">
-<li>Scroll bars show only when there is something to scroll</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.11</p>
-<ul class="list">
-<li>Journal loot always shows item names, even before the game has loaded the item</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.10</p>
-<ul class="list">
-<li>Gear Path and Best-in-slot removed: a dedicated gear addon will handle gear</li>
-<li>Macros has Class macros and Commands: 47 macro commands and conditions with examples to copy</li>
-<li>The Journal lists each boss's loot, from loot data files, marking what RUIN has looted</li>
-<li>The upgrade line reads "Equip:" spell damage and healing lines; healers weigh healing first</li>
-<li>Run planning picks the day from a list and the time with hour, minute and AM / PM</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.9</p>
-<ul class="list">
-<li>One Journal for dungeons and raids: switch between Dungeons and Raids inside it</li>
-<li>Plan a joint RUIN run works for dungeons too, posting a 5-player run to Muster</li>
-<li>Sub-pages now run Gear Path, Best-in-slot, Macros, Journal</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.8</p>
-<ul class="list">
-<li>Journal and raid boss tips no longer run into each other</li>
-<li>Best-in-slot is a clean list for everyone; officers press Edit list to change it</li>
-<li>Class names read Warrior, Paladin and so on, in Codex's purple</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.7</p>
-<ul class="list">
-<li>Its tab sits in the RUIN window in the order Guild, Finder, Muster, Pathfinder, Codex, Exchange, Settings</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.4</p>
-<ul class="list">
-<li>The Gear Path: every known upgrade ranked by gain, confidence and relevance per minute, with Quick, Medium and Long tags</li>
-<li>Solo and Group switches, a priority choice, and how many of your RUIN best-in-slot items you have</li>
-<li>Officers note where each best-in-slot item comes from and how many minutes it takes</li>
-<li>The journal says plainly which facts are a WoW Classic sample</li>
-<li>The RUIN Gaming Companion App look: a navy window, the gold RUIN mark and tabs across the top; loads on retail as well as wow forever, with settings kept per game</li>
-</ul>
-<p class="label" style="margin-top:22px">New in 0.3.0</p>
-<ul class="list">
-<li>Per-spec stat weights for Forever's stats: Haste, Expertise, unified Hit and Crit</li>
-<li>Best-in-slot lists curated by RUIN officers and pushed to the org</li>
-<li>A "next upgrade" view for your level and spec</li>
-<li>Raid planning for joint 10- and 20-player raids, posted straight to Muster</li>
-</ul>
-<p class="muted" style="margin-top:18px">Stat weights are a reasoned starting point for RUIN's theorycrafters to tune. Forever's new dungeons start without loot lists until RUIN records them.</p>
-</div>
-</div>
-</section>
 
 <footer class="foot">
 <div class="wrap">
-<span>RUIN Codex 0.9.0 · part of the RUIN Gaming Companion App · requires RUIN Core</span>
+<span>RUIN Codex · part of the RUIN Gaming Companion App · requires RUIN Core</span>
 <div class="pn"><a href="pathfinder.html">Previous: Pathfinder</a><a href="exchange.html">Next: Exchange</a></div>
 </div>
 </footer>

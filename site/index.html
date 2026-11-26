@@ -95,7 +95,7 @@ td:first-child{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px
 .banner{width:84px;height:250px}
 .banner.mid{width:96px;height:280px}
 }
-/* RUIN window mock (Core 0.2.0): Blizzard portrait frame, themed page header, tabs along the bottom */
+/* RUIN window mock: Blizzard portrait frame, themed page header, tabs along the bottom */
 .wow{--th:#2f5bd3;position:relative;box-sizing:border-box;margin:30px 4px 50px 26px;padding:28px 7px 7px;background:linear-gradient(#26241f,#181714);border:3px solid #57524b;border-radius:6px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #34312c,0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);font-family:'Alegreya Sans',Optima,'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.45;color:#e8e2d6;text-align:left;min-width:600px}
 .wow-por{position:absolute;left:-26px;top:-26px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 32%,color-mix(in srgb,var(--th) 70%,#fff 10%),color-mix(in srgb,var(--th) 55%,#000) 72%);border:3px solid #c9a24a;box-shadow:0 0 0 2px #000,0 5px 12px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:3}
 .wow-por svg{width:34px;height:34px}
@@ -173,7 +173,7 @@ td:first-child{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px
 .boxbox{overflow-x:auto;padding-bottom:4px}
 @media (max-width:820px){.wow-mo{width:150px}}
 
-/* 0.3.7: the RUIN Gaming Companion App look (from the RUIN Companion brief) */
+/* the RUIN Gaming Companion App look */
 .brand .bt{display:flex;flex-direction:column;line-height:1}
 .brand small{display:block;font-family:'Alegreya Sans',Optima,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .wow{background:#070b13;border:1px solid #2a4466;border-radius:3px;box-shadow:0 0 0 1px #000,0 24px 46px rgba(0,0,0,.6);padding:84px 8px 8px;margin:10px 0 20px;color:#e9edf4}
@@ -245,13 +245,12 @@ td:first-child{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px
 <section class="hero">
 <div class="wrap">
 <div>
-<p class="eyebrow">RUIN Gaming Companion App · WoW Forever and Retail · Alliance · PvP ruleset</p>
+<p class="eyebrow">RUIN Gaming Companion App · WoW Forever and Retail</p>
 <h1 class="h1">One banner for every RUIN guild</h1>
-<p class="lede">RUIN Core is the heart of the RUIN Gaming Companion App. It links the guild chats of every guild in the organization, links their officers, and gives every RUIN addon one shared line of communication. Install it once; add whichever modules you want.</p>
+<p class="lede">Every RUIN guild, one organization. Core links your guild chats and officers, keeps the whole org in step, and powers every RUIN module. Install it once, then add what you need.</p>
 <div class="chips">
-<span class="chip">RUIN Core 0.9.0</span>
-<span class="chip">/ruin</span>
-<span class="chip">Required by every module</span>
+<span class="chip">WoW Forever and Retail</span>
+<span class="chip">Powers every module</span>
 </div>
 <div class="ctas">
 <a class="btn" href="#setup">Raise the banner</a>
@@ -270,63 +269,25 @@ td:first-child{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px
 </section>
 <section class="sec">
 <div class="wrap">
-<p class="label">New in 0.9.0 · Core</p>
-<h2 class="h2">Looks and setup, built in</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Settings > Customization</h3><p style="margin:0;color:var(--muted)">The looks for the minimap, objective tracker, world map and quest log now come with RUIN Core: a Style and Background for each, All styles to set them at once, and where addons' minimap buttons sit.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">A setup guide for guild leaders</h3><p style="margin:0;color:var(--muted)">A guild leader with no org yet gets a short guide: start the org, add your guilds, send the keys and bring members in.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Quiet key changes</h3><p style="margin:0;color:var(--muted)">No more "No player named ... is currently playing" lines when keys change, and key offers you send always reach the player.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Lighter on your game</h3><p style="margin:0;color:var(--muted)">RUIN does far less work for each org message and only runs its message queue when there's something to send.</p></div></div>
-</div>
-</section>
-<section class="sec alt">
-<div class="wrap">
-<p class="label">New in 0.8.0 · Core</p>
-<h2 class="h2">Your window, your way</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">A Blizzard window style</h3><p style="margin:0;color:var(--muted)">Settings > Options > Window style dresses the whole RUIN window in WoW Forever's own colors, with each module keeping its color for accents.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Compact tooltips</h3><p style="margin:0;color:var(--muted)">Every tooltip in the suite breaks long lines and opens beside what you point at.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Menus that fit</h3><p style="margin:0;color:var(--muted)">Drop-down lists open past the edge of the window instead of being cut off.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Settings, reordered</h3><p style="margin:0;color:var(--muted)">Options comes first in Settings, then Org and Feedback.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Smooth in combat</h3><p style="margin:0;color:var(--muted)">RUIN steps around what the game hides in a fight, and does far less work every frame.</p></div></div>
-</div>
-</section>
-
-
-<section class="sec">
-<div class="wrap">
-<p class="label">Why Core exists</p>
+<p class="label">Together</p>
 <h2 class="h2">Your guild chat stops at your guild. RUIN doesn't.</h2>
-<p class="intro">RUIN is several Alliance guilds fighting under one name. The game only knows about each guild on its own, so Core supplies the part the game is missing: one organization that every guild belongs to.</p>
-<div class="grid3">
-<div class="card">
-<h3>Guilds are islands</h3>
-<p>Guild chat, officer chat and the roster all end at the edge of your guild. Members of the other RUIN guilds are strangers to the game, even when you raid with them every week.</p>
-</div>
-<div class="card">
-<h3>Forever has no realms</h3>
-<p>WoW Forever puts everyone on one huge ruleset with layering. There is no small realm where everyone knows RUIN, so the org has to hold itself together.</p>
-</div>
-<div class="card">
-<h3>Every addon needs the same plumbing</h3>
-<p>Codex, Pathfinder, Finder and the rest all need to reach every RUIN member. Core builds that connection once, so each module can stay small and optional.</p>
-</div>
-</div>
+<p class="intro">RUIN is many guilds fighting under one name. Core makes them one organization.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">One conversation</h3><p style="margin:0;color:var(--muted)">Guild chat reaches every RUIN guild, each line tagged with the guild it came from.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Officers, together</h3><p style="margin:0;color:var(--muted)">Officer chat spans the officers of every RUIN guild, so plans are made once.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">No one left out</h3><p style="margin:0;color:var(--muted)">Guildmates without the addon still reach the org, carried by members who have it.</p></div></div>
 </div>
 </section>
-
 <section class="sec alt">
 <div class="wrap two">
 <div>
-<p class="label">What Core manages</p>
-<h2 class="h2">The org, kept in one place</h2>
+<p class="label">Everything in one place</p>
+<h2 class="h2">The whole org, in one window</h2>
 <div class="manages">
-<div class="manage"><b>The org key</b><span>Which guilds belong to RUIN, which rank counts as officer in each, and the hidden channels everyone uses. Officers pass it to their members automatically.</span></div>
-<div class="manage"><b>Unified guild chat</b><span>Type in /g as usual. Every other RUIN guild sees your line, tagged with your guild.</span></div>
-<div class="manage"><b>Cross-guild officer chat</b><span>Officer chat reaches the officers of every RUIN guild. Lines from unconfirmed officers are marked.</span></div>
-<div class="manage"><b>The bridge</b><span>Guildmates without the addon still reach the org: an online member with RUIN relays for them automatically.</span></div>
-<div class="manage"><b>Presence and versions</b><span>Who is online with RUIN across every guild, and a heads-up when a newer version is out.</span></div>
-<div class="manage"><b>The RUIN window</b><span>Navy with the gold RUIN mark and a tab for each module you install, shared alerts, and a couch mode for Steam Deck and TV play.</span></div>
-<div class="manage"><b>Guild page and links</b><span>Who's online across RUIN, your guild's message of the day, and RUIN's Discord, website and stream links, set once by the org admin for everyone.</span></div>
-<div class="manage"><b>Every guild's roster</b><span>New in 0.3.17: the Roster lists every member of every RUIN guild, online and offline, with zone, rank, notes and a guild filter; officers promote, demote, remove and write officer notes for their own guild as their rank allows, and everyone can edit their own note. Overview shows who's connected through RUIN right now.</span></div>
-<div class="manage"><b>Guild chat</b><span>Your guild's chat, or every RUIN guild's, in its own tab or a pop-out window.</span></div>
-<div class="manage"><b>Org admin tools</b><span>The org admin sees every guild in the org, renames it, sets its officer rank or removes it, from any character on their account. Only the admin can export the org key. RUIN's hidden channels always take the last channel numbers.</span></div>
-<div class="manage"><b>Key phrase</b><span>New in 0.3.17: give the org a key phrase like "dragons eat at dawn". New members type it under Import key and RUIN fetches the key from a member online. Choose new key sets a new phrase when people leave.</span></div>
-<div class="manage"><b>Feedback</b><span>Settings has a Feedback page: write a bug or idea and copy a link that opens it as a new issue on the Companion App's GitHub, filled in.</span></div>
-<div class="manage"><b>Who creates events</b><span>New in 0.3.17: each guild's officers choose which ranks can create Muster events, under Settings.</span></div>
-<div class="manage"><b>Retail and Forever</b><span>One download for both games. Each game keeps its own RUIN settings.</span></div>
-<div class="manage"><b>Map pins</b><span>Modules mark objectives, sightings and quest steps on your world map and minimap, faded by age and colored by module.</span></div>
+<div class="manage"><b>One org, many guilds</b><span>Every RUIN guild and its officers, set up once by the org admin and shared with members automatically.</span></div>
+<div class="manage"><b>Who's online</b><span>See who's playing across every RUIN guild, right now.</span></div>
+<div class="manage"><b>The RUIN window</b><span>One home for the org, with a page for each module you install, and a couch mode for Steam Deck and TV play.</span></div>
+<div class="manage"><b>Guild page and links</b><span>Your guild's message of the day, plus RUIN's Discord, website and stream, one click away.</span></div>
+<div class="manage"><b>Map pins</b><span>Objectives, sightings and quest steps on your world map and minimap, colored by module.</span></div>
+<div class="manage"><b>Always current</b><span>A heads-up whenever a new version is out, with a short note on what's new.</span></div>
+<div class="manage"><b>WoW Forever and Retail</b><span>One download for both games, each with its own settings.</span></div>
 </div>
 </div>
 <div>
@@ -342,111 +303,51 @@ td:first-child{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px
 </div>
 </div>
 </section>
-
+<section class="sec">
+<div class="wrap">
+<p class="label">The Guild page</p>
+<h2 class="h2">The whole org, at a glance.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Census</h3><p style="margin:0;color:var(--muted)">Every guild's members, who's online, free slots, and how the org grows from day to day.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Roster</h3><p style="margin:0;color:var(--muted)">Every member of every RUIN guild, with rank, zone and notes, in one list.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">People and offices</h3><p style="margin:0;color:var(--muted)">See who leads what, from guild masters to treasurers, recruiters and raid leaders.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">The Watch</h3><p style="margin:0;color:var(--muted)">Report a problem player in a click. Every officer sees it, and a mute or hide follows the player to every character.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Guild bank</h3><p style="margin:0;color:var(--muted)">See what the guild bank holds, and its gold, without visiting it.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Join screen</h3><p style="margin:0;color:var(--muted)">Players outside the org can find a RUIN guild with room and ask to join.</p></div></div>
+</div>
+</section>
 <section class="sec alt">
 <div class="wrap">
-<p class="label">New in 0.4.6 · Planner</p>
-<h2 class="h2">Ruinous Forever Planner, inside RUIN</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">The planner in the RUIN window</h3><p style="margin:0;color:var(--muted)">With Ruinous Forever Planner installed, the Planner page shows Now, Gear, Quests, Guide, Rating and the planner's other pages, with its class, spec, PvE/PvP and solo/group choices and its own windows. /rfp keeps working.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Org goals</h3><p style="margin:0;color:var(--muted)">Members share their planner's group goals. The Org tab shows who needs drops from which dungeon, with Find group in Finder and Whisper. Sharing can be turned off.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Crafters and prices</h3><p style="margin:0;color:var(--muted)">Gear targets show who in RUIN can craft them, and the sell advisor can take RUIN Exchange's auction price as its estimate.</p></div></div>
+<p class="label">Customization</p>
+<h2 class="h2">Make it yours.</h2>
+<p class="intro">Eight looks for the frames you see most, all on one page.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Eight looks</h3><p style="margin:0;color:var(--muted)">Blizzard, RUIN, Ink, or any module's colors, for the minimap, objective tracker, world map and quest log.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">A modern minimap</h3><p style="margin:0;color:var(--muted)">A clean square frame with the zone, coordinates, calendar, mail and clock in its corners, and an N that turns with the map.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Quest log and tracker</h3><p style="margin:0;color:var(--muted)">Flat quest markers, titles that stand out, and zone headers you can't miss.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">One look, everywhere</h3><p style="margin:0;color:var(--muted)">Set every frame at once, or style each on its own, with its own background opacity.</p></div></div>
 </div>
 </section>
-
 <section class="sec">
 <div class="wrap">
-<p class="label">New in 0.4.3 · The Guild page</p>
-<h2 class="h2">Seven tabs for the whole org</h2>
-<p class="intro">Overview, Census, Roster, People, Chat, Watch (officers only) and Bank: the Guild page now covers every guild of the org, the people in it, and keeping RUIN a good place to be.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Census</h3><p style="margin:0;color:var(--muted)">Every guild of the org at a glance: members, online, average level, the guild master and when they were last on, RUIN users and free slots. Org totals, today's peak, a 30-day and a 24-hour graph, and where members are.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Census search</h3><p style="margin:0;color:var(--muted)">One box finds a guild, its tag, a guild master, a player or a zone, even with look-alike letters. Type recruiting or free 50 for guilds with room.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">People</h3><p style="margin:0;color:var(--muted)">The hierarchy of every guild, inactive members, and everyone by class, zone, level or profession. Officers hear once when their guild master has been away a few days.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Appointed offices</h3><p style="margin:0;color:var(--muted)">Guild masters name a Treasurer, a Recruiter, a Raid leader or any title they like. Everyone in RUIN sees who holds what, and modules use it: the Treasurer keeps Exchange's treasury book.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">The Watch</h3><p style="margin:0;color:var(--muted)">Report a player with /ruin report, the right-click menu, People or a chat line. An officer online takes it as a case every officer of the org sees, then warns, mutes, hides, resolves or dismisses, under a cover name if they like. Everything is logged.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Sanctions follow the BattleTag</h3><p style="margin:0;color:var(--muted)">A mute or hide covers every character of that player: each RUIN shares a salted hash of its BattleTag that can't be read back or matched across orgs. Only the org admin can sanction an officer.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Chat tools</h3><p style="margin:0;color:var(--muted)">Search the chat, pin lines, and click a line to whisper, report or copy it; officers delete a line for everyone. Block words of your own, and org-wide ones set by the admin.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Join screen</h3><p style="margin:0;color:var(--muted)">Players outside the org's guilds type the key phrase, find a guild's members online and ask to join. The request reaches the members who can invite, with Invite and Decline.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Update tools</h3><p style="margin:0;color:var(--muted)">A short What's new letter after each update. Right-click a player for their RUIN version, Ask to update for officers, and Report to the Watch.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Guild bank snapshots</h3><p style="margin:0;color:var(--muted)">When a guildmate opens the guild bank with RUIN on, everyone in the guild can see what it holds and its gold on the Bank tab, with search and the snapshot's age.</p></div></div>
+<p class="label">Planner</p>
+<h2 class="h2">Ruinous Forever Planner, built in.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Right in the RUIN window</h3><p style="margin:0;color:var(--muted)">With Ruinous Forever Planner installed, its gear, quests, guide and ratings live on their own page.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Org goals</h3><p style="margin:0;color:var(--muted)">See who in RUIN needs drops from which dungeon, and find them a group.</p></div><div style="background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);padding:20px"><h3 style="margin:0 0 6px;font-size:20px;color:#fff">Crafters and prices</h3><p style="margin:0;color:var(--muted)">Gear targets show who in RUIN can craft them, priced by RUIN Exchange.</p></div></div>
 </div>
 </section>
-
-<section class="sec">
-<div class="wrap">
-<p class="label">What Core enables</p>
-<h2 class="h2">Every module talks through Core</h2>
-<p class="intro">Each module is its own download. Install any of them, in any combination; each one adds a page to the RUIN window and uses Core to reach the rest of the org.</p>
-<div class="hub">
-<a class="node" href="finder.html" style="--c:#d24f8a"><b>Finder</b><span>Who in RUIN is looking for a group</span></a>
-<a class="node" href="pathfinder.html" style="--c:#4f9a3a"><b>Pathfinder</b><span>Questing routes and a tracker</span></a>
-<a class="node" href="codex.html" style="--c:#8a52d6"><b>Codex</b><span>Dungeons, drops and upgrades</span></a>
-<a class="node" href="muster.html" style="--c:#d9622b"><b>Muster</b><span>Events and role sign-ups</span></a>
-<div class="node core"><b>RUIN Core</b><span>Org key · hidden channels · chat · presence · RUIN window</span></div>
-<a class="node" href="exchange.html" style="--c:#d69a2a"><b>Exchange</b><span>Shared prices and crafters</span></a>
-<div class="node next" style="--c:#5d6b8f"><b>Your idea</b><span>Any new module plugs into Core the same way</span></div>
-</div>
-</div>
-</section>
-
-<section class="sec winsec" id="window">
-<div class="wrap">
-<p class="label">New in 0.3.7 · The RUIN window</p>
-<h2 class="h2">Built from the RUIN Companion brief</h2>
-<p class="intro">Dark navy with steel-blue edges, the gold RUIN mark, and a tab across the top for each module. The same look runs through every page, dialog and on-screen frame of the app.</p>
-<div class="two">
-<div class="boxbox"><div class="wow" style="--th:#e6b862" role="img" aria-label="Mock of the RUIN Gaming Companion App window on the Guild page"><div class="wow-ttl">RUIN<i>Gaming Companion App</i></div><span class="wow-x">×</span><div class="wow-in"><div class="wow-hd"><span class="wow-ic" style="overflow:hidden"><svg viewBox="38 -7.2 164 153.2" aria-hidden="true" style="width:36px;height:34px"><defs><linearGradient id="wi1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e1a0"></stop><stop offset="1" stop-color="#c9952f"></stop></linearGradient></defs><g fill="url(#wi1g)" stroke="#1a1408" stroke-width="1.6" stroke-linejoin="round"><path d="M106 40L57 -4.2C59.1 13.2 81.8 32.3 99.3 47.4ZM106 46.2L45.4 11.2C51.5 28.7 79.3 43.5 100.8 55.3ZM106 52.4L41 32.5C50.4 48 80 56 102.9 62.4ZM106 58.6L44.2 54.3C55.7 66.6 83.6 67.6 105.3 68.6ZM106 64.8L54.6 72.9C66.6 82.1 89.6 77.5 107.5 74.2ZM106 71L68.9 86C80.2 92.6 96.6 85 109.4 79.3ZM106 42L80.1 23.2C77.9 37.2 90.2 44.8 99.5 50.9ZM106 48.8L78.2 37.6C79 51.5 91.9 55.6 101.9 59ZM106 55.6L79.3 51.8C82.9 64.6 95.1 65.2 104.5 66ZM106 62.4L83.1 64.8C88.9 75.8 99.1 73.7 107 72.3ZM134 40L183 -4.2C180.9 13.2 158.2 32.3 140.7 47.4ZM134 46.2L194.6 11.2C188.5 28.7 160.7 43.5 139.2 55.3ZM134 52.4L199 32.5C189.6 48 160 56 137.1 62.4ZM134 58.6L195.8 54.3C184.3 66.6 156.4 67.6 134.7 68.6ZM134 64.8L185.4 72.9C173.4 82.1 150.4 77.5 132.5 74.2ZM134 71L171.1 86C159.8 92.6 143.4 85 130.6 79.3ZM134 42L159.9 23.2C162.1 37.2 149.8 44.8 140.5 50.9ZM134 48.8L161.8 37.6C161 51.5 148.1 55.6 138.1 59ZM134 55.6L160.7 51.8C157.1 64.6 144.9 65.2 135.5 66ZM134 62.4L156.9 64.8C151.1 75.8 140.9 73.7 133 72.3ZM104.4 79.1Q91.2 103.8 91.9 117.5Q103.2 109.7 114.5 84ZM109.1 82.1Q99.9 117.3 102.9 134.1Q113 120.4 120.1 84.6ZM114.4 84Q113.3 126 120 144Q126.7 126 125.6 84ZM119.9 84.6Q127 120.4 137.1 134.1Q140.1 117.3 130.9 82.1ZM125.5 84Q136.8 109.7 148.1 117.5Q148.8 103.8 135.6 79.1Z"></path><circle cx="120" cy="60" r="25"></circle></g><circle cx="120" cy="60" r="19.5" fill="none" stroke="#1a1408" stroke-width="2.4"></circle><text x="120" y="69.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#1a1408">R</text></svg></span><div class="wow-tt"><b>Guild &amp; Community</b><i>One banner for every RUIN guild</i></div><div class="wow-mo" aria-hidden="true"><div class="mo-rod"></div><span class="mo-bn" style="left:70px;background:#2f5bd3"></span><span class="mo-bn mid" style="left:122px;background:#c41e3a"></span><span class="mo-bn" style="left:180px;background:#2f5bd3"></span></div></div><div class="wow-bd"><div style="font-size:13px;color:#95a6bf"><b style="color:#e6b862">RUIN</b> &nbsp;·&nbsp; 3 guilds &nbsp;·&nbsp; Org chat <span style="color:#5cd973">connected</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px"><div><p class="wow-h">Guild online <span style="font-weight:400;color:#95a6bf;font-size:12px">&nbsp;4/48 in Briar Fang · 14 with RUIN</span></p><div class="wow-rows" style="font-size:13px"><div><span style="color:#c79c6e">Cara Cole</span> &nbsp;<span style="color:#e9edf4">24</span> &nbsp;<span style="color:#95a6bf">Warrior</span> &nbsp;<span style="color:#5cd973">Online</span><span style="float:right;color:#54b7d9">RUIN</span></div><div><span style="color:#fff569">Dan Dusk</span> &nbsp;<span style="color:#e9edf4">31</span> &nbsp;<span style="color:#95a6bf">Rogue</span> &nbsp;<span style="color:#5cd973">Online</span><span style="float:right;color:#54b7d9">RUIN</span></div><div><span style="color:#f58cba">Eve Ember</span> &nbsp;<span style="color:#e9edf4">22</span> &nbsp;<span style="color:#95a6bf">Paladin</span> &nbsp;<span style="color:#f2bf3f">Away</span><span style="float:right;color:#54b7d9">RUIN</span></div><div><span style="color:#ABD473">Bran Hollow</span> &nbsp;<span style="color:#e9edf4">19</span> &nbsp;<span style="color:#95a6bf">Hunter</span> &nbsp;<span style="color:#5cd973">Online</span><span style="float:right;color:#54b7d9"></span></div><div><span style="color:#69ccf0">Alice Ash</span> &nbsp;<span style="color:#e9edf4">27</span> &nbsp;<span style="color:#95a6bf">Mage</span> &nbsp;<span style="color:#5cd973">Online</span><span style="float:right;color:#e6b862">[Ashen]</span></div></div><div style="text-align:center;color:#54b7d9;font-size:12px;margin-top:8px">Because great games are better together.</div></div><div style="display:flex;flex-direction:column;gap:12px"><div><p class="wow-h">Guild message of the day</p><div style="font-size:13px;padding:6px 2px 0">Welcome to RUIN! Joint raid Saturday 20:00, all guilds.<br><span style="color:#95a6bf">- Leadership</span></div></div><div><p class="wow-h">RUIN community links</p><div class="wow-rows" style="font-size:13px"><div>Discord<span style="color:#95a6bf;margin-left:10px">discord.gg/…</span><span class="wow-wbtn" style="float:right;padding:0 8px">Copy</span></div><div>Website<span style="color:#95a6bf;margin-left:10px">ruin…</span><span class="wow-wbtn" style="float:right;padding:0 8px">Copy</span></div><div>Twitch<span style="color:#95a6bf;margin-left:10px">twitch.tv/…</span><span class="wow-wbtn" style="float:right;padding:0 8px">Copy</span></div></div></div></div></div></div></div><div class="wow-tabs"><span class="on">Guild</span><span>Finder</span><span>Muster</span><span>Pathfinder</span><span>Codex</span><span>Exchange</span><span>Settings</span></div></div></div>
-<div class="feat">
-<div><b>The RUIN mark</b><span>Gold wordmark, "Gaming Companion App" and your connection to RUIN in the title bar. Escape closes it, with the game's own sounds.</span></div>
-<div><b>A tab per module</b><span>Guild, Finder, Muster, Pathfinder, Codex, Exchange and Settings across the top, shown only for what you install, in the order you choose under Settings. Guild and Settings keep RUIN's navy, teal and gold; each module's page wears its own addon's color.</span></div>
-<div><b>Guild and Settings pages</b><span>The roster, message of the day and community links on one page; the org key, chat and display options and feedback on the other.</span></div>
-<div><b>A header for every page</b><span>The module's icon in a ring of its colour, the app name, the page title and a small animated scene. Untick Animated page headers in Settings for still headers.</span></div>
-<div><b>Couch ready</b><span>Couch mode scales the whole window to 115% for a Steam Deck or a TV.</span></div>
-</div>
-</div>
-<div class="heads"><div class="headcard" style="--th:#2f5bd3"><div class="wow-hd"><span class="wow-ic" style="overflow:hidden"><svg viewBox="38 -7.2 164 153.2" aria-hidden="true" style="width:36px;height:34px"><defs><linearGradient id="wi2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e1a0"></stop><stop offset="1" stop-color="#c9952f"></stop></linearGradient></defs><g fill="url(#wi2g)" stroke="#1a1408" stroke-width="1.6" stroke-linejoin="round"><path d="M106 40L57 -4.2C59.1 13.2 81.8 32.3 99.3 47.4ZM106 46.2L45.4 11.2C51.5 28.7 79.3 43.5 100.8 55.3ZM106 52.4L41 32.5C50.4 48 80 56 102.9 62.4ZM106 58.6L44.2 54.3C55.7 66.6 83.6 67.6 105.3 68.6ZM106 64.8L54.6 72.9C66.6 82.1 89.6 77.5 107.5 74.2ZM106 71L68.9 86C80.2 92.6 96.6 85 109.4 79.3ZM106 42L80.1 23.2C77.9 37.2 90.2 44.8 99.5 50.9ZM106 48.8L78.2 37.6C79 51.5 91.9 55.6 101.9 59ZM106 55.6L79.3 51.8C82.9 64.6 95.1 65.2 104.5 66ZM106 62.4L83.1 64.8C88.9 75.8 99.1 73.7 107 72.3ZM134 40L183 -4.2C180.9 13.2 158.2 32.3 140.7 47.4ZM134 46.2L194.6 11.2C188.5 28.7 160.7 43.5 139.2 55.3ZM134 52.4L199 32.5C189.6 48 160 56 137.1 62.4ZM134 58.6L195.8 54.3C184.3 66.6 156.4 67.6 134.7 68.6ZM134 64.8L185.4 72.9C173.4 82.1 150.4 77.5 132.5 74.2ZM134 71L171.1 86C159.8 92.6 143.4 85 130.6 79.3ZM134 42L159.9 23.2C162.1 37.2 149.8 44.8 140.5 50.9ZM134 48.8L161.8 37.6C161 51.5 148.1 55.6 138.1 59ZM134 55.6L160.7 51.8C157.1 64.6 144.9 65.2 135.5 66ZM134 62.4L156.9 64.8C151.1 75.8 140.9 73.7 133 72.3ZM104.4 79.1Q91.2 103.8 91.9 117.5Q103.2 109.7 114.5 84ZM109.1 82.1Q99.9 117.3 102.9 134.1Q113 120.4 120.1 84.6ZM114.4 84Q113.3 126 120 144Q126.7 126 125.6 84ZM119.9 84.6Q127 120.4 137.1 134.1Q140.1 117.3 130.9 82.1ZM125.5 84Q136.8 109.7 148.1 117.5Q148.8 103.8 135.6 79.1Z"></path><circle cx="120" cy="60" r="25"></circle></g><circle cx="120" cy="60" r="19.5" fill="none" stroke="#1a1408" stroke-width="2.4"></circle><text x="120" y="69.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#1a1408">R</text></svg></span><div class="wow-tt"><b>RUIN Core</b><i>One banner for every RUIN guild</i></div><div class="wow-mo" aria-hidden="true"><div class="mo-rod"></div><span class="mo-bn" style="left:70px;background:#2f5bd3"></span><span class="mo-bn mid" style="left:122px;background:#c41e3a"></span><span class="mo-bn" style="left:180px;background:#2f5bd3"></span></div></div><p><b style="color:#f2d48a">Core (Guild page)</b> · hanging Alliance banners</p></div><div class="headcard" style="--th:#d24f8a"><div class="wow-hd"><span class="wow-ic"><svg viewBox="0 0 100 100" fill="none" stroke="#f2d48a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"></circle><path d="M61 61 L88 88"></path><circle cx="42" cy="36" r="7"></circle><path d="M29 56 C32 47 52 47 55 56"></path></svg></span><div class="wow-tt"><b>Finder</b><i>Who in RUIN wants to group, right now</i></div><div class="wow-mo" aria-hidden="true"><span class="mo-note" style="left:62px;top:9px;--r:-6deg"></span><span class="mo-note" style="left:112px;top:20px;--r:4deg;animation-delay:-1s"></span><span class="mo-note" style="left:160px;top:6px;--r:-2deg;animation-delay:-2s"></span><span class="mo-note" style="left:204px;top:22px;--r:7deg;animation-delay:-.5s"></span></div></div><p><b style="color:#f2d48a">Finder</b> · notes pinned to a board</p></div><div class="headcard" style="--th:#4f9a3a"><div class="wow-hd"><span class="wow-ic"><svg viewBox="0 0 100 100" fill="none" stroke="#f2d48a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"></circle><path d="M50 18 L60 50 L50 82 L40 50 Z"></path></svg></span><div class="wow-tt"><b>Pathfinder</b><i>Leveling and quest guide</i></div><div class="wow-mo" aria-hidden="true"><svg class="mo-path" viewBox="0 0 250 66" preserveAspectRatio="none"><path d="M40 52 C80 52 90 18 130 22 S190 50 240 16"></path></svg><i class="mo-walker"></i></div></div><p><b style="color:#f2d48a">Pathfinder</b> · a walker on a dotted trail</p></div><div class="headcard" style="--th:#8a52d6"><div class="wow-hd"><span class="wow-ic"><svg viewBox="0 0 100 100" fill="none" stroke="#f2d48a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22 C30 16 42 18 50 26 C58 18 70 16 86 22 V80 C70 74 58 76 50 84 C42 76 30 74 14 80 Z"></path><path d="M50 26 V84"></path></svg></span><div class="wow-tt"><b>Codex</b><i>Macros, commands and the journal</i></div><div class="wow-mo" aria-hidden="true"><svg class="mo-book" viewBox="0 0 100 100" fill="none" stroke="#f2d48a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22 C30 16 42 18 50 26 C58 18 70 16 86 22 V80 C70 74 58 76 50 84 C42 76 30 74 14 80 Z"></path><path d="M50 26 V84"></path></svg><i class="mo-rune" style="left:96px;top:10px;animation-delay:0s">ᚱ</i><i class="mo-rune" style="left:128px;top:40px;animation-delay:-0.8s">ᚢ</i><i class="mo-rune" style="left:214px;top:8px;animation-delay:-1.6s">ᛁ</i><i class="mo-rune" style="left:232px;top:38px;animation-delay:-2.2s">ᚾ</i></div></div><p><b style="color:#f2d48a">Codex</b> · a tome with pulsing runes</p></div><div class="headcard" style="--th:#d69a2a"><div class="wow-hd"><span class="wow-ic"><svg viewBox="0 0 100 100" fill="none" stroke="#f2d48a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="30" rx="30" ry="11"></ellipse><path d="M20 30 V50 C20 56 34 61 50 61 C66 61 80 56 80 50 V30"></path><path d="M20 50 V70 C20 76 34 81 50 81 C66 81 80 76 80 70 V50"></path></svg></span><div class="wow-tt"><b>Exchange</b><i>Every member's market knowledge, pooled</i></div><div class="wow-mo" aria-hidden="true"><div class="mo-lines"></div><i class="mo-coin" style="left:120px;background:radial-gradient(circle at 35% 35%,#fff3b0,#d8a531 60%,#8a6114)"></i><i class="mo-coin" style="left:160px;animation-delay:-.6s;background:radial-gradient(circle at 35% 35%,#fff,#b8bcc4 60%,#6c7078)"></i><i class="mo-coin" style="left:200px;animation-delay:-1.2s;background:radial-gradient(circle at 35% 35%,#ffd2a8,#c06a2c 60%,#6e3412)"></i></div></div><p><b style="color:#f2d48a">Exchange</b> · ledger lines and coins</p></div><div class="headcard" style="--th:#d9622b"><div class="wow-hd"><span class="wow-ic"><svg viewBox="0 0 100 100" fill="none" stroke="#f2d48a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16 H72 C80 16 84 22 84 28 V84 H34 C26 84 22 78 22 72 Z"></path><path d="M36 38 H70 M36 52 H70 M36 66 H58"></path></svg></span><div class="wow-tt"><b>Muster</b><i>Events, rallies and bounties</i></div><div class="wow-mo" aria-hidden="true"><i class="mo-torch" style="left:92px"><b></b></i><span class="mo-pen" style="left:130px"></span><span class="mo-pen" style="left:166px;animation-delay:-1s"></span><i class="mo-torch" style="left:214px"><b style="animation-delay:-.4s"></b></i></div></div><p><b style="color:#f2d48a">Muster</b> · flickering torches and pennants</p></div>
-</div>
-</section>
-
 <section class="sec alt" id="setup">
 <div class="wrap">
 <p class="label">Setup</p>
 <h2 class="h2">Raise the banner in three steps</h2>
-<p class="intro">Done once for the whole org. Members don't type anything. Step by step, with screenshots: <a href="org-guide.html" style="color:var(--gold2)">the Org setup guide</a> (also as a <a href="RUIN_Org_Setup_Guide.pdf" style="color:var(--gold2)">PDF</a>).</p>
+<p class="intro">Done once for the whole org. Members don't lift a finger. Step by step: <a href="org-guide.html" style="color:var(--gold2)">the Org setup guide</a> (also as a <a href="RUIN_Org_Setup_Guide.pdf" style="color:var(--gold2)">PDF</a>).</p>
 <div class="steps">
-<div class="step"><span class="n">1</span><h3>The org admin creates the key</h3><p>RUIN's main guild master opens <code>/ruin</code>, opens Settings and presses Create org key, then Add guild for each RUIN guild with its officer rank.</p></div>
-<div class="step"><span class="n">2</span><h3>Send it to each guild leader</h3><p>Target the other guild's leader and press Send key to target. They see an Accept prompt. Or give them the org's key phrase to type under Import key.</p></div>
-<div class="step"><span class="n">3</span><h3>Members get it automatically</h3><p>Inside each guild, officers share the key with members as they log in. Officers also receive the officer channel.</p></div>
+<div class="step"><span class="n">1</span><h3>Create the org</h3><p>RUIN's lead guild master creates the org and adds each RUIN guild. A setup guide walks them through it.</p></div>
+<div class="step"><span class="n">2</span><h3>Invite each guild</h3><p>One click sends it to each guild leader, or share the org's key phrase.</p></div>
+<div class="step"><span class="n">3</span><h3>Everyone's in</h3><p>Members join the org automatically as they log in.</p></div>
 </div>
 </div>
 </section>
-
-<section class="sec">
-<div class="wrap">
-<p class="label">Commands</p>
-<h2 class="h2">Everything starts with /ruin</h2>
-<div class="tablebox">
-<table>
-<thead><tr><th>Command</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td>/ruin</td><td>Open or close the RUIN window. Also on a key binding and the addon compartment.</td></tr>
-<tr><td>/ruin guild | settings</td><td>Open the Guild or Settings page.</td></tr>
-<tr><td>/ruin key links</td><td>Org admin: set Discord, website and stream links for everyone.</td></tr>
-<tr><td>/ruin census | people | watch | bank</td><td>Open that part of the Guild page.</td></tr>
-<tr><td>/ruin report [name]</td><td>Report a player to the officers (your target if you don't name one).</td></tr>
-<tr><td>/ruin news</td><td>What's new in this version.</td></tr>
-<tr><td>/ruin status</td><td>Connection status: org, channels, bridge, members online.</td></tr>
-<tr><td>/ruin versions</td><td>Which RUIN versions are running across the org.</td></tr>
-<tr><td>/ruin key send &lt;name&gt;</td><td>Offer the org key to another guild's leader.</td></tr>
-<tr><td>/ruin key join &lt;phrase&gt;</td><td>Join the org with its key phrase (same as typing it under Import key).</td></tr>
-<tr><td>/ruin key newkey [phrase]</td><td>Org admin: a new key phrase, or a new random key, to lock out anyone who left.</td></tr>
-<tr><td>/ruin bridge on | off</td><td>Allow or stop relaying for guildmates without the addon.</td></tr>
-<tr><td>/ruin couch</td><td>Couch mode: the window at 115% for Steam Deck and TV play.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<section class="sec alt" id="suite">
+<section class="sec" id="suite">
 <div class="wrap">
 <p class="label">The suite</p>
 <h2 class="h2">Five modules. Take what you need.</h2>
 <p class="intro">Every module works on its own with Core and fits alongside the others.</p>
 <div class="suite">
-<a class="mod" href="finder.html" style="--c:#d24f8a;--c2:#f08bb6"><div class="bar"></div><div class="in"><span class="tag">Grouping</span><b>Finder</b><p>An org-wide Looking For Group board, where members are and a way to join them, RUIN marks on members' nameplates, and world boss and buff timers.</p><span class="more">Read more</span></div></a>
-<a class="mod" href="pathfinder.html" style="--c:#4f9a3a;--c2:#8fd27a"><div class="bar"></div><div class="in"><span class="tag">Leveling</span><b>Pathfinder</b><p>A leveling checklist with a waypoint arrow and Alliance routes to 30, its own quest database, and who in RUIN has the same quests.</p><span class="more">Read more</span></div></a>
-<a class="mod" href="codex.html" style="--c:#8a52d6;--c2:#c09cf0"><div class="bar"></div><div class="in"><span class="tag">Macros and dungeons</span><b>Codex</b><p>113 ready-made class macros you add in one click, a reference of 47 macro commands with examples, and a dungeon and raid journal with each boss's loot and what RUIN has looted.</p><span class="more">Read more</span></div></a>
-<a class="mod" href="exchange.html" style="--c:#d69a2a;--c2:#f0c66e"><div class="bar"></div><div class="in"><span class="tag">Trade</span><b>Exchange</b><p>Auction prices shared across RUIN, a crafter directory, sell-or-vendor advice, the guild treasury book and a confirmed crafting history.</p><span class="more">Read more</span></div></a>
-<a class="mod" href="muster.html" style="--c:#d9622b;--c2:#f29a6c"><div class="bar"></div><div class="in"><span class="tag">Events</span><b>Muster</b><p>Org-wide events with role sign-ups, the War Room and loot notes, rally points, bounties, an automatic Most Wanted list, and one-press sightings.</p><span class="more">Read more</span></div></a>
+<a class="mod" href="finder.html" style="--c:#d24f8a;--c2:#f08bb6"><div class="bar"></div><div class="in"><span class="tag">Grouping</span><b>Finder</b><p>An org-wide Looking For Group board, where members are and a way to join them, and world boss and buff timers.</p><span class="more">Read more</span></div></a>
+<a class="mod" href="pathfinder.html" style="--c:#4f9a3a;--c2:#8fd27a"><div class="bar"></div><div class="in"><span class="tag">Leveling</span><b>Pathfinder</b><p>Leveling routes planned for the most experience an hour, a smart waypoint, and who in RUIN is questing with you.</p><span class="more">Read more</span></div></a>
+<a class="mod" href="codex.html" style="--c:#8a52d6;--c2:#c09cf0"><div class="bar"></div><div class="in"><span class="tag">Macros and dungeons</span><b>Codex</b><p>Ready-made macros in one click, a dungeon and raid journal with every boss's loot, and the best reward for you.</p><span class="more">Read more</span></div></a>
+<a class="mod" href="exchange.html" style="--c:#d69a2a;--c2:#f0c66e"><div class="bar"></div><div class="in"><span class="tag">Trade</span><b>Exchange</b><p>Auction prices shared across RUIN, who can craft what, a watch list for what you want, and the guild's treasury.</p><span class="more">Read more</span></div></a>
+<a class="mod" href="muster.html" style="--c:#d9622b;--c2:#f29a6c"><div class="bar"></div><div class="in"><span class="tag">Events</span><b>Muster</b><p>Org-wide events with sign-ups and reminders, attendance, rally points, bounties and one-press sightings.</p><span class="more">Read more</span></div></a>
 </div>
 </div>
 </section>
@@ -454,7 +355,7 @@ td:first-child{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px
 <footer class="foot">
 <div class="wrap">
 <div><b>RUIN</b><br>The RUIN Gaming Companion App, for an Alliance organization on WoW Forever's PvP ruleset.</div>
-<p class="limits">Fan-made addons, not affiliated with Blizzard Entertainment. Addon messages cannot be encrypted, so keep truly private officer business in Discord. The org admin can rotate the key at any time to lock out anyone who left.</p>
+<p class="limits">Fan-made addons, not affiliated with Blizzard Entertainment.</p>
 </div>
 </footer>
 
