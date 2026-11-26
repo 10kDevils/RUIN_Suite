@@ -7,7 +7,7 @@ do
     local pf = env.RUIN_API:GetModule("Pathfinder")
     local QB = pf.QB
     local saved = {}
-    for _, k in ipairs({ "Has", "Spots", "Spot", "InLog", "Done", "Quest", "ZoneQuests", "AreaOf", "Prereqs" }) do saved[k] = QB[k] end
+    for _, k in ipairs({ "Has", "Spots", "Spot", "InLog", "Done", "Quest", "ZoneQuests", "AreaOf", "Prereqs", "Field", "ForMe", "ChainFrom" }) do saved[k] = QB[k] end
     local Map = env.RUIN_API.Map
     local realPos = Map.PlayerPos
     local px, py = 0.10, 0.10
@@ -27,6 +27,11 @@ do
     QB.ZoneQuests = function() return { { id = 502, level = 10 } } end
     QB.AreaOf = function() return 12 end
     QB.Prereqs = function() return {} end
+    local fields = {}               -- [qid] = { field = value }: what the quest database says
+    QB.Field = function(q, f) return fields[q] and fields[q][f] end
+    QB.ForMe = function() return true end
+    local chain = {}
+    QB.ChainFrom = function(q) return chain[q] or {} end
     local cdb, adb = env.RUIN_PathfinderCharDB, env.RUIN_PathfinderDB
     local savedRoute, savedStep = cdb.route, cdb.step
     adb.custom["remind-test"] = { id = "remind-test", name = "Remind test", steps = {
@@ -73,6 +78,40 @@ do
     local said = false
     for i = n0 + 1, #alice.chat do if tostring(alice.chat[i]):find("Wolves", 1, true) then said = true end end
     check(not said, "nothing for a quest you already have")
+
+    -- quests you can't take yet get no reminder
+    have[501] = nil
+    local done = {}
+    QB.Done = function(q) return done[q] or false end
+    local function remindsFor(q, x, y)
+        pf.ResetReminders()
+        px, py = 0.10, 0.10; pf.CheckReminders()
+        px, py = x, y
+        local n = #alice.chat
+        pf.CheckReminders()
+        for i = n + 1, #alice.chat do if tostring(alice.chat[i]):find(world[q].name, 1, true) then return true end end
+        return false
+    end
+    QB.Prereqs = function(q) return q == 502 and { 490 } or {} end
+    check(not remindsFor(502, 0.15, 0.70) and not pf.CanTakeNow(502), "no reminder for a quest whose earlier quest you haven't done")
+    done[490] = true
+    check(remindsFor(502, 0.15, 0.70), "once it's done, the reminder comes")
+    QB.Prereqs = function() return {} end
+    chain[502] = { 480 }
+    check(not pf.CanTakeNow(502), "nor one whose data only says another quest leads into it, until that one's done")
+    done[480] = true
+    check(pf.CanTakeNow(502), "(done: fine)")
+    fields[502] = { exclusiveTo = { 470 } }
+    done[470] = true
+    check(not pf.CanTakeNow(502), "nor one ruled out by a quest you chose instead")
+    fields[502] = { preQuestSingle = { -460 } }
+    done[460] = true
+    check(not pf.CanTakeNow(502), "nor one closed by a quest you've done")
+    fields[502] = { requiredMaxLevel = 5 }
+    check(not pf.CanTakeNow(502), "nor one you've outgrown")
+    fields[502] = nil
+    check(not pf.CanTakeNow(99999), "nor a quest the database doesn't know")
+    check(pf.CanTakeNow(502), "and one you can take is still fine")
 
     for k, v in pairs(saved) do QB[k] = v end
     Map.PlayerPos = realPos
