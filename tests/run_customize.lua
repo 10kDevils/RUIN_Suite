@@ -74,14 +74,19 @@ do
     function sb:GetStatusBarTexture() return fill2 end
     function sb:SetStatusBarColor(r, g, b) self.col = { r, g, b } end
     function sb:GetStatusBarColor() return self.col[1], self.col[2], self.col[3] end
-    local expBar = { StatusBar = sb, ExhaustionLevelFillBar = { SetTexture = function() end, SetVertexColor = function() end } }
+    local tick = env.CreateFrame("Button", nil, sb)
+    tick:SetSize(16, 16)
+    local tickArt = region(1)
+    function tick:GetNormalTexture() return tickArt end
+    local expBar = { StatusBar = sb, ExhaustionTick = tick, ExhaustionLevelFillBar = { SetTexture = function() end, SetVertexColor = function() end } }
     local frameArt = region(1)
     env.MainStatusTrackingBarContainer = { bars = { expBar }, BarFrameTexture = frameArt }
     check(XP.Report():find("xp", 1, true), "a bar in the status tracking container is found: " .. XP.Report())
     XP.SetStyle("muster")
     check(fill2.tex:find("WHITE8X8") and frameArt.a == 0, "and styled, with the container's frame art hidden")
+    check(tickArt.a == 0 and #XP.errors == 0, "the rested marker's art gives way to a glow in the look's accent")
     XP.SetStyle("blizzard")
-    check(fill2.tex == "atlas-fill" and frameArt.a == 1, "and given back")
+    check(fill2.tex == "atlas-fill" and frameArt.a == 1 and tickArt.a == 1, "and given back, the marker too")
     env.MainStatusTrackingBarContainer = nil
     st:Select(1)
 end
