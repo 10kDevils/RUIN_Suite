@@ -227,6 +227,16 @@ do
     bags:Hide()
     CR.PlaceBagButton()
     check(not CR.ui.bagButton:IsShown(), "it goes with them")
+    bags:Show()
+    local printed = {}
+    local realPrint = ex.Print
+    ex.Print = function(_, m) printed[#printed + 1] = m end
+    CR.Report()
+    ex.Print = realPrint
+    local all = table.concat(printed, "\n")
+    check(all:find("Bags open: ContainerFrame1", 1, true) and all:find("Flowering Artisan Herbs in bag 0 slot 1: fill with 20 Mountain Silversage", 1, true),
+          "/exchange crates says where your bags are and what each crate gets")
+    bags:Hide()
     env.ContainerFrame1 = nil
     -- its choice window: the cheapest you carry enough of is picked
     local picked
