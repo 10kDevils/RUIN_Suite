@@ -210,8 +210,24 @@ do
     b.secure.GetAttribute = function(_, k) return attrs[k] end
     b.secure:GetScript("PreClick")(b.secure)
     check(b.secure:GetAttribute("type") == "item" and b.secure:GetAttribute("item") == "0 1", "a click uses the first crate (" .. tostring(b.secure:GetAttribute("item")) .. ")")
+    attrs.item = "0 3"
     b.secure:GetScript("PreClick")(b.secure)
-    check(b.secure:GetAttribute("type") == nil, "once per press (the key's down and up)")
+    check(attrs.item == "0 3", "the same press isn't aimed again")
+    attrs.item = "0 1"
+    -- beside your bags while they're open
+    local bags = env.CreateFrame("Frame", "ContainerFrame1", env.UIParent)
+    env.ContainerFrame1 = bags
+    bags:Hide()
+    CR.HookBags()
+    CR.RefreshFill()
+    check(CR.ui.bagButton and not CR.ui.bagButton:IsShown(), "the bag button waits for your bags to open")
+    bags:Show()
+    CR.RefreshFill()
+    check(CR.ui.bagButton:IsShown() and CR.ui.bagButton:GetText() == "Fill crates (2)", "and sits beside them when there's a crate to fill")
+    bags:Hide()
+    CR.PlaceBagButton()
+    check(not CR.ui.bagButton:IsShown(), "it goes with them")
+    env.ContainerFrame1 = nil
     -- its choice window: the cheapest you carry enough of is picked
     local picked
     local opts = {
