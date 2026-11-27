@@ -64,5 +64,24 @@ do
     check(L.SetAllStyles("codex") and XP.Style() == "codex", "All styles includes the experience bar")
     L.SetAllStyles("blizzard")
     env.MainMenuExpBar, env.MainMenuXPBarTexture0, env.MainMenuXPBarTexture1 = nil, nil, nil
+    -- newer clients: the bars sit in a status tracking container, each a frame holding a StatusBar
+    local fill2 = { tex = "atlas-fill" }
+    function fill2:SetTexture(t) self.tex = t end
+    function fill2:GetTexture() return self.tex end
+    local sb = env.CreateFrame("Frame", nil, env.UIParent)
+    sb:SetSize(800, 10)
+    sb.col = { 1, 1, 1 }
+    function sb:GetStatusBarTexture() return fill2 end
+    function sb:SetStatusBarColor(r, g, b) self.col = { r, g, b } end
+    function sb:GetStatusBarColor() return self.col[1], self.col[2], self.col[3] end
+    local expBar = { StatusBar = sb, ExhaustionLevelFillBar = { SetTexture = function() end, SetVertexColor = function() end } }
+    local frameArt = region(1)
+    env.MainStatusTrackingBarContainer = { bars = { expBar }, BarFrameTexture = frameArt }
+    check(XP.Report():find("xp", 1, true), "a bar in the status tracking container is found: " .. XP.Report())
+    XP.SetStyle("muster")
+    check(fill2.tex:find("WHITE8X8") and frameArt.a == 0, "and styled, with the container's frame art hidden")
+    XP.SetStyle("blizzard")
+    check(fill2.tex == "atlas-fill" and frameArt.a == 1, "and given back")
+    env.MainStatusTrackingBarContainer = nil
     st:Select(1)
 end
