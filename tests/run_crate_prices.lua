@@ -64,11 +64,11 @@ do
     local r1 = CR.ui.rows[1]
     check(r1:GetText():find("20 Dream Dust", 1, true) and W.PlainMoney(r1.price:GetText()):find("2g", 1, true), "each row shows the bundle and its cost (" .. W.PlainMoney(r1.price:GetText()) .. ")")
     check(CR.ui.rows[4].price:GetText():find("none yet", 1, true), "a filler with no price says none yet")
-    check(W.PlainMoney(CR.ui.card.total:GetText()):find("Cheapest fill:|r 6 Small Brilliant Shard  1g 20s", 1, true), "the card names the cheapest bundle, since any one fills it (" .. W.PlainMoney(CR.ui.card.total:GetText()) .. ")")
+    check(W.PlainMoney(CR.ui.card.total:GetText()):find("Cheapest fill:|r 6 Small Brilliant Shard", 1, true) and W.PlainMoney(CR.ui.card.totalPrice:GetText()) == "1g 20s", "the card names the cheapest bundle, since any one fills it (" .. W.PlainMoney(CR.ui.card.totalPrice:GetText()) .. ")")
     check(not CR.ui.card.total:GetText():find("Whole", 1, true), "no whole-crate total")
     db.prices[14344] = { p = 3000, t = env.GetServerTime() }
     CR.Draw()
-    check(W.PlainMoney(CR.ui.card.total:GetText()):find("2 Large Brilliant Shard  60s", 1, true), "a newly priced cheaper bundle takes its place")
+    check(CR.ui.card.total:GetText():find("2 Large Brilliant Shard", 1, true) and W.PlainMoney(CR.ui.card.totalPrice:GetText()) == "60s", "a newly priced cheaper bundle takes its place")
     CR.ui.rows[3]:GetScript("OnClick")(CR.ui.rows[3])
     check(typed == '"Small Brilliant Shard"' and started == 2, "clicking a row searches for that item")
     CR.ui.rows[1]:GetScript("OnClick")(CR.ui.rows[1])
