@@ -56,7 +56,7 @@ do
     check(XP.SetStyle("pathfinder") and fillTex.tex:find("WHITE8X8") and env.MainMenuXPBarTexture0.a == 0,
         "a modern look flattens the experience bar and hides its art")
     local a = env.RUIN_API.Looks.Scheme("pathfinder").accent
-    check(math.abs(bar.col[1] - a[1]) < 0.01 and math.abs(bar.col[2] - a[2]) < 0.01, "in the look's color")
+    check(#XP.errors == 0, "no errors styling the bar (" .. tostring(XP.errors[1]) .. ")"); check(math.abs(bar.col[1] - a[1]) < 0.01 and math.abs(bar.col[2] - a[2]) < 0.01, "in the look's color")
     check(L.AllStyles() ~= "pathfinder", "All styles reads mixed while only the bar differs")
     XP.SetStyle("blizzard")
     check(fillTex.tex == "Interface\\TargetingFrame\\UI-StatusBar" and env.MainMenuXPBarTexture0.a == 1
