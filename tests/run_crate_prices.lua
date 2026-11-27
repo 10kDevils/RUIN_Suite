@@ -199,6 +199,26 @@ do
                   { itemID = 990001, stackCount = 1, hyperlink = alice.items[990001].link }, { itemID = 990002, stackCount = 1, hyperlink = alice.items[990002].link } }
     local f = CR.Fillable()
     check(#f == 2 and f[1].slot == 1 and f[2].slot == 3, "the unfilled crates in your bags are found (" .. #f .. "), not sealed ones")
+    -- the reagent bag (bag 5) too
+    local CC = env.C_Container
+    local realN, realI = CC.GetContainerNumSlots, CC.GetContainerItemInfo
+    CC.GetContainerNumSlots = function(bag) if bag == 5 then return 1 end return realN(bag) end
+    CC.GetContainerItemInfo = function(bag, slot) if bag == 5 then return alice.bag[1] end return realI(bag, slot) end
+    f = CR.Fillable()
+    check(#f == 3 and f[3].bag == 5, "and in the reagent bag")
+    -- reagents in the reagent bag count, even where the game's own count leaves them out
+    env.GetItemCount = function() return 0 end
+    CC.GetContainerNumSlots = function(bag) if bag == 5 then return 2 end return realN(bag) end
+    CC.GetContainerItemInfo = function(bag, slot)
+        if bag == 5 then return slot == 1 and { itemID = 13467, stackCount = 15 } or { itemID = 13467, stackCount = 5 } end
+        return realI(bag, slot)
+    end
+    Server:Advance(0.1)
+    local c2 = CR.FillChoice("Flowering Artisan Herbs")
+    check(c2 and c2.name == "Icecap", "reagents in the reagent bag are counted, across stacks (" .. tostring(c2 and c2.name) .. ")")
+    env.GetItemCount = function(id) return counts[id] or 0 end
+    CC.GetContainerNumSlots, CC.GetContainerItemInfo = realN, realI
+    Server:Advance(0.1)
     local c = CR.FillChoice("Flowering Artisan Herbs")
     check(c and c.name == "Mountain Silversage" and c.n == 20, "it fills with the cheapest bundle you carry enough of (" .. tostring(c and c.name) .. ")")
     local page = env.CreateFrame("Frame", nil, env.UIParent)
