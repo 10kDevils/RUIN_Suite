@@ -234,6 +234,17 @@ do
     b.secure:GetScript("PreClick")(b.secure)
     check(attrs.item == "0 3", "the same press isn't aimed again")
     attrs.item = "0 1"
+    -- with the reagent in your bags, the same press picks it for the crate
+    alice.bag[5] = { itemID = 13465, stackCount = 5 }
+    alice.bag[6] = { itemID = 13465, stackCount = 20 }
+    Server:Advance(1)
+    CR.filling = nil
+    b.secure:GetScript("PreClick")(b.secure)
+    check(attrs.type == "macro" and attrs.macrotext == "/use 0 1\n/use 0 6", "a click uses the crate and picks the biggest stack of the cheapest bundle (" .. tostring(attrs.macrotext) .. ")")
+    alice.bag[5], alice.bag[6] = nil, nil
+    Server:Advance(1)
+    CR.filling = nil
+    b.secure:GetScript("PreClick")(b.secure)
     -- beside your bags while they're open
     local bags = env.CreateFrame("Frame", "ContainerFrame1", env.UIParent)
     env.ContainerFrame1 = bags
