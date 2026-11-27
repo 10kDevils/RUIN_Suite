@@ -238,6 +238,20 @@ do
           "/exchange crates says where your bags are and what each crate gets")
     bags:Hide()
     env.ContainerFrame1 = nil
+    -- a bag addon's window, named after its skin
+    Server:Advance(3)
+    local bg = env.CreateFrame("Frame", "Baganator_CategoryViewBackpackViewFrameblizzard", env.UIParent)
+    env.Baganator_CategoryViewBackpackViewFrameblizzard = bg
+    bg:Show()
+    CR.bagsOpened = true                                  -- as when you press your bag key
+    local _, bn = CR.OpenBags()
+    check(bn == "Baganator_CategoryViewBackpackViewFrameblizzard", "Baganator's bag window is found (" .. tostring(bn) .. ")")
+    CR.RefreshFill()
+    check(CR.ui.bagButton:IsShown(), "and the button sits beside it")
+    bg:Hide()
+    CR.PlaceBagButton()
+    check(not CR.ui.bagButton:IsShown(), "and goes when it closes")
+    env.Baganator_CategoryViewBackpackViewFrameblizzard = nil
     -- its choice window: the cheapest you carry enough of is picked
     local picked
     local opts = {
