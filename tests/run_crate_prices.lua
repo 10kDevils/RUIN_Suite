@@ -177,3 +177,73 @@ do
     f:Hide()
     env.AuctionHouseFrame, env.AuctionCategories = nil, nil
 end
+
+print("Exchange: filling Waylaid Crates from your bags")
+do
+    local env = alice.env
+    local ex = env.RUIN_API:GetModule("Exchange")
+    local db = env.RUIN_ExchangeDB
+    local CR = ex.Crates
+    local saved = { [13463] = db.prices[13463], [13465] = db.prices[13465], [13466] = db.prices[13466], [13467] = db.prices[13467] }
+    db.prices[13463] = { p = 1300, t = env.GetServerTime() }     -- Dreamfoil
+    db.prices[13465] = { p = 900, t = env.GetServerTime() }      -- Mountain Silversage
+    db.prices[13466] = { p = 400, t = env.GetServerTime() }      -- Plaguebloom (not enough of it)
+    db.prices[13467] = nil                                       -- Icecap
+    alice.items[990001] = { name = "Waylaid Crate: Flowering Artisan Herbs", link = "|cffffffff|Hitem:990001::|h[Waylaid Crate: Flowering Artisan Herbs]|h|r", q = 1 }
+    alice.items[990002] = { name = "Sealed Waylaid Crate: Flowering Artisan Herbs", link = "|cffffffff|Hitem:990002::|h[Sealed Waylaid Crate: Flowering Artisan Herbs]|h|r", q = 1 }
+    local counts = { [13463] = 40, [13465] = 25, [13466] = 5, [13467] = 20 }
+    local realCount = env.GetItemCount
+    env.GetItemCount = function(id) return counts[id] or 0 end
+    local realBag = alice.bag
+    alice.bag = { { itemID = 990001, stackCount = 1, hyperlink = alice.items[990001].link }, { itemID = 2589, stackCount = 5 },
+                  { itemID = 990001, stackCount = 1, hyperlink = alice.items[990001].link }, { itemID = 990002, stackCount = 1, hyperlink = alice.items[990002].link } }
+    local f = CR.Fillable()
+    check(#f == 2 and f[1].slot == 1 and f[2].slot == 3, "the unfilled crates in your bags are found (" .. #f .. "), not sealed ones")
+    local c = CR.FillChoice("Flowering Artisan Herbs")
+    check(c and c.name == "Mountain Silversage" and c.n == 20, "it fills with the cheapest bundle you carry enough of (" .. tostring(c and c.name) .. ")")
+    local page = env.CreateFrame("Frame", nil, env.UIParent)
+    local b = CR.FillButton(page, 130)
+    check(CR.RefreshFill() == 2 and b:GetText() == "Fill crates (2)", "the button counts the crates you can fill (" .. tostring(b:GetText()) .. ")")
+    check(b.secure ~= nil and CR.keyButton ~= nil, "it's the game's secure button (and one for a key binding)")
+    local attrs = {}
+    b.secure.SetAttribute = function(_, k, v) attrs[k] = v end
+    b.secure.GetAttribute = function(_, k) return attrs[k] end
+    b.secure:GetScript("PreClick")(b.secure)
+    check(b.secure:GetAttribute("type") == "item" and b.secure:GetAttribute("item") == "0 1", "a click uses the first crate (" .. tostring(b.secure:GetAttribute("item")) .. ")")
+    b.secure:GetScript("PreClick")(b.secure)
+    check(b.secure:GetAttribute("type") == nil, "once per press (the key's down and up)")
+    -- its choice window: the cheapest you carry enough of is picked
+    local picked
+    local opts = {
+        { text = "20 dreamfoil", pick = function() picked = "Dreamfoil" end },
+        { text = "20 mountain silversage", pick = function() picked = "Silversage" end },
+        { text = "20 plaguebloom", pick = function() picked = "Plaguebloom" end },
+        { text = "20 icecap", pick = function() picked = "Icecap" end },
+    }
+    check(CR.Answer(opts) and picked == "Silversage", "the window is answered with the cheapest bundle you carry (" .. tostring(picked) .. ")")
+    picked = nil
+    check(not CR.Answer(opts) and picked == nil, "only once per crate")
+    -- the game's player choice window
+    Server:Advance(1)
+    CR.filling = nil
+    b.secure:GetScript("PreClick")(b.secure)
+    local sent
+    rawset(env, "C_PlayerChoice", { GetCurrentPlayerChoiceInfo = function() return { options = {
+        { header = "20 Dreamfoil", buttons = { { id = 11, text = "Choose" } } },
+        { header = "20 Mountain Silversage", buttons = { { id = 12, text = "Choose" } } } } } end,
+        SendPlayerChoiceResponse = function(id) sent = id end })
+    Server.fire(alice, "PLAYER_CHOICE_UPDATE")
+    check(sent == 12, "the game's choice window gets the cheapest option (" .. tostring(sent) .. ")")
+    -- nothing left to fill
+    counts = {}
+    env.GetItemCount = function() return 0 end
+    check(CR.RefreshFill() == 0 and b:GetText() == "Nothing to fill", "with nothing to fill it says so")
+    Server:Advance(1)
+    b.secure:GetScript("PreClick")(b.secure)
+    check(b.secure:GetAttribute("type") == nil, "and a click does nothing")
+    rawset(env, "C_PlayerChoice", nil)
+    env.GetItemCount = realCount
+    alice.bag = realBag
+    CR.filling = nil
+    for id, v in pairs(saved) do db.prices[id] = v end
+end
