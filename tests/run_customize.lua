@@ -34,5 +34,35 @@ do
     CU.Migrate(again, { mmStyle = "muster" })
     check(again.mmStyle == nil, "only once")
     check(env.RUIN_CoreCharDB and env.RUIN_CoreCharDB.lookFromPathfinder, "kept per character in Core")
+    -- the experience bar: modern looks flatten it on a panel, Blizzard gives everything back
+    local XP = env.RUIN_API.XPBar
+    local function region(alpha)
+        local r = { a = alpha }
+        function r:SetAlpha(a) self.a = a end
+        function r:GetAlpha() return self.a end
+        return r
+    end
+    local fillTex = { tex = "Interface\\TargetingFrame\\UI-StatusBar" }
+    function fillTex:SetTexture(t) self.tex = t end
+    function fillTex:GetTexture() return self.tex end
+    local bar = env.CreateFrame("Frame", "RuinTestXPBar", env.UIParent)
+    bar:SetSize(1024, 13)
+    bar.col = { 0.58, 0, 0.55 }
+    function bar:GetStatusBarTexture() return fillTex end
+    function bar:SetStatusBarColor(r, g, b) self.col = { r, g, b } end
+    function bar:GetStatusBarColor() return self.col[1], self.col[2], self.col[3] end
+    env.MainMenuExpBar = bar
+    env.MainMenuXPBarTexture0, env.MainMenuXPBarTexture1 = region(1), region(1)
+    check(XP.SetStyle("pathfinder") and fillTex.tex:find("WHITE8X8") and env.MainMenuXPBarTexture0.a == 0,
+        "a modern look flattens the experience bar and hides its art")
+    local a = env.RUIN_API.Looks.Scheme("pathfinder").accent
+    check(math.abs(bar.col[1] - a[1]) < 0.01 and math.abs(bar.col[2] - a[2]) < 0.01, "in the look's color")
+    check(L.AllStyles() ~= "pathfinder", "All styles reads mixed while only the bar differs")
+    XP.SetStyle("blizzard")
+    check(fillTex.tex == "Interface\\TargetingFrame\\UI-StatusBar" and env.MainMenuXPBarTexture0.a == 1
+        and math.abs(bar.col[1] - 0.58) < 0.01, "Blizzard gives the bar back as it was")
+    check(L.SetAllStyles("codex") and XP.Style() == "codex", "All styles includes the experience bar")
+    L.SetAllStyles("blizzard")
+    env.MainMenuExpBar, env.MainMenuXPBarTexture0, env.MainMenuXPBarTexture1 = nil, nil, nil
     st:Select(1)
 end
