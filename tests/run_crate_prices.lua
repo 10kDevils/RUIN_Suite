@@ -29,7 +29,7 @@ do
     for id, v in pairs(saved) do db.prices[id] = v end
 end
 
-print("Exchange: Waylaid Crates list on the auction house Buy page")
+print("Exchange: Waylaid Crates dropdown, where the Buy list has no categories")
 do
     local env = alice.env
     local ex = env.RUIN_API:GetModule("Exchange")
@@ -58,18 +58,21 @@ do
     local names = CR.Names()
     check(#names >= 3 and names[1] == "Artisan Curiosities", "it lists each known crate, sorted (" .. table.concat(names, ", ") .. ")")
     CR.Pick("Artisan Curiosities")
-    check(typed == '"Dream Dust"' and started == 1, "picking a crate searches for its first filler, exactly (" .. tostring(typed) .. ")")
+    check(typed == '"Small Brilliant Shard"' and started == 1, "picking a crate searches for its cheapest filler, exactly (" .. tostring(typed) .. ")")
     check(CR.ui.card:IsShown() and CR.ui.dropdown:GetText():find("Artisan Curiosities", 1, true), "a card lists what fills it")
     local W = env.RUIN_API.Widgets
     local r1 = CR.ui.rows[1]
     check(r1:GetText():find("20 Dream Dust", 1, true) and W.PlainMoney(r1.price:GetText()):find("2g", 1, true), "each row shows the bundle and its cost (" .. W.PlainMoney(r1.price:GetText()) .. ")")
     check(CR.ui.rows[4].price:GetText():find("none yet", 1, true), "a filler with no price says none yet")
-    check(CR.ui.card.total:GetText():find("some prices missing", 1, true), "the crate total waits for every price")
+    check(W.PlainMoney(CR.ui.card.total:GetText()):find("Cheapest fill:|r 6 Small Brilliant Shard  1g 20s", 1, true), "the card names the cheapest bundle, since any one fills it (" .. W.PlainMoney(CR.ui.card.total:GetText()) .. ")")
+    check(not CR.ui.card.total:GetText():find("Whole", 1, true), "no whole-crate total")
     db.prices[14344] = { p = 3000, t = env.GetServerTime() }
     CR.Draw()
-    check(W.PlainMoney(CR.ui.card.total:GetText()):find("5g 80s", 1, true), "and adds them up once known (" .. W.PlainMoney(CR.ui.card.total:GetText()) .. ")")
+    check(W.PlainMoney(CR.ui.card.total:GetText()):find("2 Large Brilliant Shard  60s", 1, true), "a newly priced cheaper bundle takes its place")
     CR.ui.rows[3]:GetScript("OnClick")(CR.ui.rows[3])
     check(typed == '"Small Brilliant Shard"' and started == 2, "clicking a row searches for that item")
+    CR.ui.rows[1]:GetScript("OnClick")(CR.ui.rows[1])
+    check(typed == '"Dream Dust"' and started == 3, "any row")
     f:SetDisplayMode(3); CR.Update()
     check(not CR.ui.dropdown:IsShown() and not CR.ui.card:IsShown(), "hidden on the other auction house pages")
     f:SetDisplayMode(1); CR.Update()
@@ -93,4 +96,64 @@ do
     for id, v in pairs(savedP) do db.prices[id] = v end
     f:Hide()
     env.AuctionHouseFrame = nil
+end
+
+print("Exchange: Waylaid Crates category in the auction house Buy list")
+do
+    local env = alice.env
+    local ex = env.RUIN_API:GetModule("Exchange")
+    local db = env.RUIN_ExchangeDB
+    local CR = ex.Crates
+    -- a fresh auction house with the game's category list
+    CR.ui.dropdown, CR.ui.card, CR.ui.category = nil, nil, nil
+    local mode = 1
+    env.AuctionHouseFrameDisplayMode = { Buy = 1, Sell = 3 }
+    local f = env.CreateFrame("Frame", "AuctionHouseFrame2", env.UIParent)
+    env.AuctionHouseFrame = f
+    f.GetDisplayMode = function() return mode end
+    local typed, started = nil, 0
+    f.SearchBar = { SearchBox = { SetText = function(_, t) typed = t end, GetText = function() return typed end },
+                    StartSearch = function() started = started + 1 end }
+    local refreshed = 0
+    local list = { selectedCategoryIndex = nil }
+    function list:OnFilterClicked() end
+    function list:UpdateCategories() refreshed = refreshed + 1 end
+    function list:GetSelectedCategory() return self.selectedCategoryIndex, self.selectedSubCategoryIndex, self.selectedSubSubCategoryIndex end
+    f.CategoriesList = list
+    env.AuctionCategories = { { name = "Weapons", filters = {} }, { name = "Quest Items", filters = {} }, { name = "Miscellaneous", filters = {} }, { name = "WoW Token", filters = {} } }
+    f:Show()
+    check(CR.Build() and CR.ui.category and not CR.ui.dropdown, "the crates go in the Buy list, not a dropdown")
+    local cats = env.AuctionCategories
+    check(cats[4] == CR.ui.category and cats[4].name == "Waylaid Crates", "as a category right after Miscellaneous")
+    check(refreshed >= 1, "and the list is redrawn to show it")
+    local subs = CR.ui.category.subCategories
+    check(#subs >= 3 and subs[1].name == "Artisan Curiosities" and #subs[1].subCategories == 4, "each crate under it, with its bundles under the crate")
+    check(subs[1].subCategories[1].name == "20 Dream Dust" and type(subs[1].subCategories[1].filters) == "table", "bundles read like the crate asks for them")
+    local function click(a, b, c)
+        list.selectedCategoryIndex, list.selectedSubCategoryIndex, list.selectedSubSubCategoryIndex = a, b, c
+        list:OnFilterClicked()
+        Server:Advance(0.2)
+    end
+    local saved = { [11176] = db.prices[11176], [11175] = db.prices[11175], [14343] = db.prices[14343], [14344] = db.prices[14344] }
+    db.prices[11176] = { p = 1000, t = env.GetServerTime() }
+    db.prices[11175] = { p = 5000, t = env.GetServerTime() }
+    db.prices[14343] = nil
+    db.prices[14344] = nil
+    click(4, 1)
+    check(CR.ui.card:IsShown() and db.crateSel == "Artisan Curiosities", "clicking a crate opens its card")
+    check(typed == '"Dream Dust"', "and searches for its cheapest bundle (" .. tostring(typed) .. ")")
+    click(4, 1, 2)
+    check(typed == '"Greater Nether Essence"', "clicking a bundle searches for that item")
+    local n = started
+    click(1)
+    check(typed == "" and started > n and not CR.ui.card:IsShown(), "another category clears the crate search and hides the card")
+    -- a learned crate joins the category
+    CR.Learn("Waylaid Crate: Artisan Leather", { { n = 10, name = "Rugged Leather" } })
+    local found
+    for _, s2 in ipairs(CR.ui.category.subCategories) do if s2.name == "Artisan Leather" then found = s2 end end
+    check(found and found.subCategories[1].name == "10 Rugged Leather", "a crate hovered joins the category")
+    db.crates["Artisan Leather"] = nil
+    for id, v in pairs(saved) do db.prices[id] = v end
+    f:Hide()
+    env.AuctionHouseFrame, env.AuctionCategories = nil, nil
 end

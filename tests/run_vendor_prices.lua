@@ -63,13 +63,13 @@ do
     -- best one green; a cheaper merchant shows as Buy from vendor
     bump()
     local lines = plainLines(X.PriceLines("item:2678"))
-    check(lines[1] == "RUIN: Exchange" and lines[2] == "Buy from vendor: 10c from Trade Goods NPC" and lines[3] == "AH: 0c",
+    check(lines[1] == "RUIN: Exchange" and lines[2] == "Buy from vendor: 10c from Trade Goods NPC" and lines[3] == "AH: 37c",
           "the tooltip's RUIN: Exchange section: the cheaper merchant by kind, then what one nets on the AH (" .. tostring(lines[2]) .. " / " .. tostring(lines[3]) .. ")")
     check((X.PriceLines("item:2678")[2] or ""):find("UI%-CopperIcon"), "with the game's coin icons")
     -- a stack of 6: priced as the stack, with the price each
     lines = plainLines(X.PriceLines("item:2678", 6))
-    check(lines[2] == "Buy from vendor: 60c (10c each) from Trade Goods NPC" and lines[3] == "AH: 1s 28c  (21c each)",
-          "a stack is priced as the stack, the AH after the 1s deposit and 5% cut (" .. tostring(lines[2]) .. " / " .. tostring(lines[3]) .. ")")
+    check(lines[2] == "Buy from vendor: 60c (10c each) from Trade Goods NPC" and lines[3] == "AH: 2s 27c  (38c each)",
+          "a stack is priced as the stack, the AH after its 5% cut and a deposit of at least 1 copper (" .. tostring(lines[2]) .. " / " .. tostring(lines[3]) .. ")")
     -- the price to expect: the one just seen while it's fresh, else the low end
     -- of the last week's prices (a misposted one left out)
     local day = math.floor(env.GetServerTime() / 86400)
@@ -82,7 +82,7 @@ do
     check(exp == 35 and cur == 60, "once it's older, the week's low end, not a mispost or an old low (" .. tostring(exp) .. ")")
     bump()
     lines = plainLines(X.PriceLines("item:2678", 6))
-    check(lines[3] == "AH: 99c  (17c each)", "the AH line uses that price (" .. tostring(lines[3]) .. ")")
+    check(lines[3] == "AH: 1s 98c  (33c each)", "the AH line uses that price (" .. tostring(lines[3]) .. ")")
     db.history[2678] = nil
     db.prices[2678].p, db.prices[2678].t = 40, env.GetServerTime()
     -- disenchant: recommended when the mats are worth more
@@ -101,15 +101,16 @@ do
     local de, deBest = row(L, "Disenchant:")
     check(de and de:find("^Disenchant: ~") and deBest and de:find("· Lesser Astral Essence", 1, true), "Disenchant is best when the mats beat the AH and the vendor (" .. tostring(de) .. ")")
     db.prices[10998].p, db.prices[10940].p, db.prices[10978].p = 10, 10, 10
+    db.prices[301].p = 350
     bump()
     L = X.PriceLines("item:301")
     local v, vBest = row(L, "Vendor:")
     local ah = row(L, "AH:")
-    check(v == "Vendor: 3s" and vBest and ah == "AH: 2s 80c", "otherwise the vendor: 4s on the AH nets less than the vendor's 3s after the deposit and cut (" .. tostring(ah) .. ")")
+    check(v == "Vendor: 3s" and vBest and ah == "AH: 2s 87c", "otherwise the vendor: 3s 50c on the AH nets less than the vendor's 3s after the deposit and cut (" .. tostring(ah) .. ")")
     db.prices[301].p = 1000
     bump()
     ah, vBest = row(X.PriceLines("item:301"), "AH:")
-    check(ah == "AH: 8s 50c" and vBest, "the AH when it's worth it after the 1 silver deposit and 5% cut (" .. tostring(ah) .. ")")
+    check(ah == "AH: 9s 5c" and vBest, "the AH when it's worth it after the deposit (15% of the vendor price) and 5% cut (" .. tostring(ah) .. ")")
     alice.items[302] = { name = "Bright Helm", link = "|cff0070dd|Hitem:302::|h[Bright Helm]|h|r", q = 3, ilvl = 24, loc = "INVTYPE_HEAD", sell = 300, classID = 4 }
     db.prices[302] = { p = 99999, t = env.GetServerTime() }
     bump()
