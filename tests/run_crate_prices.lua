@@ -127,8 +127,11 @@ do
     check(cats[4] == CR.ui.category and cats[4].name == "Waylaid Crates", "as a category right after Miscellaneous")
     check(refreshed >= 1, "and the list is redrawn to show it")
     local subs = CR.ui.category.subCategories
-    check(#subs >= 3 and subs[1].name == "Artisan Curiosities" and #subs[1].subCategories == 4, "each crate under it, with its bundles under the crate")
-    check(subs[1].subCategories[1].name == "20 Dream Dust" and type(subs[1].subCategories[1].filters) == "table", "bundles read like the crate asks for them")
+    check(#subs == 4 and subs[1].name == "Apprentice" and subs[2].name == "Journeyman" and subs[3].name == "Expert" and subs[4].name == "Artisan",
+          "under it: Apprentice, Journeyman, Expert and Artisan")
+    check(#subs[4].subCategories == 3 and subs[4].subCategories[1].name == "Artisan Curiosities" and type(subs[4].subCategories[1].filters) == "table",
+          "each crate under the tier its name carries")
+    check(CR.Tier("Earthly Expert Herbs") == "Expert" and CR.Tier("Apprentice Parts") == "Apprentice" and CR.Tier("Expertise Box") == nil, "the tier is a whole word of the name")
     local function click(a, b, c)
         list.selectedCategoryIndex, list.selectedSubCategoryIndex, list.selectedSubSubCategoryIndex = a, b, c
         list:OnFilterClicked()
@@ -139,19 +142,36 @@ do
     db.prices[11175] = { p = 5000, t = env.GetServerTime() }
     db.prices[14343] = nil
     db.prices[14344] = nil
-    click(4, 1)
+    local AH = env.C_AuctionHouse
+    local keysAsked
+    local realK, realM = rawget(AH, "SearchForItemKeys"), rawget(AH, "MakeItemKey")
+    rawset(AH, "MakeItemKey", function(id) return { itemID = id } end)
+    rawset(AH, "SearchForItemKeys", function(keys) keysAsked = keys end)
+    typed = '"Thorium Ore"'
+    CR.lastSearch = "Thorium Ore"
+    click(4, 4, 1)
     check(CR.ui.card:IsShown() and db.crateSel == "Artisan Curiosities", "clicking a crate opens its card")
-    check(typed == '"Dream Dust"', "and searches for its cheapest bundle (" .. tostring(typed) .. ")")
-    click(4, 1, 2)
-    check(typed == '"Greater Nether Essence"', "clicking a bundle searches for that item")
+    check(keysAsked and #keysAsked == 4 and keysAsked[1].itemID == 11176 and keysAsked[4].itemID == 14344, "and lists every reagent that fills it in the results")
+    check(typed == "", "an old crate search is cleared from the search box")
+    local W = env.RUIN_API.Widgets
+    check(CR.ui.rows[1]:GetText():find("ReadyCheck-Ready", 1, true) and CR.ui.rows[1]:GetText():find("20 Dream Dust", 1, true), "the cheapest bundle has a mark by it")
+    check(not CR.ui.rows[2]:GetText():find("ReadyCheck", 1, true), "only that one")
+    CR.ui.rows[2]:GetScript("OnClick")(CR.ui.rows[2])
+    check(typed == '"Greater Nether Essence"', "clicking a bundle on the card searches for that item")
+    click(4, 2)
+    check(not CR.ui.card:IsShown(), "a tier alone opens no card")
     local n = started
+    click(4, 4, 1)
+    CR.ui.rows[2]:GetScript("OnClick")(CR.ui.rows[2])
+    n = started
     click(1)
     check(typed == "" and started > n and not CR.ui.card:IsShown(), "another category clears the crate search and hides the card")
+    rawset(AH, "SearchForItemKeys", realK); rawset(AH, "MakeItemKey", realM)
     -- a learned crate joins the category
     CR.Learn("Waylaid Crate: Artisan Leather", { { n = 10, name = "Rugged Leather" } })
     local found
-    for _, s2 in ipairs(CR.ui.category.subCategories) do if s2.name == "Artisan Leather" then found = s2 end end
-    check(found and found.subCategories[1].name == "10 Rugged Leather", "a crate hovered joins the category")
+    for _, s2 in ipairs(CR.ui.category.subCategories[4].subCategories) do if s2.name == "Artisan Leather" then found = s2 end end
+    check(found, "a crate hovered joins its tier")
     db.crates["Artisan Leather"] = nil
     for id, v in pairs(saved) do db.prices[id] = v end
     f:Hide()

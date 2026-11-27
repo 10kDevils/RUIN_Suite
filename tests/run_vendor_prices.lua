@@ -79,12 +79,15 @@ do
     check(exp == 60 and cur == 60, "a price seen in the last two hours is the one to expect (" .. tostring(exp) .. ")")
     db.prices[2678].t = env.GetServerTime() - 3 * 3600
     exp, cur = X.ExpectedPrice(2678)
-    check(exp == 35 and cur == 60, "once it's older, the week's low end, not a mispost or an old low (" .. tostring(exp) .. ")")
+    check(exp == 60 and cur == 60, "even once it's older, the lowest price last seen (" .. tostring(exp) .. ")")
     bump()
     lines = plainLines(X.PriceLines("item:2678", 6))
-    check(lines[3] == "AH: 1s 98c  (33c each)", "the AH line uses that price (" .. tostring(lines[3]) .. ")")
+    check(lines[3] == "AH: 3s 41c  (57c each)", "the AH line uses that price (" .. tostring(lines[3]) .. ")")
+    db.prices[2678] = nil
+    exp, cur = X.ExpectedPrice(2678)
+    check(exp == 10 and cur == nil, "never seen: the week's lowest stands in (" .. tostring(exp) .. ")")
     db.history[2678] = nil
-    db.prices[2678].p, db.prices[2678].t = 40, env.GetServerTime()
+    db.prices[2678] = { p = 40, t = env.GetServerTime() }
     -- disenchant: recommended when the mats are worth more
     alice.items[301] = { name = "Ridge Cleaver", link = "|cff1eff00|Hitem:301::|h[Ridge Cleaver]|h|r", q = 2, ilvl = 22, loc = "INVTYPE_2HWEAPON", sell = 300, classID = 2 }
     alice.items[10998] = { name = "Lesser Astral Essence", link = "|cff1eff00|Hitem:10998::|h[Lesser Astral Essence]|h|r", q = 2, sell = 0 }
