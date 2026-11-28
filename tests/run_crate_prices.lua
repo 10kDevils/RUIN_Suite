@@ -222,8 +222,20 @@ do
     local c = CR.FillChoice("Flowering Artisan Herbs")
     check(c and c.name == "Mountain Silversage" and c.n == 20, "it fills with the cheapest bundle you carry enough of (" .. tostring(c and c.name) .. ")")
     local page = env.CreateFrame("Frame", nil, env.UIParent)
-    local b = CR.FillButton(page, 130)
-    check(CR.RefreshFill() == 2 and b:GetText() == "Fill crates (2)", "the button counts the crates you can fill (" .. tostring(b:GetText()) .. ")")
+    local b = CR.FillButton(page, 37)
+    check(CR.RefreshFill() == 2 and b.count:GetText() == "2", "the button counts the crates you can fill (" .. tostring(b.count:GetText()) .. ")")
+    check(b.arrow and b.icon and CR.ARROW:find("CrateFillArrow", 1, true), "it's the crate's icon with the green arrow going in")
+    -- a stack of crates counts each crate, as far as the reagents go
+    alice.bag[1].stackCount = 3
+    Server:Advance(0.1)
+    check(CR.RefreshFill() == 4, "a stack of 3 and one more is 4 crates (" .. CR.FillCount() .. ")")
+    counts[13467] = 0
+    Server:Advance(0.1)
+    check(CR.FillCount() == 3, "but no more than the reagents fill: 40 Dreamfoil and 25 Silversage fill 3 (" .. CR.FillCount() .. ")")
+    counts[13467] = 20
+    alice.bag[1].stackCount = 1
+    Server:Advance(0.1)
+    CR.RefreshFill()
     check(b.secure ~= nil and CR.keyButton ~= nil, "it's the game's secure button (and one for a key binding)")
     local attrs = {}
     b.secure.SetAttribute = function(_, k, v) attrs[k] = v end
@@ -254,7 +266,7 @@ do
     check(CR.ui.bagButton and not CR.ui.bagButton:IsShown(), "the bag button waits for your bags to open")
     bags:Show()
     CR.RefreshFill()
-    check(CR.ui.bagButton:IsShown() and CR.ui.bagButton:GetText() == "Fill crates (2)", "and sits beside them when there's a crate to fill")
+    check(CR.ui.bagButton:IsShown() and CR.ui.bagButton.count:GetText() == "2", "and sits beside them when there's a crate to fill")
     bags:Hide()
     CR.PlaceBagButton()
     check(not CR.ui.bagButton:IsShown(), "it goes with them")
@@ -308,7 +320,7 @@ do
     -- nothing left to fill
     counts = {}
     env.GetItemCount = function() return 0 end
-    check(CR.RefreshFill() == 0 and b:GetText() == "Nothing to fill", "with nothing to fill it says so")
+    check(CR.RefreshFill() == 0 and b.count:GetText() == "", "with nothing to fill the count goes")
     Server:Advance(1)
     b.secure:GetScript("PreClick")(b.secure)
     check(b.secure:GetAttribute("type") == nil, "and a click does nothing")
