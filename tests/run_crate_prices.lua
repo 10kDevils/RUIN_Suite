@@ -294,6 +294,15 @@ do
     bg:Hide()
     CR.PlaceBagButton()
     check(not CR.ui.bagButton:IsShown(), "and goes when it closes")
+    bg:Show()                                             -- opened its own way, no bag key
+    Server:Advance(1)
+    check(CR.ui.bagButton:IsShown(), "opened without the game's bag keys, the button still follows it")
+    bg:Hide()
+    Server:Advance(1)
+    check(not CR.ui.bagButton:IsShown(), "both ways")
+    local inner = env.CreateFrame("Frame", "Baganator_SingleViewBackpackViewFrameScroll", bg)
+    inner.GetParent = function() return bg end
+    check(not CR.IsBagWindow("Baganator_SingleViewBackpackViewFrameScroll", inner), "a frame inside the window isn't taken for it")
     env.Baganator_CategoryViewBackpackViewFrameblizzard = nil
     -- its choice window: the cheapest you carry enough of is picked
     local picked
