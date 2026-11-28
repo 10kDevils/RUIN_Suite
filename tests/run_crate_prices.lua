@@ -225,6 +225,12 @@ do
     local b = CR.FillButton(page, 37)
     check(CR.RefreshFill() == 2 and b.count:GetText() == "2", "the button counts the crates you can fill (" .. tostring(b.count:GetText()) .. ")")
     check(b.arrow and b.icon and CR.ARROW:find("CrateFillArrow", 1, true), "it's the crate's icon with the green arrow going in")
+    env.C_Item = env.C_Item or {}
+    local realIcon = rawget(env.C_Item, "GetItemIconByID")
+    rawset(env.C_Item, "GetItemIconByID", function(id) return id == 990001 and 132762 or nil end)
+    CR.RefreshFill()
+    check(db.crateIcon == 132762 and CR.Icon(nil) == 132762, "the button uses the Waylaid Crate's own icon, and keeps it")
+    rawset(env.C_Item, "GetItemIconByID", realIcon)
     -- a stack of crates counts each crate, as far as the reagents go
     alice.bag[1].stackCount = 3
     Server:Advance(0.1)
