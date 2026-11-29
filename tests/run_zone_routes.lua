@@ -51,11 +51,11 @@ do
     end
     check(hasZone and hasDungeon, "including zone and dungeon routes")
 
-    -- sections: Suggested for you, Levelling (the planned routes), Dungeons, Zones, Completed / out-leveled,
+    -- sections: Suggested for you, Fastest, Levelling (the planned routes), Dungeons, Zones, Completed / out-leveled,
     -- each by level (a level 15 character)
     local heads, byHead = {}, {}
     for _, sec in ipairs(lib) do heads[#heads + 1] = sec.header; byHead[sec.header] = sec end
-    check(table.concat(heads, " | ") == "Suggested for you | Levelling | Dungeons | Zones | Completed / out-leveled",
+    check(table.concat(heads, " | ") == "Suggested for you | Fastest | Levelling | Dungeons | Zones | Completed / out-leveled",
         "sections in order (" .. table.concat(heads, " | ") .. ")")
     local function sorted(list)
         for i = 2, #list do if (list[i].lo or 999) < (list[i - 1].lo or 999) then return false end end
@@ -124,4 +124,33 @@ do
     env.C_Map.GetAreaInfo = realArea
     undo()
     errorsSoFar("zone routes")
+end
+
+print("Pathfinder: the Fastest routes")
+do
+    local env = T.alice.env
+    local routes = {}
+    for _, r in ipairs(T.alice.mns.RUIN_Pathfinder.Routes) do if r.fastest then routes[#routes + 1] = r end end
+    T.check(#routes >= 3 and #routes <= 10, "a handful of Fastest routes, 10 to 60 (" .. #routes .. ")")
+    local ok, lo, hi, chained = true, 99, 0, true
+    for i, r in ipairs(routes) do
+        if r.title ~= ("%d-%d Fastest Route"):format(r.startLevel, r.endLevel) then ok = false end
+        lo, hi = math.min(lo, r.startLevel), math.max(hi, r.endLevel)
+        local nx = routes[i + 1]
+        if nx and not (r.next and r.next[1] == nx.id) then chained = false end
+    end
+    T.check(ok, "each is named \"(levels) Fastest Route\"")
+    T.check(lo == 10 and hi == 60, "together they run 10 to 60 (" .. lo .. "-" .. hi .. ")")
+    T.check(chained, "each names the next")
+    local grind, dungeon = false, false
+    for _, r in ipairs(routes) do for _, s in ipairs(r.steps) do
+        if s.text and s.text:find("^Kill level %d+%-%d+ mobs around .- until ") then grind = true end
+        if s.text and s.text:find("^Dungeon:") then dungeon = true end
+    end end
+    T.check(grind and dungeon, "they say plainly where to grind and to what level, and which dungeons to run")
+    local PF = env.RUIN_API:GetModule("Pathfinder")
+    local sug = T.alice.mns.RUIN_Pathfinder.Plan.Suggested(15)
+    local leak = false
+    for _, r in ipairs(sug) do if r.fastest then leak = true end end
+    T.check(not leak, "the Fastest routes stay out of the suggestions (they have their own section)")
 end

@@ -703,7 +703,7 @@ end
 local keep = {}
 for id in src:gmatch('\n    {\n        id = "([^"]+)"') do
     local block = src:match('id = "' .. id .. '"[^\n]*')
-    if not block:find('faction = "Alliance"', 1, true) or id == "hall_of_thanes" or id:find("^cozy_sleeping_bag") then
+    if not block:find('faction = "Alliance"', 1, true) or id == "hall_of_thanes" or id:find("^cozy_sleeping_bag") or id:find("^fast_") then
         keep[#keep + 1] = id
     end
 end
