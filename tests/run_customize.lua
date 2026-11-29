@@ -90,3 +90,59 @@ do
     env.MainStatusTrackingBarContainer = nil
     st:Select(1)
 end
+
+print("Core: the objective tracker keeps up with quest progress")
+do
+    local env, ns = T.alice.env, T.alice.ns
+    local OT = ns.Objectives
+    local f = env.ObjectiveTrackerFrame or env.CreateFrame("Frame", "ObjectiveTrackerFrame", env.UIParent)
+    env.ObjectiveTrackerFrame = f
+    f:Show()
+    local updates = 0
+    local realMgr = env.ObjectiveTrackerManager
+    env.ObjectiveTrackerManager = { UpdateAll = function() updates = updates + 1 end }
+    local QL = env.C_QuestLog
+    local saved = { QL.GetNumQuestWatches, QL.GetQuestIDForQuestWatchIndex, QL.GetQuestObjectives, QL.IsComplete }
+    local have = 3
+    QL.GetNumQuestWatches = function() return 1 end
+    QL.GetQuestIDForQuestWatchIndex = function() return 501 end
+    QL.GetQuestObjectives = function() return { { numFulfilled = have, numRequired = 10, finished = false } } end
+    QL.IsComplete = function() return false end
+    local realCombat = env.InCombatLockdown
+    local combat = false
+    env.InCombatLockdown = function() return combat end
+    local function news() Server.fire(T.alice, "QUEST_LOG_UPDATE"); Server:Advance(0.5) end
+    news()
+    local first = updates
+    check(first >= 1, "quest news: the game is asked to redraw the tracker")
+    news()
+    check(updates == first, "nothing changed: no extra redraw")
+    have = 4
+    news()
+    check(updates == first + 1, "a kill counted (3/10 -> 4/10): one redraw")
+    have = 5
+    for _ = 1, 5 do Server.fire(T.alice, "QUEST_WATCH_UPDATE") end
+    Server:Advance(0.5)
+    check(updates == first + 2, "a burst of quest events: one redraw")
+    combat = true
+    have = 6
+    news()
+    check(updates == first + 2, "not in combat (the tracker's item buttons are protected then)")
+    combat = false
+    Server.fire(T.alice, "PLAYER_REGEN_ENABLED"); Server:Advance(0.5)
+    check(updates == first + 3, "but right after it")
+    f:Hide()
+    have = 7
+    news()
+    check(updates == first + 3, "not while the tracker is hidden")
+    -- a RUIN error never breaks the game's own update
+    f:Show()
+    local realRefresh = OT.Refresh
+    OT.Refresh = function() error("boom") end
+    local ok = pcall(function() if f.Update then f:Update() end end)
+    check(ok, "an error in RUIN's restyle doesn't stop the game's tracker update")
+    OT.Refresh = realRefresh
+    QL.GetNumQuestWatches, QL.GetQuestIDForQuestWatchIndex, QL.GetQuestObjectives, QL.IsComplete = saved[1], saved[2], saved[3], saved[4]
+    env.InCombatLockdown = realCombat
+    env.ObjectiveTrackerManager = realMgr
+end
