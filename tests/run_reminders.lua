@@ -119,3 +119,65 @@ do
     adb.custom["remind-test"] = nil
     errorsSoFar("pick-up reminders")
 end
+
+print("Pathfinder: no reminders to pick up hand-in quests")
+do
+    local env = alice.env
+    local pf = env.RUIN_API:GetModule("Pathfinder")
+    local QB = pf.QB
+    if QB.Quest(7791) then
+        check(QB.TurnInOnly(7791) == true, "A Donation of Wool is a hand-in: nothing to pick up")
+        check(QB.TurnInOnly(33) == false, "Wolves Across the Border is picked up first (same giver, but it has a task)")
+        check(QB.TurnInOnly(5481) == false, "Gordo's Task is picked up first")
+        local n = 0
+        for _, id in ipairs({ 7791, 7802, 7813 }) do if QB.TurnInOnly(id) then n = n + 1 end end
+        check(n == 3, "every faction's donation quest (" .. n .. " of 3)")
+    end
+    -- the reminders leave them out
+    local saved = {}
+    for _, k in ipairs({ "Has", "Spots", "Spot", "InLog", "Done", "Quest", "ZoneQuests", "AreaOf", "Prereqs", "Field", "ForMe", "ChainFrom", "TurnInOnly", "CanTakeNow" }) do saved[k] = QB[k] end
+    local Map = env.RUIN_API.Map
+    local realPos = Map.PlayerPos
+    local px, py = 0.10, 0.10
+    Map.PlayerPos = function() return 1429, px, py end
+    local function at(x, y) return { { map = 1429, x = x, y = y } } end
+    QB.Has = function() return true end
+    QB.Spots = function(q, which) return which == "start" and at(0.30, 0.30) or at(0.70, 0.70) end
+    QB.Spot = function(q, which) return QB.Spots(q, which)[1] end
+    QB.InLog = function() return false, false end
+    QB.Done = function() return false end
+    QB.Quest = function(q) return { id = q, name = "Hand-in " .. q, starts = { "Clothier" }, level = 10, req = 1 } end
+    QB.ZoneQuests = function() return { { id = 602, level = 10 } } end
+    QB.AreaOf = function() return 12 end
+    QB.Prereqs = function() return {} end
+    QB.Field = function() return nil end
+    QB.ForMe = function() return true end
+    QB.ChainFrom = function() return {} end
+    QB.CanTakeNow = function() return true end
+    QB.TurnInOnly = function() return true end
+    local cdb, adb = env.RUIN_PathfinderCharDB, env.RUIN_PathfinderDB
+    local savedRoute, savedStep = cdb.route, cdb.step
+    adb.custom["handin-test"] = { id = "handin-test", name = "Hand-in test", steps = { { act = "accept", quest = "Hand-in 601", qid = 601 } } }
+    cdb.route, cdb.step = "handin-test", 1
+    pf.ResetReminders()
+    local before = #alice.chat
+    px, py = 0.30, 0.302; pf.CheckReminders()
+    px, py = 0.30, 0.45; pf.CheckReminders()
+    px, py = 0.70, 0.70; pf.CheckReminders()
+    local said = false
+    for i = before + 1, #alice.chat do
+        local l = tostring(alice.chat[i])
+        if l:find("walked past", 1, true) or l:find("targets are here", 1, true) then said = true end
+    end
+    check(not said, "no walked-past or targets-here reminder for a hand-in")
+    QB.TurnInOnly = function() return false end
+    pf.ResetReminders()
+    px, py = 0.30, 0.302; pf.CheckReminders()
+    px, py = 0.30, 0.45; pf.CheckReminders()
+    check(chatHas(alice, "You walked past"), "the same quest that does need picking up still gets one")
+    for k, v in pairs(saved) do QB[k] = v end
+    Map.PlayerPos = realPos
+    adb.custom["handin-test"] = nil
+    cdb.route, cdb.step = savedRoute, savedStep
+    pf.ResetReminders()
+end
