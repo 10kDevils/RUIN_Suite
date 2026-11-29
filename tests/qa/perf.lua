@@ -85,6 +85,14 @@ local function sorted(t, field, max)
     return out
 end
 local function ms(s) return math.floor(s * 100000 + 0.5) / 100 end    -- seconds -> ms, 2 places
+local function only(list, n) local o = {}; for i = 1, math.min(n, #list) do o[i] = list[i] end; return o end
+local function rows(stats, max)
+    local o = {}
+    for _, e in ipairs(sorted(stats, "cpu", max)) do
+        o[#o + 1] = { src = e.key, calls = e.n, cpu_ms = ms(e.cpu), worst_ms = ms(e.worst), avg_us = math.floor(e.cpu / e.n * 1e6 + 0.5) }
+    end
+    return o
+end
 
 -- every frame of the UI client: its frames list plus everything under UIParent
 local function eachFrame(fn)
@@ -214,6 +222,8 @@ eachFrame(function(f)
         if vis then
             local s = src(h)
             for _ = 1, 600 do
+                -- a script that stops itself (hides its frame) isn't run by the game any more
+                if not f:IsVisible() then break end
                 local t0 = clock()
                 local okc = pcall(h, f, 1 / 60)
                 bump(ouStats, s, clock() - t0)
@@ -295,16 +305,176 @@ for _, v in pairs(byWindow) do winList[#winList + 1] = v end
 table.sort(winList, function(a, b) return a.frames + a.textures + a.fonts > b.frames + b.textures + b.fonts end)
 
 ---------------------------------------------------------------------------
+-- 6b. A loading screen on the UI client (a boat, a portal): what the suite does from the
+-- moment the world goes until a few seconds after it has settled, frame by frame at 60 fps.
+-- Run twice: with the scene's own looks (the game's minimap, bar and tracker) and with
+-- RUIN's look on the bar and the tracker. Only the UI client's work is counted (timers are told apart
+-- by the client their function belongs to). Counted after the object census, so the
+-- numbers above stay comparable with older runs.
+---------------------------------------------------------------------------
+local transitions = {}
+do
+    local uiEnv = ui.env
+    local mine = {}
+    -- does this function (or the addon function a harness wrapper runs) belong to the UI client?
+    local function ofUI(fn, depth)
+        if mine[fn] ~= nil then return mine[fn] end
+        local r = false
+        for i = 1, 60 do
+            local n, v = debug.getupvalue(fn, i)
+            if not n then break end
+            if v == uiEnv or v == ui then r = true; break end
+            if type(v) == "function" and (depth or 0) < 2 and v ~= fn and ofUI(v, (depth or 0) + 1) then r = true; break end
+        end
+        mine[fn] = r
+        return r
+    end
+    local ouFrames = {}
+    eachFrame(function(f) if f._scripts and f._scripts.OnUpdate then ouFrames[#ouFrames + 1] = f end end)
+    -- the WORLD_SETTLED subscribers, timed by their own source
+    local subs = upvalue(ui.ns.Subscribe, "callbacks")
+    subs = type(subs) == "table" and subs.WORLD_SETTLED
+    local settledAt
+    local cur                                  -- the current frame's cost by source
+    local function add(stats, s, dt)
+        bump(stats, s, dt)
+        cur[s] = (cur[s] or 0) + dt
+    end
+    local function run(label)
+        local st = { label = label, phases = {} }
+        local subStats = {}
+        if subs then
+            for i, fn in ipairs(subs) do
+                local real = fn
+                subs[i] = function(...)
+                    local t0 = clock(); real(...); bump(subStats, src(real), clock() - t0)
+                end
+                subs[i .. ""] = real
+            end
+        end
+        settledAt = nil
+        -- (Core fires it with Fire, or one listener a frame with FireSpread)
+        local realFire, realSpread = ui.ns.Fire, rawget(ui.ns, "FireSpread")
+        ui.ns.Fire = function(self, name, ...)
+            if name == "WORLD_SETTLED" and not settledAt then settledAt = Server.time end
+            return realFire(self, name, ...)
+        end
+        if realSpread then
+            ui.ns.FireSpread = function(self, name, ...)
+                if name == "WORLD_SETTLED" and not settledAt then settledAt = Server.time end
+                return realSpread(self, name, ...)
+            end
+        end
+        local saveEv = evStats
+        local frames = {}
+        local function phase(name)
+            local ph = { name = name, ev = {}, ou = {}, tm = {}, frames = 0, cpu = 0, worst = 0 }
+            st.phases[#st.phases + 1] = ph
+            return ph
+        end
+        -- one frame: the events given, the timers due, then every shown OnUpdate
+        local function frame(ph, events)
+            cur = {}
+            local before = {}
+            for s, e in pairs(ph.ev) do before[s] = e.cpu end
+            evStats = ph.ev                    -- the event wrappers above write into this phase
+            for _, e in ipairs(events or {}) do pcall(Server.fire, ui, unpack(e)) end
+            evStats = saveEv
+            for s, e in pairs(ph.ev) do
+                local d = e.cpu - (before[s] or 0)
+                if d > 0 then cur[s] = (cur[s] or 0) + d end
+            end
+            local stop = Server.time + 1 / 60
+            while true do
+                table.sort(Server.timers, function(a, b) return a.t < b.t end)
+                local nt = Server.timers[1]
+                if not nt or nt.t > stop then break end
+                table.remove(Server.timers, 1)
+                if nt.t > Server.time then Server.time = nt.t end
+                local t0 = clock()
+                local okt, e = pcall(nt.fn)
+                local dt = clock() - t0
+                if ofUI(nt.fn) then add(ph.tm, realSrc(nt.fn), dt) end
+                if not okt then table.insert(Server.errors, "timer: " .. tostring(e)) end
+            end
+            Server.time = stop
+            for _, f in ipairs(ouFrames) do
+                local h = f._scripts.OnUpdate
+                if h and f.IsVisible and f:IsVisible() then
+                    local t0 = clock()
+                    pcall(h, f, 1 / 60)
+                    add(ph.ou, src(h), clock() - t0)
+                end
+            end
+            local total = 0
+            for _, dt in pairs(cur) do total = total + dt end
+            ph.frames = ph.frames + 1
+            ph.cpu = ph.cpu + total
+            if total > ph.worst then ph.worst = total end
+            frames[#frames + 1] = { t = Server.time, cpu = total, by = cur, phase = ph.name }
+        end
+        local evFrame = frame
+        -- the world goes; the loading screen itself (5 s); back, settling; 3 s after it settled
+        local going = phase("loading screen (5 s)")
+        evFrame(going, { { "PLAYER_LEAVING_WORLD" }, { "LOADING_SCREEN_ENABLED" } })
+        for _ = 2, 300 do evFrame(going) end
+        local back = phase("world back, settling")
+        evFrame(back, { { "PLAYER_ENTERING_WORLD", false, false }, { "ZONE_CHANGED_NEW_AREA" }, { "LOADING_SCREEN_DISABLED" } })
+        local n = 1
+        while not settledAt and n < 600 do evFrame(back); n = n + 1 end
+        local after = phase("after it settled (3 s)")
+        for _ = 1, 180 do evFrame(after) end
+        ui.ns.Fire = realFire
+        if realSpread then ui.ns.FireSpread = realSpread end
+        if subs then for i = 1, #subs do if subs[i .. ""] then subs[i] = subs[i .. ""]; subs[i .. ""] = nil end end end
+        -- the costliest frame and what it was made of
+        local worst
+        for _, fr in ipairs(frames) do if not worst or fr.cpu > worst.cpu then worst = fr end end
+        local parts = {}
+        if worst then
+            for s, dt in pairs(worst.by) do parts[#parts + 1] = { src = s, cpu_ms = ms(dt) } end
+            table.sort(parts, function(a, b) return a.cpu_ms > b.cpu_ms end)
+        end
+        local out = { label = label, phases = {}, settled_s = settledAt and (math.floor((settledAt - (frames[301] and frames[301].t or 0)) * 100 + 0.5) / 100),
+                      worst_frame = worst and { ms = ms(worst.cpu), phase = worst.phase, at_s = math.floor((worst.t - (settledAt or 0)) * 100 + 0.5) / 100,
+                                                parts = only(parts, 8) } or nil,
+                      settled_subscribers = rows(subStats, 20) }
+        for _, ph in ipairs(st.phases) do
+            local calls = { ou = 0, tm = 0, ev = 0 }
+            for _, e in pairs(ph.ou) do calls.ou = calls.ou + e.n end
+            for _, e in pairs(ph.tm) do calls.tm = calls.tm + e.n end
+            for _, e in pairs(ph.ev) do calls.ev = calls.ev + e.n end
+            out.phases[#out.phases + 1] = { phase = ph.name, frames = ph.frames, cpu_ms = ms(ph.cpu), worst_frame_ms = ms(ph.worst),
+                onupdate_calls = calls.ou, timer_runs = calls.tm, event_calls = calls.ev,
+                onupdate = rows(ph.ou, 8), timers = rows(ph.tm, 8), events = rows(ph.ev, 8) }
+        end
+        return out
+    end
+    local okA, a = pcall(run, "scene looks")
+    if okA then transitions[#transitions + 1] = a else table.insert(Server.errors, "transition: " .. tostring(a)) end
+    -- RUIN's look on the experience bar and the quest tracker (the scene's minimap is a bare
+    -- stand-in the layout engine can't fit RUIN's minimap look to, so that one stays the game's)
+    local okS, errS = pcall(function()
+        local ns = ui.ns
+        for _, part in ipairs({ "XPBar", "Objectives" }) do
+            local m = ns[part]
+            if m and m.SetStyle then
+                local okp, e = xpcall(m.SetStyle, debug.traceback, "pathfinder")
+                if not okp then table.insert(Server.errors, "transition looks " .. part .. ": " .. tostring(e)) end
+            end
+        end
+        Server:Advance(3)
+    end)
+    if not okS then table.insert(Server.errors, "transition looks: " .. tostring(errS)) end
+    if okS then
+        local okB, b = pcall(run, "RUIN looks")
+        if okB then transitions[#transitions + 1] = b else table.insert(Server.errors, "transition: " .. tostring(b)) end
+    end
+end
+
+---------------------------------------------------------------------------
 -- 7. Write it out
 ---------------------------------------------------------------------------
-local function only(list, n) local o = {}; for i = 1, math.min(n, #list) do o[i] = list[i] end; return o end
-local function rows(stats, max)
-    local o = {}
-    for _, e in ipairs(sorted(stats, "cpu", max)) do
-        o[#o + 1] = { src = e.key, calls = e.n, cpu_ms = ms(e.cpu), worst_ms = ms(e.worst), avg_us = math.floor(e.cpu / e.n * 1e6 + 0.5) }
-    end
-    return o
-end
 local hiccups = {}
 for _, t in ipairs({ { "event", evStats }, { "onupdate", ouStats }, { "timer", tmStats } }) do
     for _, e in pairs(t[2]) do
@@ -325,6 +495,7 @@ local result = {
     timers_pending = { before = pendingBefore, after = #Server.timers, by_source = only(pendingList, 15) },
     objects = { counts = counts, color_textures = colorTex, by_window = only(winList, 20), texture_files_reused = only(texList, 30) },
     hiccups = only(hiccups, 30),
+    transitions = transitions,
     errors = Server.errors,
 }
 do local s = 0; for _, e in pairs(ouStats) do s = s + e.cpu end; result.cpu_ms.onupdate_10s = ms(s) end
@@ -409,6 +580,24 @@ tbl("Timers by CPU (one simulated hour)", only(result.timers, 20), { "src", "cal
 tbl("Timers still pending, by source", result.timers_pending.by_source, { "src", "n" })
 tbl("Objects by window", result.objects.by_window, { "window", "frames", "textures", "fonts" })
 tbl("Texture files loaded into 3+ textures", result.objects.texture_files_reused, { "file", "textures" })
+p("## Loading screen (UI client, 60 fps)\n")
+p("The world goes (5 s of loading screen), comes back and settles (WORLD_SETTLED), then 3 s more.\n")
+for _, tr in ipairs(transitions) do
+    local w = tr.worst_frame
+    p(("### %s: settled %s s after the world came back; costliest frame %.2f ms (%s, %+.2f s from settling)\n"):format(
+        tr.label, tostring(tr.settled_s), w and w.ms or 0, w and w.phase or "-", w and w.at_s or 0))
+    tbl("Phases (" .. tr.label .. ")", tr.phases, { "phase", "frames", "cpu_ms", "worst_frame_ms", "onupdate_calls", "timer_runs", "event_calls" })
+    if w then tbl("Costliest frame (" .. tr.label .. ")", w.parts, { "src", "cpu_ms" }) end
+    tbl("WORLD_SETTLED subscribers (" .. tr.label .. ")", tr.settled_subscribers, { "src", "calls", "cpu_ms" })
+    for _, ph in ipairs(tr.phases) do
+        local l = {}
+        for _, kind in ipairs({ "onupdate", "timers", "events" }) do
+            for _, r in ipairs(ph[kind]) do l[#l + 1] = ("%s %s x%d %.2f ms"):format(kind, r.src, r.calls, r.cpu_ms) end
+        end
+        p(("- %s: %s"):format(ph.phase, #l > 0 and table.concat(l, "; ") or "nothing"))
+    end
+    p("")
+end
 
 -- compared with a previous run
 if PREV then

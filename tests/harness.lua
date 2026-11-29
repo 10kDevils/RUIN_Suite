@@ -264,6 +264,7 @@ function Server:NewClient(opts)
     env.UnitIsFriend = function(a, b) return c.targetFriendly or false end
     env.UnitClass = function() return "Warrior", "WARRIOR" end
     env.UnitLevel = function() return 20 end
+    env.GetMoney = function() return c.money or 0 end       -- copper; tests set c.money
     env.UnitExists = function(u) return u == "target" and c.target ~= nil end
     env.UnitIsPlayer = function() return true end
     env.GetUnitName = function() return c.target end
