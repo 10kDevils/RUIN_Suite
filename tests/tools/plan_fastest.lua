@@ -533,8 +533,9 @@ end
 -- The fastest way: one character from START_LEVEL to 60
 ---------------------------------------------------------------------------
 local START_LEVEL = tonumber(os.getenv("FAST_START") or "") or 10
--- the starting valleys and races' own zones are the starting routes' (they take you to about 10)
-local HOME_ZONES = { ["Elwynn Forest"] = true, ["Dun Morogh"] = true, ["Teldrassil"] = true }
+-- the starting valleys and races' own zones are the starting routes' (they take you to about 10);
+-- Zephras Isle is out of reach from the other starts at that level, so it's left out
+local HOME_ZONES = { ["Elwynn Forest"] = true, ["Dun Morogh"] = true, ["Teldrassil"] = true, ["Zephras Isle"] = true }
 local cls = {}
 for _, cl in ipairs(clusters("Human")) do
     if not STARTER[cl.area] and not STARTER[cl.area .. ":" .. cl.part] and not HOME_ZONES[cl.name] then cls[#cls + 1] = cl end
@@ -651,8 +652,7 @@ if #cur > 0 then
 end
 local routes = {}
 for i, steps in ipairs(segs) do
-    local lo = math.floor(steps[1].lv or START_LEVEL)
-    if i == 1 then lo = START_LEVEL end
+    local lo = i == 1 and START_LEVEL or routes[i - 1].endLevel          -- each picks up where the one before ends
     local last = steps[#steps].lv or 60
     local hi = i == #segs and 60 or math.floor(last)
     local t0 = steps[1].t or 0
@@ -669,7 +669,8 @@ for i, steps in ipairs(segs) do
                   steps = steps, zones = zones, minutes = minutes, xph = math.floor(xp / math.max(1, minutes * 60) * 3600 / 100) * 100 }
 end
 table.insert(routes[1].steps, 1, { act = "note", lv = START_LEVEL, t = 0,
-    text = ("Levels 1-%d: play your race's starting routes (Levelling) first; this route picks up at level %d and runs kill quests, few trips and a dungeon where it pays."):format(START_LEVEL, START_LEVEL) })
+    text = ("Levels 1-%d: play your race's starting routes (Levelling) first; this route picks up at level %d in %s%s."):format(START_LEVEL, START_LEVEL,
+        routes[1].zones[1] or "the next zone", (routes[1].zones[1] == "Darkshore") and " (from Stormwind or Ironforge: the boat at Menethil Harbor to Auberdine; from Darnassus: the boat at Rut'theran Village)" or "") })
 for i, r in ipairs(routes) do
     local n = routes[i + 1]
     if n then
