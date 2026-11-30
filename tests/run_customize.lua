@@ -146,3 +146,23 @@ do
     env.InCombatLockdown = realCombat
     env.ObjectiveTrackerManager = realMgr
 end
+
+print("Core: tooltip lines with coins and links wrap by what you see")
+do
+    local W = T.alice.env.RUIN_API.Widgets
+    local g = "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t"
+    local s = "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t"
+    local one = "One craft: 36" .. s .. " 58" .. g .. " from RUIN prices"
+    check(W.Wrap(one) == one, "a short line with coin icons isn't broken (it reads as " .. W.SeenLen(one) .. " characters)")
+    local link = "|cffffffff|Hitem:4305::|h[Bolt of Silk Cloth]|h|r"
+    local line = "4 x " .. link .. "  34" .. s
+    check(W.Wrap(line) == line, "nor one with an item link")
+    local long = "4 x " .. link .. " and a much longer explanation of where it comes from and why it costs 34" .. s
+    local w = W.Wrap(long)
+    local ok = true
+    for l in (w .. "\n"):gmatch("(.-)\n") do
+        local opens = select(2, l:gsub("|H", "")); local closes = select(2, l:gsub("|h", ""))
+        if opens * 2 ~= closes then ok = false end
+    end
+    check(w ~= long and ok, "a long one breaks, but never inside a link")
+end
