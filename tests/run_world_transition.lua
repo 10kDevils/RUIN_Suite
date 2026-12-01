@@ -9,10 +9,10 @@ do
     Server.fire(alice, "PLAYER_LEAVING_WORLD")
     check(ns.loading == true and env.RUIN_API.InTransition() == true, "the world going: loading")
     -- messages wait
-    local before = Server.sent
-    ns.Comms:Send("PING", {}, "ORG")
+    local before = (alice.sent or 0)
+    ns.Comms:Send("PING", {}, "PEER", "Cara Cole")
     Server:Advance(1)
-    check(Server.sent == before, "messages are held through it")
+    check((alice.sent or 0) == before, "messages are held through it")
     -- the minimap isn't fitted, the experience bar isn't restyled, reminders aren't checked
     local MMn = ns.Minimap
     MMn.Apply()
@@ -35,7 +35,7 @@ do
     check(ns.loading == false and settled, "then settled, and the suite is told")
     check(MMn.applyWaiting == nil, "the minimap is fitted once it's over")
     Server:Advance(1)
-    check(Server.sent > before, "held messages go out")
+    check((alice.sent or 0) > before, "held messages go out")
     Server:Advance(2.5)
     check(checks >= 1, "reminders resume")
     pf.CheckReminders = realCheck
@@ -61,7 +61,7 @@ do
     local mine, realTap = 0, Server.tap
     Server.tap = function(c, ...) if c == alice then mine = mine + 1 end if realTap then return realTap(c, ...) end end
     Server.fire(alice, "PLAYER_LEAVING_WORLD")
-    ns.Comms:Send("PING", {}, "ORG")
+    ns.Comms:Send("PING", {}, "PEER", "Cara Cole")
     Server:Advance(115)
     check(ns.loading == true and mine == 0, "held for most of two minutes")
     Server:Advance(8)

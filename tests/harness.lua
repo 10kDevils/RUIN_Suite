@@ -104,6 +104,7 @@ local function route(c, prefix, text, chatType, target)
     assert(#text <= 255, "addon message over 255 bytes: " .. #text)
     assert(not text:find("\0", 1, true), "NUL in addon message")
     Server.sent = Server.sent + 1
+    c.sent = (c.sent or 0) + 1
     if #text > Server.maxLen then Server.maxLen = #text end
     if Server.tap then Server.tap(c, prefix, text, chatType, target) end
     if chatType == "GUILD" then
