@@ -14,5 +14,7 @@ for t in run.lua run_modules.lua run_features.lua run_security.lua; do
   out=$($LUA "$t" 2>&1) || status=1
   printf '%s\n' "$out" | grep -E "FAIL|passed|^       " || status=1
   if printf '%s\n' "$out" | grep -q "FAIL"; then status=1; fi
+  # a suite that stopped early: show how it ended
+  if ! printf '%s\n' "$out" | grep -qE "^[0-9]+ passed, [0-9]+ failed"; then status=1; printf '%s\n' "$out" | tail -n 8; fi
 done
 exit $status
