@@ -17,6 +17,8 @@ do
     for _, r in ipairs(rows) do by[r.name] = r end
     check(by["Ashen Order"] and by["Briar Fang"], "the census has a row for every org guild")
     check(by["Briar Fang"].leader == "Cara Cole" and by["Briar Fang"].members >= 2, "with members and the guild master")
+    local s3 = Census.Seen(false, 3 * 86400 + 600)
+    check(s3:find("seen 3d ago", 1, true) and Census.Seen(false, 120):find("seen 2m ago", 1, true), "the guild master's last-on reads as time since: 3d ago, 2m ago")
     local t = Census:Totals()
     check(t.guilds >= 2 and t.characters >= 3, "and totals for the org")
     local res = Census:Search("BRlAR")
