@@ -1,6 +1,6 @@
 -- Codex: the top 1 to 5 best pieces for each slot at level 60
 local alice, check, errorsSoFar = T.alice, T.check, T.errorsSoFar
-print("Codex: top 5 best in slot at level 60")
+print("Codex: the best through 5th best in slot at level 60")
 do
     local env = alice.env
     local G = alice.mns.RUIN_Codex.Gear
@@ -17,13 +17,19 @@ do
     local ids = {}
     for i, x in ipairs(out.choices[1]) do ids[i] = x.id end
     check(table.concat(ids, ",") == "102,105,103,104,101", "each slot keeps its five best, best first (" .. table.concat(ids, ",") .. ")")
-    check(out.choices[11][1].id == 202 and out.choices[12][1].id == 204, "the two ring slots start with their own picks")
-    local r12 = {}
+    local r11, r12 = {}, {}
+    for _, x in ipairs(out.choices[11]) do r11[#r11 + 1] = x.id end
     for _, x in ipairs(out.choices[12]) do r12[#r12 + 1] = x.id end
-    check(not table.concat(r12, ","):find("202"), "and a ring slot's list never holds the other slot's pick")
+    check(table.concat(r11, ",") == "202,203,205" and table.concat(r12, ",") == "204,201", "rings are dealt in turn to the two slots, never the same ring twice (" .. table.concat(r11, ",") .. " / " .. table.concat(r12, ",") .. ")")
     check(out.choices[16][1].id == 301 and out.choices[16][2].id == 311, "a main hand is ranked with its best off hand against two-handers (55+30 beats 60)")
     -- the setting: Top BiS to Top 5 BiS
-    check(G.TopN() == 1, "Top BiS by default")
+    check(G.TopN() == 1, "BiS by default")
+    check(table.concat(G.TOP_LABELS, ",") == "BiS,2nd BiS,3rd BiS,4th BiS,5th BiS", "the choices: BiS, 2nd BiS... 5th BiS")
+    local at3 = G.AtRank({ slots = out }, 3)
+    check(at3.slots[1].id == 103 and at3.slots[11].id == 205 and at3.slots[12].id == 201 and at3.rank == 3, "3rd BiS: each slot's 3rd best (a slot with fewer keeps its last)")
+    local at2 = G.AtRank({ slots = out }, 2)
+    check(at2.slots[16].id == 311 and at2.slots[17] and at2.slots[17].id == 321 and not at2.slots.twoHand, "a one-hander picked behind a two-hander gets an off hand")
+    check(G.AtRank({ slots = out }, 1).slots == out, "BiS is the best, unchanged")
     G.SetTopN(3)
     check(G.TopN() == 3 and alice.env.RUIN_CodexDB.bisTop == 3, "the choice is kept")
     G.SetTopN(9)
@@ -50,15 +56,16 @@ do
         G.UI.preview = "Wearing best in slot"
         G.SetTopN(3)
         G.Paint()
-        check(G.UI.topPick:IsShown() and (G.UI.topPick:GetText() or ""):find("Top 3 BiS", 1, true), "looking at level 60 shows the setting: Top 3 BiS")
-        check(b.altCount == 2 and b.alts[1].entry.id == 105 and b.alts[2].entry.id == 103 and b.alts[2].rank == 3, "the 2nd and 3rd best sit beside the slot")
-        G.UI.preview = "Your gear"
+        check(G.UI.topPick:IsShown() and (G.UI.topPick:GetText() or ""):find("3rd BiS", 1, true), "looking at level 60 shows the setting: 3rd BiS")
+        check(b.entry and b.entry.id == 103, "and the slot shows the 3rd best piece")
+        check(b.sub._text and b.sub._text:find("3rd best in slot at 60", 1, true), "worn, it says so: 3rd best in slot at 60")
+        G.SetTopN(2)
         G.Paint()
-        check(b.sub._text and b.sub._text:find("3rd best in slot at 60", 1, true), "your worn piece says it's 3rd best in slot at 60")
-        check(b.altCount == 2 and b.alts[1].entry.id == 102 and b.alts[2].entry.id == 105, "and the best two you don't wear sit beside it")
+        check(b.entry and b.entry.id == 105, "2nd BiS: the slot changes to the 2nd best")
+        check(not b.crown:IsShown(), "a worn 3rd best isn't marked when looking at the 2nd")
         G.SetTopN(1)
         G.Paint()
-        check(b.altCount == 0 and not b.crown:IsShown(), "Top BiS: no row, and a 3rd best piece isn't marked")
+        check(b.entry and b.entry.id == 102, "BiS: back to the best")
         G.UI.preview = "Wearing best in slot"
         G.UI.previewLevel = nil
     end
