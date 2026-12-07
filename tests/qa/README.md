@@ -9,6 +9,10 @@ world, fix what's really broken, make the addons lighter, and check again.
   and timers for several game clients that talk to each other. `tests/render/frames.lua` is a
   layout engine for frames, anchors, text and textures. `tests/render/render.lua` builds a
   populated org (3 guilds, officers, events, prices, quests) and dumps 73 pages.
+- **Two players across the org (`qa/sim_org.lua`):** Asterion (GM of RUINOUS) and Brakka (GM of
+  Ruin Gaming) link their guilds and use every feature that crosses the org; each check is done by
+  one and verified on the other's screen. Failed checks become `org-link` findings. Also runs in
+  `tests/run.sh`.
 - **The explorer (`qa/explore.lua`):** clicks, hovers and types into every control on every
   tab, sub-tab and dialog it opens (two levels deep). It also runs every slash command with
   odd arguments, fires about 70 game events at every client and lets 2 hours of game time pass.

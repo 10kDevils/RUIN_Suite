@@ -9,7 +9,7 @@ if [ -z "$LUA" ] && ! command -v lua5.1 >/dev/null 2>&1 && command -v texlua >/d
 fi
 LUA="${LUA:-lua5.1}"
 status=0
-for t in run.lua run_modules.lua run_features.lua run_security.lua; do
+for t in run.lua run_modules.lua run_features.lua run_security.lua qa/sim_org.lua; do
   echo "== $t"
   out=$($LUA "$t" 2>&1) || status=1
   printf '%s\n' "$out" | grep -E "FAIL|passed|^       " || status=1

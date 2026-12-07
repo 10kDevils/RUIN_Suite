@@ -3,7 +3,8 @@
 
   python3 qa/report.py <outdir> [--previous <old findings.json>] [--known qa/known-issues.json]
 
-Inputs in <outdir>: explore-findings.jsonl (explore.lua) and layout.jsonl (lint.py).
+Inputs in <outdir>: explore-findings.jsonl (explore.lua), sim-org-findings.jsonl (sim_org.lua)
+and layout.jsonl (lint.py).
 Layout findings that repeat on several pages are grouped into one finding with a page list.
 Findings listed in known-issues.json (by id, with a reason) are kept but marked "known".
 With --previous, each finding is marked new / still, and earlier ones that are gone are
@@ -59,6 +60,8 @@ def main():
     a = ap.parse_args()
 
     findings = load_jsonl(os.path.join(a.outdir, "explore-findings.jsonl"))
+    # sim_org.lua: two players across the org (one finding per failed check)
+    findings += load_jsonl(os.path.join(a.outdir, "sim-org-findings.jsonl"))
     for f in findings:
         f.setdefault("rule", f.get("kind"))
     findings += group_layout(load_jsonl(os.path.join(a.outdir, "layout.jsonl")))

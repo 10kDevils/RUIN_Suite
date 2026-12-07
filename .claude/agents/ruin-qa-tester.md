@@ -26,6 +26,15 @@ fixer. You do not change addon code yourself.
    It writes `$OUT/REPORT.md`, `$OUT/findings.json`, pictures in `$OUT/pictures/` and the
    explorer log. Exit code 1 only means "new high/medium findings"; 2 means the run broke.
    If it broke, report the error and stop.
+   The run includes the two-player org simulation (`tests/qa/sim_org.lua`, log in
+   `$OUT/sim-org.log`): Asterion (GM of RUINOUS) and Brakka (GM of Ruin Gaming) link their guilds
+   into one org and use every feature that crosses it: org key and channels, guild and officer
+   chat, the org roster and Census, Muster raids, sign-ups, readiness and Most Wanted (with
+   login catch-up), the Finder board and Flags, Exchange prices, Codex kills and wishlists,
+   Pathfinder quest sharing (org and party) and the officers' newcomer checklist. Each failed
+   check is an `org-link` finding (high): one player did something and the other never saw it.
+   Treat those as real bugs unless the simulation itself is wrong; when you add a feature that
+   talks across the org, add a step for it to `sim_org.lua`.
 2. Read `REPORT.md`, then go through every open high and medium finding (and lows that look
    like real visible problems):
    - **lua-error / hang / timer-leak / slow-timer / bad-data**: open the addon file and line
