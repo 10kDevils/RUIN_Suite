@@ -19,7 +19,7 @@ do
     for _, t in ipairs(alice.subtabs) do
         if t.names and t.names[1] == "Quests" then pfNames = table.concat(t.names, ",") end
     end
-    check(pfNames == nil or pfNames == "Quests,Guide,Routes,Record", "Pathfinder no longer has its own Customization tab")
+    check(pfNames == nil or pfNames == "Quests,Guide,Routes,Record,Group", "Pathfinder no longer has its own Customization tab")
     -- one look for everything, the tracker and waypoint included
     local pf = env.RUIN_API:GetModule("Pathfinder")
     local L = env.RUIN_API.Looks
