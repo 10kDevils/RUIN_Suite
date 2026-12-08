@@ -539,7 +539,8 @@ do
     Server.tap = function(c, prefix, text, chatType) if chatType == "CHANNEL" then seen[#seen + 1] = text end end
 
     -- the admin raises the minimum version: from here on, org traffic is sealed
-    local ok = alice.ns.Org:SetMinVersion(alice.ns.CRYPTO_VERSION)
+    -- (only releases since the org was made are offered: here, made today, that's the current one)
+    local ok = alice.ns.Org:SetMinVersion(alice.ns.VERSION)
     Server:Advance(60)
     check(ok and alice.ns.Org:Encrypted() and eve.ns.Org:Encrypted() and cara.ns.Org:Encrypted(), "the admin raises the minimum version: the org encrypts")
     check(eve.ns.Org:DataKey() ~= nil and cara.ns.Org:DataKey() ~= nil and mal.ns.Org:DataKey() ~= nil, "and every member has the current data key")
