@@ -9,9 +9,10 @@ if [ -z "$LUA" ] && ! command -v lua5.1 >/dev/null 2>&1 && command -v texlua >/d
 fi
 LUA="${LUA:-lua5.1}"
 status=0
-for t in run.lua run_modules.lua run_features.lua run_security.lua qa/sim_org.lua; do
+for t in run.lua run_modules.lua run_features.lua run_security.lua qa/sim_org.lua qa/sim_org_live.lua; do
   echo "== $t"
-  out=$($LUA "$t" 2>&1) || status=1
+  # the live org runs encrypted, as real orgs do
+  if [ "$t" = qa/sim_org_live.lua ]; then out=$(RUIN_ENCRYPT=1 $LUA "$t" 2>&1) || status=1; else out=$($LUA "$t" 2>&1) || status=1; fi
   printf '%s\n' "$out" | grep -E "FAIL|passed|^       " || status=1
   if printf '%s\n' "$out" | grep -q "FAIL"; then status=1; fi
   # a suite that stopped early: show how it ended

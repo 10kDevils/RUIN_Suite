@@ -25,6 +25,7 @@ tail -1 "$OUT/explore.log" >&2
 
 echo "2/5 two players across the org..." >&2
 $LUA qa/run51.lua qa/sim_org.lua "$OUT" > "$OUT/sim-org.log" 2>&1 || true
+RUIN_ENCRYPT=1 $LUA qa/run51.lua qa/sim_org_live.lua > "$OUT/sim-org-live.log" 2>&1 || true
 tail -1 "$OUT/sim-org.log" >&2
 
 echo "3/5 checking layouts..." >&2

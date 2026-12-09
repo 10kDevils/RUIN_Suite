@@ -436,8 +436,17 @@ function Server:NewClient(opts)
     }
 
     c.ns = {}
-    for _, file in ipairs(FILES) do
-        local chunk = assert(loadfile(ADDON_DIR .. "/" .. file))
+    -- opts.coreDir: this client runs another copy of RUIN Core (an older release)
+    local coreDir, files = opts.coreDir or ADDON_DIR, FILES
+    if opts.coreDir then
+        files = {}
+        for line in io.lines(opts.coreDir .. "/RUIN_Core.toc") do
+            local f = line:match("^%s*([%w_]+%.lua)%s*$")
+            if f then files[#files + 1] = f end
+        end
+    end
+    for _, file in ipairs(files) do
+        local chunk = assert(loadfile(coreDir .. "/" .. file))
         setfenv(chunk, env)
         chunk("RUIN_Core", c.ns)
     end
@@ -472,6 +481,7 @@ function Server:NewClient(opts)
     table.insert(Server.clients, c)
     Server.byName[c.name] = c
     -- the tests draw RUIN's own window unless a test picks the Blizzard one
+    if opts.db then env.RUIN_DB = opts.db end           -- the account's saved data (an alt on the same account)
     if env.RUIN_DB == nil then env.RUIN_DB = { settings = { appStyle = "ruin", styleV = 2 } } end
     fire(c, "ADDON_LOADED", "RUIN_Core")
     fire(c, "PLAYER_LOGIN")
@@ -503,4 +513,9 @@ function Server:GuildSay(guild, member, text, officer)
     end
 end
 
+-- the player logs out: gone from the server (their saved data stays in c.env)
+function Server:Logout(c)
+    for i = #Server.clients, 1, -1 do if Server.clients[i] == c then table.remove(Server.clients, i) end end
+    Server.byName[c.name] = nil
+end
 function Server:Slash(c, text) c.env.SlashCmdList.RUIN(text) end
