@@ -69,6 +69,16 @@ do
     cara.env.GetServerTime = function() return DEC_9 + 3600 end
     ns.Releases.Forget(); cns.Releases.Forget()
     ns.Loot.For, cns.Loot.For = fakeFor(realFor), fakeFor(cRealFor)
+    -- drop the raid loot each client worked out with the real loot tables
+    -- (once Onyxia is open for real, it was already built before the fake)
+    local function forget(W)
+        for i = 1, 60 do
+            local name = debug.getupvalue(W.RaidLoot, i)
+            if not name then break end
+            if name == "raidCache" then debug.setupvalue(W.RaidLoot, i, nil) end
+        end
+    end
+    forget(WL); forget(cns.Wishlist)
     env.UnitLevel = function() return 60 end
     env.GetInventoryItemLink = function(_, slot) return slot == 2 and "|cffa335ee|Hitem:18205::|h[Eskhandar's Collar]|h|r" or nil end
     local function e(id) return { id = id, link = "item:" .. id, score = 1 } end
@@ -92,6 +102,7 @@ do
     G.Result60, ns.Loot.For, cns.Loot.For = realR60, realFor, cRealFor
     env.GetServerTime, env.UnitLevel, env.GetInventoryItemLink, cara.env.GetServerTime = realTime, realLevel, realWorn, cRealTime
     ns.Releases.Forget(); cns.Releases.Forget()
+    forget(WL); forget(cns.Wishlist)
     errorsSoFar("wishlists")
 end
 
