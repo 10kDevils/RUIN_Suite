@@ -838,6 +838,15 @@ do
     cara.env.RUIN_API:OpenTab("Options")
     T.openAllSubTabs(cara, "Options")
 
+    -- the org admin creates events and sets who can, whatever their guild rank
+    local keepRank = alice.ns.guildRank
+    alice.ns.guildRank = 6
+    check(not alice.ns.Org:AmOfficer() and alice.ns.Org:IsAdmin(), "the admin on a low-rank character")
+    check(alice.ns.Guild:CanCreateEvents() and alice.env.RUIN_API:CanCreateEvents(), "can still create events")
+    check(alice.ns.Guild:SetEventRank(4) and alice.ns.Guild:EventRank() == 4, "and choose which ranks can")
+    alice.ns.Guild:SetEventRank(1)
+    alice.ns.guildRank = keepRank
+
     -- Exchange: professions at login
     local X = eve.env.RUIN_API:GetModule("Exchange")
     eve.env.GetProfessions = function() return 1, nil, nil, nil, 2 end
