@@ -19,7 +19,12 @@ do
     local r = dun and shows(dun.id)
     check(r ~= nil, "a Dungeon event five days out shows for a player looking for Dungeon")
     check(r and r.match, "marked as a match")
-    check(lvl and not shows(lvl.id), "a Leveling event with no open roles doesn't show for Dungeon")
+    check(lvl and not shows(lvl.id), "a Leveling event tonight that needs players doesn't show for Dungeon")
+    for _, act in ipairs({ "Raid", "PvP", "Rares", "Professions", "Social" }) do
+        db.activity = act
+        check(lvl and dun and not shows(lvl.id) and not shows(dun.id), "neither shows for " .. act)
+    end
+    db.activity = "Dungeon"
     db.activity = "Questing"
     check(lvl and shows(lvl.id) and not shows(dun.id), "Leveling events show for Questing; the Dungeon one doesn't")
     db.activity = "Dungeon"
