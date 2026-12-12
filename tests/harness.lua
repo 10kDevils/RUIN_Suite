@@ -260,7 +260,14 @@ function Server:NewClient(opts)
         end
     end
     env.UnitGUID = function() return c.guid end
-    env.UnitName = function(u) if u == "target" then return c.targetName or c.target end return c.name end
+    -- RUIN_FOREVER_NAMES=1: like WoW Forever, UnitName("player") gives only
+    -- the first word ("Asterion") while chat and the roster say "Asterion Sumarr"
+    local foreverNames = os.getenv("RUIN_FOREVER_NAMES") == "1"
+    env.UnitName = function(u)
+        if u == "target" then return c.targetName or c.target end
+        if foreverNames then return (c.name:match("^%S+")) end
+        return c.name
+    end
     env.UnitIsDeadOrGhost = function(u) return u == "target" and c.targetDead or false end
     env.UnitIsFriend = function(a, b) return c.targetFriendly or false end
     env.UnitClass = function() return "Warrior", "WARRIOR" end

@@ -11,8 +11,9 @@ LUA="${LUA:-lua5.1}"
 status=0
 for t in run.lua run_modules.lua run_features.lua run_security.lua qa/sim_org.lua qa/sim_org_live.lua; do
   echo "== $t"
-  # the live org runs encrypted, as real orgs do
-  if [ "$t" = qa/sim_org_live.lua ]; then out=$(RUIN_ENCRYPT=1 $LUA "$t" 2>&1) || status=1; else out=$($LUA "$t" 2>&1) || status=1; fi
+  # the live org runs encrypted and with WoW Forever's names (UnitName gives only
+  # the first word), as real orgs do
+  if [ "$t" = qa/sim_org_live.lua ]; then out=$(RUIN_ENCRYPT=1 RUIN_FOREVER_NAMES=1 $LUA "$t" 2>&1) || status=1; else out=$($LUA "$t" 2>&1) || status=1; fi
   printf '%s\n' "$out" | grep -E "FAIL|passed|^       " || status=1
   if printf '%s\n' "$out" | grep -q "FAIL"; then status=1; fi
   # a suite that stopped early: show how it ended
