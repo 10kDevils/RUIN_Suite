@@ -207,6 +207,44 @@ do
     check(alice.ns.Bank:Snapshot() == nil, "but not other guilds")
     check(eve.env.RUIN_API:GetGuildBank() ~= nil and eve.env.RUIN_API.apiLevel >= 11, "modules can read it (API level 11)")
     T.openAllSubTabs(eve, "Guild")
+    -- like the real game: a tab's items arrive only after it is asked for
+    do
+        local loaded = {}
+        local bankItems = { [1] = { 2589, 7 }, [2] = { 2592, 3 }, [3] = { 4306, 9 } }
+        cara.env.GetNumGuildBankTabs = function() return 3 end
+        cara.env.GetGuildBankTabInfo = function(tab) return "Tab " .. tab, "icon", true end
+        cara.env.GetGuildBankItemInfo = function(tab, slot) if loaded[tab] and slot == 1 then return "icon", bankItems[tab][2] end end
+        cara.env.GetGuildBankItemLink = function(tab, slot)
+            if loaded[tab] and slot == 1 then return ("|cffffffff|Hitem:%d::|h[x]|h|r"):format(bankItems[tab][1]) end
+        end
+        cara.env.QueryGuildBankTab = function(tab)
+            cara.env.C_Timer.After(0.6, function() loaded[tab] = true; fire(cara, "GUILDBANKBAGSLOTS_CHANGED") end)
+        end
+        fire(cara, "GUILDBANKFRAME_OPENED")
+        Server:Advance(15)
+        local snap = eve.ns.Bank:Snapshot()
+        local got = {}
+        for _, tab in ipairs(snap and snap.tabs or {}) do got[tab.x or 0] = tab.i[1] and tab.i[1][1] end
+        check(snap and #snap.tabs == 3 and got[1] == 2589 and got[2] == 2592 and got[3] == 4306,
+            "every tab is asked for in turn and read once its items arrive (none taken for empty)")
+        -- a member who may view only tab 1 opens it later: tabs 2 and 3 stay
+        eve.env.GetNumGuildBankTabs = function() return 3 end
+        eve.env.GetGuildBankTabInfo = function(tab) return "Tab " .. tab, "icon", tab == 1 end
+        eve.env.GetGuildBankItemInfo = function(tab, slot) if slot == 1 then return "icon", 2 end end
+        eve.env.GetGuildBankItemLink = function(tab, slot) if slot == 1 then return "|cffffffff|Hitem:2589::|h[x]|h|r" end end
+        eve.env.GetGuildBankMoney = function() return 999 end
+        eve.env.QueryGuildBankTab = function() eve.env.C_Timer.After(0.5, function() fire(eve, "GUILDBANKBAGSLOTS_CHANGED") end) end
+        fire(eve, "GUILDBANKFRAME_OPENED")
+        Server:Advance(15)
+        local c = cara.ns.Bank:Snapshot()
+        local n1, has3
+        for _, tab in ipairs(c and c.tabs or {}) do
+            if tab.x == 1 then n1 = tab.i[1] and tab.i[1][2] end
+            if tab.x == 3 then has3 = tab.i[1] and tab.i[1][1] == 4306 end
+        end
+        check(c and #c.tabs == 3 and n1 == 2 and has3 and c.money == 999,
+            "a member who sees fewer tabs updates theirs and the gold, and the others stay")
+    end
     errorsSoFar("chat, join, updates, bank")
 end
 
