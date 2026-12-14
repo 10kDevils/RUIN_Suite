@@ -43,6 +43,20 @@ do
     Server:Advance(30)
     check(E:Get().links and E:Get().links[1] and E:Get().links[1].u == "https://discord.gg/tech", "and they reach Eve")
 
+    -- the admin and the officer edit at the same moment: one key wins everywhere
+    local r0 = A:Get().rev
+    check(A:AddGuild("Tie Admin", 1, "TA") and C:AddGuild("Tie Tech", 1, "TT"), "Alice and Cara both add a guild at once")
+    check(A:Get().rev == C:Get().rev and A:Get().rev == r0 + 1, "both edits have the same rev")
+    Server:Advance(30)
+    local ka, kc, ke = A:Get(), C:Get(), E:Get()
+    check(ka.sig == kc.sig and kc.sig == ke.sig, "everyone ends up with the same key (the org doesn't split)")
+    check(ke.guilds["Tie Admin"] and not ke.guilds["Tie Tech"], "the admin's edit is the one kept")
+    check(T.chatHas(cara, "crossed with another"), "Cara is told hers was overtaken, to make it again")
+    check(not T.chatHas(alice, "crossed with another"), "Alice isn't")
+    check(C:AddGuild("Tie Tech", 1, "TT"), "Cara makes it again")
+    Server:Advance(30)
+    check(E:GuildInfo("Tie Tech") and A:GuildInfo("Tie Tech") and E:GuildInfo("Tie Admin"), "and both guilds are in everyone's key")
+
     -- what only the admin can do
     local ok2, err2 = C:RemoveGuild("Tech Guild")
     check(not ok2 and err2:find("Only the org admin", 1, true), "Cara can't remove a guild")
