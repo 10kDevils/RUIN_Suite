@@ -298,6 +298,10 @@ function Server:NewClient(opts)
     env.print = function(...) end
 
     -- Map, minimap and tooltip APIs used by Core's map pins and the modules
+    -- the game's bag keys (addons hook them)
+    for _, fn in ipairs({ "ToggleBackpack", "OpenBackpack", "ToggleAllBags", "OpenAllBags", "CloseAllBags", "ToggleBag", "CloseBackpack" }) do
+        env[fn] = env[fn] or function() end
+    end
     env.hooksecurefunc = function(t, name, fn)
         if type(t) == "string" then t, name, fn = env, t, name end
         local orig = t[name]

@@ -92,7 +92,7 @@ do
     CR.Search("Thorium Ore")
     check(q and q.searchString == '"Thorium Ore"', "without the search box it asks the game directly")
     rawset(AH, "SendBrowseQuery", realB)
-    db.crates["Artisan Leather"] = nil
+    db.crates["Artisan Leather"] = nil; CR.Dirty()   -- (what Exchange learns goes through Learn, which does this)
     for id, v in pairs(savedP) do db.prices[id] = v end
     f:Hide()
     env.AuctionHouseFrame = nil
@@ -172,7 +172,7 @@ do
     local found
     for _, s2 in ipairs(CR.ui.category.subCategories[4].subCategories) do if s2.name == "Artisan Leather" then found = s2 end end
     check(found, "a crate hovered joins its tier")
-    db.crates["Artisan Leather"] = nil
+    db.crates["Artisan Leather"] = nil; CR.Dirty()   -- (what Exchange learns goes through Learn, which does this)
     for id, v in pairs(saved) do db.prices[id] = v end
     f:Hide()
     env.AuctionHouseFrame, env.AuctionCategories = nil, nil
@@ -204,6 +204,7 @@ do
     local realN, realI = CC.GetContainerNumSlots, CC.GetContainerItemInfo
     CC.GetContainerNumSlots = function(bag) if bag == 5 then return 1 end return realN(bag) end
     CC.GetContainerItemInfo = function(bag, slot) if bag == 5 then return alice.bag[1] end return realI(bag, slot) end
+    Server.fire(alice, "BAG_UPDATE_DELAYED")     -- (the game says so whenever the bags change)
     f = CR.Fillable()
     check(#f == 3 and f[3].bag == 5, "and in the reagent bag")
     -- reagents in the reagent bag count, even where the game's own count leaves them out
@@ -218,6 +219,7 @@ do
     check(c2 and c2.name == "Icecap", "reagents in the reagent bag are counted, across stacks (" .. tostring(c2 and c2.name) .. ")")
     env.GetItemCount = function(id) return counts[id] or 0 end
     CC.GetContainerNumSlots, CC.GetContainerItemInfo = realN, realI
+    Server.fire(alice, "BAG_UPDATE_DELAYED")
     Server:Advance(0.1)
     local c = CR.FillChoice("Flowering Artisan Herbs")
     check(c and c.name == "Mountain Silversage" and c.n == 20, "it fills with the cheapest bundle you carry enough of (" .. tostring(c and c.name) .. ")")
@@ -233,9 +235,11 @@ do
     rawset(env.C_Item, "GetItemIconByID", realIcon)
     -- a stack of crates counts each crate, as far as the reagents go
     alice.bag[1].stackCount = 3
+    Server.fire(alice, "BAG_UPDATE_DELAYED")
     Server:Advance(0.1)
     check(CR.RefreshFill() == 4, "a stack of 3 and one more is 4 crates (" .. CR.FillCount() .. ")")
     counts[13467] = 0
+    Server.fire(alice, "BAG_UPDATE_DELAYED")
     Server:Advance(0.1)
     check(CR.FillCount() == 3, "but no more than the reagents fill: 40 Dreamfoil and 25 Silversage fill 3 (" .. CR.FillCount() .. ")")
     counts[13467] = 20

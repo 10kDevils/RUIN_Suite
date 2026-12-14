@@ -9,7 +9,12 @@ do
     local dun = amu:Create("Deadmines run", when, { kind = "Dungeon" })
     local soon = os.date("%Y-%m-%d %H:%M", os.time() + 3600 * 5)
     local lvl = amu:Create("Questing night", soon, { kind = "Leveling" })
-    Server:Advance(10)
+    -- (wait for both to reach Eve: other traffic can hold them up a while)
+    for _ = 1, 40 do
+        Server:Advance(1)
+        local ev = eve.env.RUIN_MusterDB.events
+        if dun and lvl and ev[dun.id] and ev[lvl.id] then break end
+    end
     local F = eve.env.RUIN_API:GetModule("Finder")
     local db = eve.env.RUIN_FinderCharDB
     local function shows(id)

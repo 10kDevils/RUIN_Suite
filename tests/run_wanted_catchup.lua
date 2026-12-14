@@ -15,12 +15,20 @@ do
     -- Cara saw none of it
     local cdb = cara.env.RUIN_MusterDB
     cdb.wanted = nil
+    -- (an earlier test's catch-up share can still be waiting its turn: wait
+    -- for both kills, up to 40 s, then let the rest settle)
+    Server:Advance(10)
     cara.env.RUIN_API:GetModule("Muster"):Send("ASK", {}, "ORG")
-    Server:Advance(25)
     local function has(list, k, v)
         for _, e in ipairs(list) do if e.k == k and e.v == v then return true end end
         return false
     end
+    for _ = 1, 40 do
+        Server:Advance(1)
+        local k = (cdb.wanted or {}).kills or {}
+        if has(k, "Alice Ash", "Rogueface") and has(k, "Eve Ember", "Sneakpeek") then break end
+    end
+    Server:Advance(20)
     local w = cdb.wanted or {}
     check(has(w.kills or {}, "Alice Ash", "Rogueface") and has(w.kills or {}, "Eve Ember", "Sneakpeek"), "Cara gets the org's kills from while she was away")
     check(has(w.deaths or {}, "Stabbsy", "Eve Ember"), "and its deaths")
