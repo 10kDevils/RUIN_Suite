@@ -1,5 +1,5 @@
 -- QA probe: does the Fill crates button stay right after the bag-lag optimization?
--- texlua qa/run51.lua /tmp/ruin-qa/crates-qa/probe_crates.lua   (cwd: tests/, RUIN_CORE_DIR set)
+-- texlua qa/run51.lua qa/probe_crates.lua   (cwd: tests/, RUIN_CORE_DIR set)
 local here = "/home/claude/stage/tests"
 arg = arg or {}; arg[0] = here .. "/x.lua"
 dofile(here .. "/harness.lua")
