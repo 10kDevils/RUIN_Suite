@@ -437,7 +437,9 @@ do
     local in2 = os.date("*t", os.time() + 2 * 86400)
     check(t2.day == in2.day and t2.hour == 9 and t2.min == 30 and not p.day.menu:IsShown(), "picking a day and 9:30 AM gives that time")
     p.hour:SetText("13")
-    check(p:GetTime() == nil, "an hour past 12 is refused")
+    check(os.date("*t", p:GetTime()).hour == 13, "13 in the hour box is 1 PM (a 24-hour time typed there)")
+    p.hour:SetText("25")
+    check(p:GetTime() == nil, "an hour past 23 is refused")
     p.ampm:Open(); p.ampm.items[2]._scripts.OnClick(p.ampm.items[2]); p.hour:SetText("12"); p.min:SetText("00")
     check(os.date("*t", p:GetTime()).hour == 12, "12 PM is noon")
     -- the New event form posts at the picked time
