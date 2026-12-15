@@ -835,6 +835,12 @@ do
     check(eve.env.RUIN_MusterDB.events[theirs.id] ~= nil, "but can't delete an officer's event")
     M:Delete(mine.id)
     check(eve.env.RUIN_MusterDB.events[mine.id] == nil, "and can delete their own")
+    -- one posted before RUIN knew the full name (by "Eve" for "Eve Ember"), and without the poster's GUID
+    local old = M:Create("Eve's older run", "2027-01-12 20:00", { kind = "Dungeon" })
+    old.by, old.bg = "Eve", nil
+    check(M.CanManage(old), "an event saved under the first name only is still theirs to manage")
+    M:Delete(old.id)
+    check(eve.env.RUIN_MusterDB.events[old.id] == nil, "and they can delete it")
     CM:Delete(theirs.id)
     Server:Advance(5)
     cara.env.RUIN_API:OpenTab("Options")
