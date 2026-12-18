@@ -17,7 +17,7 @@ local function errorsSoFar(label)
     Server.errors = {}
 end
 
-local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster" }
+local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster", "RUIN_Warfront" }
 
 Server.guilds["Ashen Order"] = { { name = "Alice Ash", rank = 0, guid = "Player-1-00000001" } }
 Server.guilds["Briar Fang"] = {
@@ -28,8 +28,8 @@ local alice = Server:NewClient({ name = "Alice Ash", guid = "Player-1-00000001",
 local cara = Server:NewClient({ name = "Cara Cole", guid = "Player-1-00000002", guild = "Briar Fang", rank = 0, modules = MODULES })
 local eve = Server:NewClient({ name = "Eve Ember", guid = "Player-1-00000004", guild = "Briar Fang", rank = 2, modules = MODULES })
 Server:Advance(10)
-errorsSoFar("load core + 5 modules")
-check(#alice.env.RUIN_API:GetModules() == 5, "all 5 modules registered")
+errorsSoFar("load core + 6 modules")
+check(#alice.env.RUIN_API:GetModules() == 6, "all 6 modules registered")
 
 print("Org setup")
 Server:Slash(alice, "key create RUIN")
@@ -127,12 +127,12 @@ check(chatHas(cara, "Molten Core starts in"), "Cara got the reminder")
 alice.env.RUIN_API:OpenTab("Muster")
 errorsSoFar("muster")
 
-print("Muster: sightings")
+print("Warfront: sightings (an old /intel enemy report goes to Warfront)")
 eve.zone, eve.subzone = "The Barrens", "The Crossroads"
 eve.env.SlashCmdList.RUINMUSTERINTEL("enemy 8 Horde heading north")
 Server:Advance(2)
 check(chatHas(alice, "Enemy group") and chatHas(alice, "8 Horde heading north") and chatHas(alice, "The Crossroads"), "enemy sighting reached Alice with location")
-alice.env.RUIN_API:OpenTab("Muster")
+alice.env.RUIN_API:OpenTab("Warfront")
 do
     -- Eve reported from the spot Alice stands on: the tooltip says so plainly
     local lines, found = {}, false
@@ -166,16 +166,18 @@ errorsSoFar("sightings")
 print("Practice mode (connected non-officer)")
 eve.env.SlashCmdList.RUINMUSTER("practice")
 eve.env.RUIN_API:GetModule("Muster"):Create("Practice Raid", os.date("%Y-%m-%d %H:%M", os.time() + 7200), "Raid")
-eve.env.SlashCmdList.RUINMUSTER("bounty player Practice Target")
+eve.env.SlashCmdList.RUINWARFRONT("practice")
+eve.env.SlashCmdList.RUINMUSTER("bounty player Practice Target")      -- goes to Warfront
 Server:Advance(3)
 local leaked = false
 for _, ev in pairs(cara.env.RUIN_MusterDB.events) do if ev.title == "Practice Raid" then leaked = true end end
-for _, bo in pairs(cara.env.RUIN_MusterDB.bounties) do if bo.target == "Practice Target" then leaked = true end end
+for _, bo in pairs(cara.env.RUIN_WarfrontDB.bounties) do if bo.target == "Practice Target" then leaked = true end end
 check(chatHas(eve, "Practice event posted: Practice Raid") and chatHas(eve, "Bounty posted on player Practice Target") and not leaked,
       "Eve's practice event and bounty stayed on her screen")
 eve.env.SlashCmdList.RUINMUSTER("practice")
+eve.env.SlashCmdList.RUINWARFRONT("practice")
 local left = false
-for _, bo in pairs(eve.env.RUIN_MusterDB.bounties) do if bo.practice then left = true end end
+for _, bo in pairs(eve.env.RUIN_WarfrontDB.bounties) do if bo.practice then left = true end end
 check(not left, "turning practice off cleared practice bounties")
 errorsSoFar("practice")
 

@@ -5,7 +5,7 @@ local check, errorsSoFar = T.check, T.errorsSoFar
 print("Blizzard window style: native templates")
 do
     table.insert(Server.guilds["Ashen Order"], { name = "Bram Birch", rank = 3, guid = "Player-1-00000077" })
-    local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster" }
+    local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster", "RUIN_Warfront" }
     local bram = Server:NewClient({ name = "Bram Birch", guid = "Player-1-00000077", guild = "Ashen Order", rank = 3, modules = MODULES })
     local env = bram.env
     local templates = {}

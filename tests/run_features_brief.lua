@@ -6,8 +6,8 @@ local alice, cara, eve, check, chatHas, errorsSoFar = T.alice, T.cara, T.eve, T.
 print("RUIN window and tabs (brief layout)")
 do
     local labels = alice.ns.UI:TabLabels()
-    check(table.concat(labels, ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Settings",
-        "tabs in order: Guild, Finder, Muster, Pathfinder, Codex, Exchange, Settings (" .. table.concat(labels, ",") .. ")")
+    check(table.concat(labels, ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Warfront,Settings",
+        "tabs in order: Guild, Finder, Muster, Pathfinder, Codex, Exchange, Warfront, Settings (" .. table.concat(labels, ",") .. ")")
     local R = alice.env.RUIN_API
     check(R:OpenTab("Codex") and R:OpenTab("Pathfinder") and R:OpenTab("Muster"), "module pages open by name")
     check(R.appName == "RUIN Gaming Companion App" and alice.ns.APP_NAME == "RUIN Gaming Companion App", "the app is named RUIN Gaming Companion App")
@@ -276,14 +276,14 @@ end
 print("Tab order (Options) and the Codex journal (Core 0.3.13, Codex 0.3.9)")
 do
     local UI = alice.ns.UI
-    check(table.concat(UI:TabLabels(), ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Settings", "usual tab order")
+    check(table.concat(UI:TabLabels(), ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Warfront,Settings", "usual tab order")
     check(UI:MoveTab("Muster", -1) and UI:MoveTab("Muster", -1), "Muster moved to the front")
-    check(table.concat(UI:TabLabels(), ",") == "Muster,Guild,Finder,Pathfinder,Codex,Exchange,Settings", "tab strip follows your order")
+    check(table.concat(UI:TabLabels(), ",") == "Muster,Guild,Finder,Pathfinder,Codex,Exchange,Warfront,Settings", "tab strip follows your order")
     check(alice.env.RUIN_DB.settings.tabOrder[1] == "Muster", "order saved in RUIN Core's settings")
     check(not UI:MoveTab("Muster", -1), "can't move past the first place")
     check(not UI:MoveTab("Settings", -1), "Options stays last")
     alice.env.SlashCmdList.RUIN("tabs reset")
-    check(table.concat(UI:TabLabels(), ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Settings" and alice.env.RUIN_DB.settings.tabOrder == nil, "/ruin tabs reset restores it")
+    check(table.concat(UI:TabLabels(), ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Warfront,Settings" and alice.env.RUIN_DB.settings.tabOrder == nil, "/ruin tabs reset restores it")
     -- Codex: Journal last, dungeons and raids both plan runs in Muster
     local cx = alice.env.RUIN_API:GetModule("Codex")
     local dg = alice.mns.RUIN_Codex.Dungeons[1]
@@ -891,7 +891,7 @@ print("Core 0.3.19, Finder 0.3.6, Codex 0.3.12: Settings and Feedback, Finder in
 do
     -- Settings: renamed, with Org / Options / Feedback
     local UI = alice.ns.UI
-    check(table.concat(UI:TabLabels(), ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Settings", "the Options tab is now Settings")
+    check(table.concat(UI:TabLabels(), ",") == "Guild,Finder,Muster,Pathfinder,Codex,Exchange,Warfront,Settings", "the Options tab is now Settings")
     check(alice.env.RUIN_API:OpenTab("Options") and alice.env.RUIN_API:OpenTab("Settings"), "and still opens by its old name")
     local names
     for _, st in ipairs(alice.subtabs) do

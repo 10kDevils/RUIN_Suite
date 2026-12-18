@@ -94,7 +94,11 @@ do
 
     -- the admin removes a guild: the officer's later keys may leave it out
     check(A:RemoveGuild("Tech Guild"), "Alice removes the guild")
-    Server:Advance(30)
+    -- (other modules' catch-up traffic can be ahead of it in the queue)
+    for _ = 1, 90 do
+        Server:Advance(1)
+        if not E:GuildInfo("Tech Guild") and not C:GuildInfo("Tech Guild") then break end
+    end
     check(not E:GuildInfo("Tech Guild") and not C:GuildInfo("Tech Guild"), "it's gone for Eve and Cara")
     check(type(E:Get().rg) == "table" and #E:Get().rg == 1, "with the admin's signed record")
     check(C:SetBlockWords({ "techword" }), "Cara edits again")

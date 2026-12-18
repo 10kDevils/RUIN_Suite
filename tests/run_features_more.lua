@@ -34,31 +34,31 @@ do
     errorsSoFar("finder")
 end
 
-print("Muster: sightings and timers (from Intel)")
+print("Warfront: enemy sightings (from Muster), Muster: timers (from Intel)")
 do
     eve.zone, eve.subzone = "The Barrens", "The Crossroads"
     eve.pos = { map = 1411, x = 0.52, y = 0.30 }
     local seen
-    alice.env.RUIN_API:Subscribe("Muster:SPOT", function(s) seen = s end)
+    alice.env.RUIN_API:Subscribe("Warfront:SPOT", function(s) seen = s end)
     eve.env.SlashCmdList.RUINMUSTERINTEL("enemy 8 Horde heading north")
     Server:Advance(2)
     check(chatHas(alice, "Enemy group") and chatHas(alice, "8 Horde heading north"), "enemy sighting reached Alice")
     check(seen and seen.map == 1411 and math.abs(seen.x - 0.52) < 0.001, "sighting published to other modules with its position")
-    local pins = alice.env.RUIN_API.Map:GetPins("MusterWorld")
+    local pins = alice.env.RUIN_API.Map:GetPins("Warfront")
     local pin = next(pins) and pins[next(pins)]
     check(pin and pin.alpha == 1, "fresh report pinned on the map at full strength")
     Server:Advance(20 * 60)
-    pins = alice.env.RUIN_API.Map:GetPins("MusterWorld")
+    pins = alice.env.RUIN_API.Map:GetPins("Warfront")
     pin = next(pins) and pins[next(pins)]
     check(pin and pin.alpha < 0.5, "pin faded as the report aged (" .. tostring(pin and pin.alpha) .. ")")
     Server:Advance(11 * 60)
-    check(next(alice.env.RUIN_API.Map:GetPins("MusterWorld")) == nil, "pin removed after 30 minutes")
+    check(next(alice.env.RUIN_API.Map:GetPins("Warfront")) == nil, "pin removed after 30 minutes")
     -- under attack
     cara.pos = { map = 1411, x = 0.6, y = 0.6 }
-    cara.env.RUIN_Muster_UnderAttack()
+    cara.env.RUIN_Warfront_UnderAttack()
     Server:Advance(2)
     check(chatHas(alice, "UNDER ATTACK:"), "under-attack call reached Alice")
-    cara.env.RUIN_Muster_UnderAttack()
+    cara.env.RUIN_Warfront_UnderAttack()
     check(chatHas(cara, "already called for help"), "under-attack has a one-minute cooldown")
     -- timers (in RUIN Finder since 0.4.1; the old Muster command still works)
     cara.env.SlashCmdList.RUINMUSTERINTEL("timer dragonslayer 3")
@@ -73,6 +73,7 @@ do
     Server:Advance(2)
     check(cara.env.RUIN_FinderDB.timers.azuregos and cara.env.RUIN_FinderDB.timers.azuregos.last, "boss kill shared")
     T.openAllSubTabs(alice, "Muster")
+    T.openAllSubTabs(alice, "Warfront")
     errorsSoFar("sightings")
     -- Find group hands a sighting to Finder
     local fi = alice.env.RUIN_API:GetModule("Finder")
@@ -102,7 +103,7 @@ do
     errorsSoFar("find group")
 end
 
-print("Muster: rally points and bounties (from Warfront)")
+print("Muster: rally points; Warfront: bounties (the old /muster commands)")
 do
     local mu = alice.env.RUIN_API:GetModule("Muster")
     alice.pos = { map = 1411, x = 0.40, y = 0.40 }
@@ -129,7 +130,7 @@ do
     eve.env.SlashCmdList.RUINMUSTER("claim")
     check(chatHas(eve, "still alive"), "can't claim a living enemy")
     eve.targetDead = true
-    eve.env.RUIN_Muster_Claim()
+    eve.env.RUIN_Warfront_Claim()
     Server:Advance(2)
     check(chatHas(cara, "Did you see"), "Cara, standing nearby, is asked to witness")
     eve.env.SlashCmdList.RUINMUSTER("confirm")
@@ -141,6 +142,7 @@ do
     check(not chatHas(alice, "Lua"), "rally contest wears off quietly")
     T.openAllSubTabs(alice, "Muster")
     T.openAllSubTabs(eve, "Muster")
+    T.openAllSubTabs(eve, "Warfront")
     errorsSoFar("muster rally and bounties")
 end
 

@@ -39,7 +39,11 @@ do
     check(n == 2, "an officer's Muster deletes the two that are Eve's (" .. tostring(n) .. ")")
     check(not cara.env.RUIN_MusterDB.events[mine] and not cara.env.RUIN_MusterDB.events[named], "by her character, and by her name for one saved under her first name")
     check(cara.env.RUIN_MusterDB.events[notHers] ~= nil, "but not someone else's event")
-    Server:Advance(15)
+    -- (other modules' catch-up traffic can be ahead of it in the queue)
+    for _ = 1, 90 do
+        Server:Advance(1)
+        if not alice.env.RUIN_MusterDB.events[mine] and not eve.env.RUIN_MusterDB.events[mine] and not alice.env.RUIN_MusterDB.events[named] then break end
+    end
     check(not alice.env.RUIN_MusterDB.events[mine] and not eve.env.RUIN_MusterDB.events[mine] and not alice.env.RUIN_MusterDB.events[named],
         "and the org deletes them too (an officer's deletion)")
     check(alice.env.RUIN_MusterDB.events[notHers] ~= nil, "Alice's event stays for everyone")

@@ -9,7 +9,8 @@ local F = dofile(here .. "/frames.lua")
 RENDER_F = F   -- exposed for tests/qa/explore.lua
 dofile(here .. "/../harness.lua")
 
-local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster" }
+local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster", "RUIN_Warfront" }
+if os.getenv("QA_NO_MUSTER") then MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Warfront" } end
 Server.guilds["Ashen Order"] = {
     { name = "Alice Ash", rank = 0, rankName = "Guild Master", guid = "Player-1-00000001", level = 60, class = "WARLOCK",
       className = "Warlock", zone = "Stormwind City", note = "Raid lead", officerNote = "Org admin" },
@@ -62,7 +63,7 @@ try("muster", function()
     cara.env.RUIN_API:GetModule("Muster"):Reserve(ev.id, "|cffa335ee|Hitem:17076::|h[Bonereaver's Edge]|h|r")
     Server:Advance(3)
     mu:AutoRoster(ev.id)
-    mu:PostBounty("Grim Lords", "Guild", "50 gold")
+    if alice.mns.RUIN_Warfront then alice.mns.RUIN_Warfront.Bounties.Post("Grim Lords", "Guild", "50 gold") end
     Server:Advance(3)
     eve.env.SlashCmdList.RUINMUSTERINTEL("enemy 8 Horde heading north")
     Server:Advance(12)
@@ -162,7 +163,7 @@ try("0.4.3 samples", function()
     cara.mns.RUIN_Finder.Join.Ask("Alice Ash")
     Server:Advance(5)
     -- Muster: Most Wanted, War Room, loot
-    local MW = alice.mns.RUIN_Muster.Wanted
+    local MW = alice.mns.RUIN_Warfront.Wanted
     for i, k in ipairs({ "Gankster", "Gankster", "Gankster", "Skullsplit", "Gankster", "Skullsplit", "Nightmaw" }) do
         MW.AddDeath({ k = k, kg = k == "Nightmaw" and "Blood Pact" or "Horde Raiders", v = ({ "Eve Ember", "Shade", "Cara Cole", "Grimlock" })[i % 4 + 1],
                       z = ({ "Tarren Mill", "Stranglethorn Vale", "Hillsbrad Foothills" })[i % 3 + 1], t = now - i * 3000 }, "Eve Ember")
@@ -172,8 +173,8 @@ try("0.4.3 samples", function()
     local mev
     for _, ev in pairs(alice.env.RUIN_MusterDB.events) do if ev.title == "Molten Core" then mev = ev end end
     if mev then
-        alice.mns.RUIN_Muster.WarRoom.AutoSquads(mev, 2)
-        alice.mns.RUIN_Muster.WarRoom.SetObjective(mev, 1, "Tanks pull Lucifron; everyone else on adds")
+        alice.mns.RUIN_Warfront.WarRoom.AutoSquads(mev, 2)
+        alice.mns.RUIN_Warfront.WarRoom.SetObjective(mev, 1, "Tanks pull Lucifron; everyone else on adds")
         alice.mns.RUIN_Muster.Loot.Award(mev, "|cffa335ee|Hitem:17076::|h[Bonereaver's Edge]|h|r", "Cara Cole", "Main spec", 40, "first drop")
         alice.mns.RUIN_Muster.Loot.Award(mev, "|cff0070dd|Hitem:5191::|h[Cruel Barb]|h|r", "Eve Ember", "Off spec", 5, "")
     end
@@ -189,6 +190,52 @@ try("0.4.3 samples", function()
     local p = alice.mns.RUIN_Exchange.History.Pending()
     if p[1] then alice.mns.RUIN_Exchange.History.Confirm(p[1].id, true) end
     Server:Advance(5)
+end)
+
+try("warfront", function()
+    local WF = alice.mns.RUIN_Warfront
+    local env = alice.env
+    env.RUIN_WarfrontDB.practice = false
+    -- Kill on Sight: player, guild, guild-only, long reason
+    WF.KoS.Add("Throatslit", "P", "camps the Crossroads flight master every evening")
+    WF.KoS.Add("Horde Raiders", "G", "the whole guild")
+    WF.KoS.Add("Quietone-Firemaw", "P", "", true)
+    cara.mns.RUIN_Warfront.KoS.Add("Bonecrusher", "P", "ganks lowbies in Redridge")
+    -- bounties and a claim
+    WF.Bounties.Post("Gankster", "Player", "50 gold")
+    WF.Bounties.Post("Blood Pact", "Guild", "")
+    Server:Advance(5)
+    -- enemies around Alice for the radar
+    local units = {
+        nameplate1 = { name = "Gankster", guild = "Horde Raiders", class = "ROGUE", level = 60 },
+        nameplate2 = { name = "Throatslit", guild = "Blood Pact", class = "WARRIOR", level = 58 },
+        nameplate3 = { name = "Mendmaster", guild = "Horde Raiders", class = "PRIEST", level = 60 },
+        nameplate4 = { name = "Averyveryverylongname-Firemaw", guild = "A Rather Long Horde Guild Name", class = "SHAMAN", level = 60, near = false },
+    }
+    local s = {}
+    for _, k in ipairs({ "UnitExists", "UnitName", "GetGuildInfo", "UnitClass", "UnitLevel", "UnitIsDeadOrGhost", "UnitIsPlayer", "UnitIsEnemy", "UnitIsUnit", "UnitRace", "CheckInteractDistance" }) do s[k] = env[k] end
+    env.UnitExists = function(u) if units[u] then return true end return s.UnitExists(u) end
+    env.UnitIsPlayer = function(u) if units[u] then return true end return s.UnitIsPlayer and s.UnitIsPlayer(u) end
+    env.UnitName = function(u) if units[u] then local n, r = units[u].name:match("^([^-]+)-?(.*)$"); return n, r ~= "" and r or nil end return s.UnitName(u) end
+    env.GetGuildInfo = function(u) if units[u] then return units[u].guild end return s.GetGuildInfo(u) end
+    env.UnitClass = function(u) if units[u] then return units[u].class, units[u].class end return s.UnitClass(u) end
+    env.UnitLevel = function(u) if units[u] then return units[u].level end return s.UnitLevel(u) end
+    env.UnitIsDeadOrGhost = function(u) if units[u] then return false end return s.UnitIsDeadOrGhost(u) end
+    env.UnitIsEnemy = function(_, u) return units[u] ~= nil end
+    env.UnitIsUnit = function(a, b) return a == b end
+    env.UnitRace = function(u) if units[u] then return "Orc", "Orc" end end
+    env.CheckInteractDistance = function(u) return units[u] ~= nil and units[u].near ~= false end
+    for u in pairs(units) do Server.fire(alice, "NAME_PLATE_UNIT_ADDED", u) end
+    WF.Radar.SetHealer("Mendmaster", "PRIEST", "Horde Raiders", "seen healing")
+    -- record
+    for _, v in ipairs({ "Gankster", "Throatslit", "Gankster", "Mendmaster", "Averyveryverylongname-Firemaw" }) do WF.Stats.OnKill(v, "Horde Raiders") end
+    WF.Stats.OnDeath("Gankster", "Horde Raiders")
+    -- sightings
+    WF.Sightings.Report("enemy", "8 Horde heading north to the Crossroads with a long tail of text")
+    Server:Advance(12)
+    cara.mns.RUIN_Warfront.Sightings.Report("attack", "")
+    Server:Advance(5)
+    RENDER_WF_UNITS = units
 end)
 -- Ruinous Forever Planner, when a copy is given (RFP_DIR): the Planner page
 try("planner", function()
@@ -289,7 +336,7 @@ end
 if AS == "alice" then API:OpenTab("Muster"); sub("Muster", "Events"); click("New event"); write("muster--events-new"); click("Close") end
 sub("Muster", "Sightings"); click("Alerts"); write("muster--sightings-alerts"); click("Alerts")
 -- the day list open on the New event form
-if AS == "alice" then API:OpenTab("Muster"); sub("Muster", "Events"); click("New event"); alice.mns.RUIN_Muster.MusterUI.when.day:Open(); write("muster--events-new-day"); click("Close") end
+if AS == "alice" then API:OpenTab("Muster"); sub("Muster", "Events"); click("New event"); if alice.mns.RUIN_Muster then alice.mns.RUIN_Muster.MusterUI.when.day:Open() end; write("muster--events-new-day"); click("Close") end
 API:OpenTab("Codex"); sub("Codex", "Macros"); click("Commands"); write("codex--macros-commands"); click("Class macros")
 alice.env.SlashCmdList.RUINCODEX("deadmines"); write("codex--journal-deadmines")
 do  -- some tracked runs, for the boss and General numbers

@@ -15,10 +15,19 @@ do
     eve.ns.Presence:SendGuildHello(true)
     Server:Advance(120)
     check(E:Get() == nil, "her guild's officer doesn't hand the key back on its own")
+    local before = eve.env.RUIN_ConfirmDialog and eve.env.RUIN_ConfirmDialog.onAccept
     C:SendFullKey("Eve Ember")
-    Server:Advance(20)
+    for _ = 1, 90 do
+        Server:Advance(1)
+        if eve.env.RUIN_ConfirmDialog and eve.env.RUIN_ConfirmDialog.onAccept ~= before then break end
+    end
+    Server:Advance(2)
     eve.env.RUIN_ConfirmDialog.onAccept()
-    Server:Advance(30)
+    for _ = 1, 90 do
+        Server:Advance(1)
+        if E:Get() ~= nil then break end
+    end
+    Server:Advance(5)
     check(E:Get() ~= nil and not E.Refused(E:Get().org), "accepting the key again brings her back")
 
     -- a straggler copy of the key, to see the disband reach someone who missed it

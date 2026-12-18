@@ -31,7 +31,7 @@ end
 local function step(name) errorsSoFar(); section = name; print(name) end
 local function wait(s) Server:Advance(s or 5) end
 
-local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster" }
+local MODULES = { "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster", "RUIN_Warfront" }
 local A_GUID, B_GUID = "Player-1-00000011", "Player-1-00000012"
 Server.guilds["RUINOUS"] = { { name = "Asterion Sumarr", rank = 0, guid = A_GUID } }
 Server.guilds["Ruin Gaming"] = { { name = "Brakka Ironhide", rank = 0, guid = B_GUID } }
@@ -106,25 +106,44 @@ if ev then
 end
 
 ---------------------------------------------------------------------------
-step("5. Muster: Most Wanted")
+step("5. Warfront: Most Wanted and Kill on Sight")
 ---------------------------------------------------------------------------
+local wfA, wfB = mod(A, "Warfront"), mod(B, "Warfront")
 local t = B.env.GetServerTime()
 local death = { k = "Gankmaster", kg = "Horde Scum", v = "Brakka Ironhide", vg = "Ruin Gaming", z = "Badlands", t = t }
-B.mns.RUIN_Muster.Wanted.AddDeath(death, "Brakka Ironhide")
-muB:Send("WANTED", death, "ORG")
-A.mns.RUIN_Muster.Wanted.AddKill({ k = "Asterion Sumarr", v = "Gankmaster", z = "Badlands", t = t + 60 }, "Asterion Sumarr")
-muA:Send("SLAY", { v = "Gankmaster", z = "Badlands", t = t + 60 }, "ORG")
+B.mns.RUIN_Warfront.Wanted.AddDeath(death, "Brakka Ironhide")
+wfB:Send("WANTED", death, "ORG")
+A.mns.RUIN_Warfront.Wanted.AddKill({ k = "Asterion Sumarr", v = "Gankmaster", z = "Badlands", t = t + 60 }, "Asterion Sumarr")
+wfA:Send("SLAY", { v = "Gankmaster", z = "Badlands", t = t + 60 }, "ORG")
 wait(5)
-local mwA = A.mns.RUIN_Muster.Wanted.MostWanted(false)
+local mwA = A.mns.RUIN_Warfront.Wanted.MostWanted(false)
 check(mwA[1] and mwA[1].name == "Gankmaster", "Brakka's killer is on Asterion's Most Wanted")
-local slB = B.mns.RUIN_Muster.Wanted.Slayers()
+local slB = B.mns.RUIN_Warfront.Wanted.Slayers()
 check(slB[1] and slB[1].name:find("Asterion", 1, true), "Asterion's revenge kill is on Brakka's Slayers")
 -- Brakka was offline for a kill: he catches up at login
-B.env.RUIN_MusterDB.wanted.kills = {}
-muB:Send("ASK", {}, "ORG")
+B.env.RUIN_WarfrontDB.wanted.kills = {}
+wfB:Send("ASK", {}, "ORG")
 wait(25)
-local kills = B.env.RUIN_MusterDB.wanted.kills
+local kills = B.env.RUIN_WarfrontDB.wanted.kills
 check(#kills >= 1, "logging back in, Brakka catches up on the org's kills")
+-- Kill on Sight: org-wide reaches the other guild, guild-only doesn't
+A.env.RUIN_WarfrontDB.practice = false
+local K = A.mns.RUIN_Warfront.KoS
+K.Add("Gankmaster", "P", "camps the flight path")
+K.Add("Stabby", "P", "RUINOUS business", true)
+wait(5)
+local KB = B.mns.RUIN_Warfront.KoS
+local g = KB.Match("Gankmaster")
+check(g and g.why == "camps the flight path" and tostring(g.by):find("Asterion", 1, true), "Asterion's Kill on Sight entry reaches Brakka, with why")
+check(KB.Match("Stabby") == nil, "a guild-only entry stays in Asterion's guild")
+B.env.RUIN_WarfrontDB.kos.list = {}
+wfB:Send("ASK", {}, "ORG")
+wait(25)
+check(KB.Match("Gankmaster") ~= nil, "logging back in, Brakka catches up on Kill on Sight")
+local ge = KB.Match("Gankmaster")
+KB.Remove(ge.id)
+wait(5)
+check(K.Match("Gankmaster") == nil, "Brakka, an officer, takes it off for everyone")
 
 ---------------------------------------------------------------------------
 step("6. Finder: the Board and Flags")

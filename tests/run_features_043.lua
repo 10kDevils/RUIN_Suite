@@ -1,6 +1,6 @@
 -- RUIN 0.4.3 batch: census, people and offices, the Watch, chat tools, joining,
 -- update tools, guild bank; Finder where / layers / hops / marks / timers;
--- Exchange treasury and crafting history; Muster Most Wanted, War Room, loot notes.
+-- Exchange treasury and crafting history; Warfront's Most Wanted and War Room; Muster loot notes.
 local alice, cara, eve = T.alice, T.cara, T.eve
 local check, chatHas, errorsSoFar = T.check, T.chatHas, T.errorsSoFar
 local fire = Server.fire
@@ -361,14 +361,14 @@ do
 end
 
 ---------------------------------------------------------------------------
-print("Muster 0.4.1: Most Wanted, War Room, loot notes")
+print("Warfront (from Muster 0.4.1): Most Wanted, War Room; Muster: loot notes")
 do
     -- Eve is killed by an enemy player; the org learns who
     eve.env.C_DeathRecap = { HasRecapEvents = function() return true end,
         GetRecapEvents = function() return { { sourceName = "Gankster", sourceFlags = 0x548, overkill = 12 }, { sourceName = "Gankster", sourceFlags = 0x548, overkill = -1 } } end }
     fire(eve, "PLAYER_DEAD")
     Server:Advance(5)
-    local AW = alice.mns.RUIN_Muster.Wanted
+    local AW = alice.mns.RUIN_Warfront.Wanted
     local mw = AW.MostWanted(false)
     check(mw[1] and mw[1].name == "Gankster" and mw[1].week == 1, "the killer goes on the Most Wanted list")
     fire(eve, "PLAYER_DEAD")
@@ -383,10 +383,10 @@ do
     -- Alice gets revenge
     fire(alice, "CHAT_MSG_COMBAT_HONOR_GAIN", "Gankster dies, honorable kill Rank: Scout (Estimated Honor Points: 5)")
     Server:Advance(5)
-    local sl = cara.mns.RUIN_Muster.Wanted.Slayers()
+    local sl = cara.mns.RUIN_Warfront.Wanted.Slayers()
     check(sl[1] and sl[1].name == "Alice Ash" and sl[1].week == 1, "honorable kills count on the Slayers list")
-    check(cara.mns.RUIN_Muster.Wanted.Row("Gankster") ~= nil, "a killer of RUIN members is looked up when they die (revenge)")
-    local AWa = alice.mns.RUIN_Muster.Wanted
+    check(cara.mns.RUIN_Warfront.Wanted.Row("Gankster") ~= nil, "a killer of RUIN members is looked up when they die (revenge)")
+    local AWa = alice.mns.RUIN_Warfront.Wanted
     check(AWa.HonorVictim("Rogueface dies, honorable kill (12.5 Honor Points)") == "Rogueface"
         and AWa.HonorVictim("Rogueface-Realm dies, honorable kill (Estimated Honor Points: 9)") == "Rogueface-Realm",
         "kill messages without a PvP rank (Retail 12, Forever) are read too")
@@ -405,7 +405,7 @@ do
     AWa.OnKillsChanged()
     Server:Advance(5)
     local found = false
-    for _, k in ipairs(cara.env.RUIN_MusterDB.wanted.kills) do if k.v == "Stabbins" and k.k == "Alice Ash" then found = true end end
+    for _, k in ipairs(cara.env.RUIN_WarfrontDB.wanted.kills) do if k.v == "Stabbins" and k.k == "Alice Ash" then found = true end end
     check(found, "an honorable kill the game counts but doesn't announce goes on Slayers")
     alice.env.UnitName = realUnitName
     alice.env.UnitExists, alice.env.UnitIsPlayer, alice.env.UnitIsDead, alice.env.UnitIsEnemy = saved[1], saved[2], saved[3], saved[4]
@@ -419,16 +419,19 @@ do
     eve.env.RUIN_API:GetModule("Muster"):SignUp(ev.id, "D")
     mu:SignUp(ev.id, "H")
     Server:Advance(3)
-    local WR = alice.mns.RUIN_Muster.WarRoom
+    local WR = alice.mns.RUIN_Warfront.WarRoom
     local aev = alice.env.RUIN_MusterDB.events[ev.id]
     WR.AutoSquads(aev, 2)
     WR.SetObjective(aev, 1, "Hold the bridge")
     Server:Advance(3)
     local eev = eve.env.RUIN_MusterDB.events[ev.id]
     check(eev.squads and #eev.squads == 2, "squads travel with the event")
-    local orders = eve.mns.RUIN_Muster.WarRoom.MyOrders(eev)
+    local orders = eve.mns.RUIN_Warfront.WarRoom.MyOrders(eev)
     check(orders and orders.squad ~= nil, "everyone signed up sees their squad")
-    local eWR = eve.mns.RUIN_Muster.WarRoom
+    local mo = eve.mns.RUIN_Muster.Squads.MyOrders(eev)
+    check(mo and mo.squad == orders.squad and eve.mns.RUIN_Muster.Squads.ReminderText(eev):find(orders.squad, 1, true),
+        "Muster keeps the plan with the event and names the squad in its reminder")
+    local eWR = eve.mns.RUIN_Warfront.WarRoom
     check(not eWR.AddSquad(eev, "Mine"), "a member can't change the plan")
     WR.SetReport(aev, "We held the bridge for 20 minutes.")
     Server:Advance(10)
@@ -451,6 +454,8 @@ do
     alice.env.SlashCmdList.RUINMUSTER("timer songflower")
     T.openAllSubTabs(alice, "Muster")
     T.openAllSubTabs(eve, "Muster")
+    T.openAllSubTabs(alice, "Warfront")
+    T.openAllSubTabs(eve, "Warfront")
     errorsSoFar("muster 0.4.1")
 end
 

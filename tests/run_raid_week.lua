@@ -145,7 +145,7 @@ do
     local lines = table.concat(Rc.Lines(r), "\n")
     check(lines:find("6 levels gained", 1, true) and lines:find("New level 60s", 1, true) and lines:find("Newby Nu", 1, true), "the letter says so")
     check(lines:find("Bank", 1, true) and lines:find("Top Slayers", 1, true) and lines:find("Bosses down", 1, true),
-        "with the bank (Exchange), Slayers (Muster) and bosses (Codex)")
+        "with the bank (Exchange), Slayers (Warfront) and bosses (Codex)")
     check(Rc.Check() == true and Rc.Check() == false, "it shows once, on the first login of the week")
     ns.OrgRoster.Members = realMembers
     errorsSoFar("weekly recap")
