@@ -252,7 +252,7 @@ do
     errorsSoFar("record")
 end
 
-print("Warfront: sightings, bounties and the War Room from Warfront's own commands")
+print("Warfront: sightings and bounties from Warfront's own commands; Wanted's four tabs")
 do
     eve.pos = { map = 1411, x = 0.3, y = 0.3 }
     eve.env.SlashCmdList.RUINWARFRONT("spot enemy 3 Horde on wyverns")
@@ -272,10 +272,16 @@ do
     solo.env.SlashCmdList.RUINMUSTERINTEL("rare Hemathion")
     check(chatHas(solo, "Reported Rare"), "Muster still reports rares")
     T.openAllSubTabs(solo, "Muster")
+    Server:Logout(solo)                -- the later tests count on the usual org
     -- every Warfront page opens
     T.openAllSubTabs(alice, "Warfront")
     T.openAllSubTabs(cara, "Warfront")
     T.openAllSubTabs(eve, "Warfront")
+    local WF = alice.env.RUIN_API:GetModule("Warfront")
+    for _, sub in ipairs({ "Most Wanted", "Slayers", "Recent", "Bounties" }) do WF:SelectSubTab(sub) end
+    check(alice.mns.RUIN_Warfront.UI.sub.Wanted.selected == 4, "Wanted has Most Wanted, Slayers, Recent and Bounties tabs")
+    check(alice.mns.RUIN_Warfront.UI.tabs.pages[7] == nil, "and no War Room tab")
+    alice.env.SlashCmdList.RUINMUSTER("war")
     alice.env.SlashCmdList.RUINWARFRONT("help")
     check(chatHas(alice, "/wf radar"), "/wf help lists the commands")
     errorsSoFar("warfront pages")

@@ -1,6 +1,6 @@
 -- RUIN 0.4.3 batch: census, people and offices, the Watch, chat tools, joining,
 -- update tools, guild bank; Finder where / layers / hops / marks / timers;
--- Exchange treasury and crafting history; Warfront's Most Wanted and War Room; Muster loot notes.
+-- Exchange treasury and crafting history; Warfront's Most Wanted; Muster squads and loot notes.
 local alice, cara, eve = T.alice, T.cara, T.eve
 local check, chatHas, errorsSoFar = T.check, T.chatHas, T.errorsSoFar
 local fire = Server.fire
@@ -361,7 +361,7 @@ do
 end
 
 ---------------------------------------------------------------------------
-print("Warfront (from Muster 0.4.1): Most Wanted, War Room; Muster: loot notes")
+print("Warfront (from Muster 0.4.1): Most Wanted; Muster: squads, loot notes")
 do
     -- Eve is killed by an enemy player; the org learns who
     eve.env.C_DeathRecap = { HasRecapEvents = function() return true end,
@@ -410,7 +410,7 @@ do
     alice.env.UnitName = realUnitName
     alice.env.UnitExists, alice.env.UnitIsPlayer, alice.env.UnitIsDead, alice.env.UnitIsEnemy = saved[1], saved[2], saved[3], saved[4]
 
-    -- War Room
+    -- an event for squads and loot notes
     local mu = alice.env.RUIN_API:GetModule("Muster")
     local at = os.date("%Y-%m-%d %H:%M", os.time() + 5 * 3600)
     local ev = mu:Create("Crossroads raid", at, { kind = "PvP" })
@@ -419,23 +419,15 @@ do
     eve.env.RUIN_API:GetModule("Muster"):SignUp(ev.id, "D")
     mu:SignUp(ev.id, "H")
     Server:Advance(3)
-    local WR = alice.mns.RUIN_Warfront.WarRoom
     local aev = alice.env.RUIN_MusterDB.events[ev.id]
-    WR.AutoSquads(aev, 2)
-    WR.SetObjective(aev, 1, "Hold the bridge")
-    Server:Advance(3)
     local eev = eve.env.RUIN_MusterDB.events[ev.id]
-    check(eev.squads and #eev.squads == 2, "squads travel with the event")
-    local orders = eve.mns.RUIN_Warfront.WarRoom.MyOrders(eev)
-    check(orders and orders.squad ~= nil, "everyone signed up sees their squad")
+    -- a plan made by an older version stays with the event and the reminder names the squad
+    local eg = eve.env.RUIN_API:GetPlayerGUID()
+    eev.squads = { { n = "Bridge", obj = "Hold the bridge", m = { eg } } }
     local mo = eve.mns.RUIN_Muster.Squads.MyOrders(eev)
-    check(mo and mo.squad == orders.squad and eve.mns.RUIN_Muster.Squads.ReminderText(eev):find(orders.squad, 1, true),
-        "Muster keeps the plan with the event and names the squad in its reminder")
-    local eWR = eve.mns.RUIN_Warfront.WarRoom
-    check(not eWR.AddSquad(eev, "Mine"), "a member can't change the plan")
-    WR.SetReport(aev, "We held the bridge for 20 minutes.")
-    Server:Advance(10)
-    check(cara.env.RUIN_MusterDB.events[ev.id].aar and cara.env.RUIN_MusterDB.events[ev.id].aar.text:find("bridge"), "the after-action report reaches the org")
+    check(mo and mo.squad == "Bridge" and eve.mns.RUIN_Muster.Squads.ReminderText(eev):find("Bridge", 1, true),
+        "Muster keeps an event's squads and names yours in its reminder")
+    check(alice.mns.RUIN_Warfront.WarRoom == nil, "the War Room is gone")
 
     -- Loot notes
     local L = alice.mns.RUIN_Muster.Loot

@@ -162,7 +162,7 @@ try("0.4.3 samples", function()
     cara.env.IsInGroup = function() return false end
     cara.mns.RUIN_Finder.Join.Ask("Alice Ash")
     Server:Advance(5)
-    -- Muster: Most Wanted, War Room, loot
+    -- Warfront: Most Wanted; Muster: loot
     local MW = alice.mns.RUIN_Warfront.Wanted
     for i, k in ipairs({ "Gankster", "Gankster", "Gankster", "Skullsplit", "Gankster", "Skullsplit", "Nightmaw" }) do
         MW.AddDeath({ k = k, kg = k == "Nightmaw" and "Blood Pact" or "Horde Raiders", v = ({ "Eve Ember", "Shade", "Cara Cole", "Grimlock" })[i % 4 + 1],
@@ -173,8 +173,6 @@ try("0.4.3 samples", function()
     local mev
     for _, ev in pairs(alice.env.RUIN_MusterDB.events) do if ev.title == "Molten Core" then mev = ev end end
     if mev then
-        alice.mns.RUIN_Warfront.WarRoom.AutoSquads(mev, 2)
-        alice.mns.RUIN_Warfront.WarRoom.SetObjective(mev, 1, "Tanks pull Lucifron; everyone else on adds")
         alice.mns.RUIN_Muster.Loot.Award(mev, "|cffa335ee|Hitem:17076::|h[Bonereaver's Edge]|h|r", "Cara Cole", "Main spec", 40, "first drop")
         alice.mns.RUIN_Muster.Loot.Award(mev, "|cff0070dd|Hitem:5191::|h[Cruel Barb]|h|r", "Eve Ember", "Off spec", 5, "")
     end
