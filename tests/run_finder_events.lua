@@ -5,9 +5,11 @@ print("Finder: Muster events of your activity")
 do
     local amu = alice.env.RUIN_API:GetModule("Muster")
     alice.env.RUIN_MusterDB.practice = false
-    local when = os.date("%Y-%m-%d %H:%M", os.time() + 5 * 86400)
+    -- (times by the game's clock: the tests before may have moved it hours ahead of this computer's)
+    local now = alice.env.GetServerTime()
+    local when = os.date("%Y-%m-%d %H:%M", now + 5 * 86400)
     local dun = amu:Create("Deadmines run", when, { kind = "Dungeon" })
-    local soon = os.date("%Y-%m-%d %H:%M", os.time() + 3600 * 5)
+    local soon = os.date("%Y-%m-%d %H:%M", now + 3600 * 5)
     local lvl = amu:Create("Questing night", soon, { kind = "Leveling" })
     -- (wait for both to reach Eve: other traffic can hold them up a while)
     for _ = 1, 40 do
