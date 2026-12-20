@@ -32,8 +32,10 @@ do
         openAllSubTabs(bram, page)
     end
     check((templates.PortraitFrameTemplate or 0) == 1, "the window is the game's portrait window")
-    check(bramMain and bramMain.title == "RUIN Settings" and type(bramMain.portraitArt) == "string",
-        "its title and portrait follow the open module (" .. tostring(bramMain and bramMain.title) .. ")")
+    local band = bram.ns.UI:MainFrame().band
+    check(bramMain and bramMain.title == "RUIN Gaming Companion App" and type(bramMain.portraitArt) == "string"
+        and band and band.title:GetText() == "Settings",
+        "the title bar names the app; the band under it and the portrait follow the open module (" .. tostring(band and band.title:GetText()) .. ")")
     check((templates.UIPanelButtonTemplate or 0) > 10 and (templates.UICheckButtonTemplate or 0) > 5
         and (templates.InputBoxTemplate or 0) > 2, "buttons, check boxes and input boxes are the game's")
     check((templates.PanelTopTabButtonTemplate or 0) > 5, "page tabs are the game's top tabs")
