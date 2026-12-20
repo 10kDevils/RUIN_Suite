@@ -436,6 +436,19 @@ local function applyTemplate(f, template)
         f._blizzInput = true
     elseif template:find("UIPanelScrollFrameTemplate") then
         f._scrollBar = true
+    elseif template:find("PortraitFrameTemplate") and os.getenv("RENDER_NATIVE") then
+        -- a stand-in for the game's portrait window: its frame, title bar and portrait
+        f.NineSlice = {}
+        local bg = f:CreateTexture(nil, "BACKGROUND")
+        bg:SetAllPoints()
+        bg:SetColorTexture(0.10, 0.09, 0.08, 1)
+        local bar = f:CreateTexture(nil, "BORDER")
+        bar:SetPoint("TOPLEFT", 0, 0); bar:SetPoint("TOPRIGHT", 0, 0); bar:SetHeight(22)
+        bar:SetColorTexture(0.25, 0.20, 0.12, 1)
+        local portrait = f:CreateTexture(nil, "ARTWORK")
+        portrait:SetSize(60, 60); portrait:SetPoint("TOPLEFT", -6, 7)
+        portrait:SetColorTexture(0.5, 0.38, 0.2, 1)
+        f.portrait = portrait
     end
 end
 
