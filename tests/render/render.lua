@@ -420,7 +420,7 @@ alice.env.SlashCmdList.RUINCODEX("city of dalaran"); write("codex--journal-dalar
 
 API:OpenTab("Codex"); sub("Codex", "Journal"); click("Raids"); write("codex--journal-raids"); click("Dungeons")
 -- Options: a tab picked in Tab order, and Muster moved first.
-API:OpenTab("Options"); sub("Settings", "Options"); click("Muster"); click("Move left"); click("Move left"); write("options--tab-order")
+API:OpenTab("Options"); sub("Settings", "Options"); click("Muster"); click("Move up"); click("Move up"); write("options--tab-order")
 alice.ns.UI:ResetTabOrder()
 -- a member picked on the roster, and the pop-out chat
 API:OpenTab("Guild"); sub("Guild", "Roster")

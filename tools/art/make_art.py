@@ -13,11 +13,11 @@
 Everything is drawn large and scaled down, so edges are smooth. The colors
 below must match RUIN_Core/Theme.lua.
 """
-import math, os, random
+import math, os, random, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MEDIA = os.path.join(HERE, "..", "..", "RUIN_Core", "Media")
+MEDIA = os.environ.get("RUIN_MEDIA") or os.path.join(HERE, "..", "..", "RUIN_Core", "Media")
 SS = 4          # supersampling
 
 COLORS = {
@@ -29,6 +29,7 @@ COLORS = {
     "Exchange":   (0.84, 0.60, 0.16),
     "Settings":   (0.33, 0.72, 0.85),
     "Planner":    (0.36, 0.62, 0.78),
+    "Warfront":   (0.77, 0.12, 0.23),
 }
 
 
@@ -160,9 +161,41 @@ def glyph_planner(c):      # a checklist
         c.line([(28, y), (56 - i * 7, y)], 4.6)
 
 
+def sword(c, hilt, tip, blade=8.0, guard=22.0, grip=5.4, grow=0.0, a=255):
+    """One sword from its pommel (hilt) to its point (tip); grow widens it (for the gap where two cross)."""
+    (hx, hy), (tx, ty) = hilt, tip
+    L = math.hypot(tx - hx, ty - hy)
+    ux, uy = (tx - hx) / L, (ty - hy) / L          # along the blade
+    nx, ny = -uy, ux                                # across it
+    g = (hx + ux * L * 0.27, hy + uy * L * 0.27)    # the guard
+    hw = blade / 2 + grow
+    base = (g[0] + ux * 2, g[1] + uy * 2)
+    shoulder = (tx - ux * 7, ty - uy * 7)
+    c.poly([(base[0] + nx * hw, base[1] + ny * hw), (shoulder[0] + nx * hw, shoulder[1] + ny * hw),
+            (tx + ux * grow, ty + uy * grow),
+            (shoulder[0] - nx * hw, shoulder[1] - ny * hw), (base[0] - nx * hw, base[1] - ny * hw)], a)
+    gh = guard / 2 + grow
+    c.line([(g[0] + nx * gh, g[1] + ny * gh), (g[0] - nx * gh, g[1] - ny * gh)], 5.6 + 2 * grow, a)
+    c.line([g, (hx + ux * 3, hy + uy * 3)], grip + 2 * grow, a)
+    c.disc(hx, hy, 5.2 + grow, a)
+
+
+def glyph_warfront(c):     # crossed swords: world PvP
+    first = Canvas(64, 64, c.k)
+    sword(first, (54, 56), (8, 8))
+    gap = Canvas(64, 64, c.k)
+    sword(gap, (54, 56), (8, 8), grow=2.6)
+    second = Canvas(64, 64, c.k)
+    sword(second, (10, 56), (56, 8))
+    second.cut(gap)
+    c.add(first)
+    c.add(second)
+
+
 GLYPHS = {
     "Finder": glyph_finder, "Muster": glyph_muster, "Pathfinder": glyph_pathfinder, "Codex": glyph_codex,
     "Exchange": glyph_exchange, "Settings": glyph_settings, "Planner": glyph_planner,
+    "Warfront": glyph_warfront,
 }
 
 
@@ -396,9 +429,48 @@ def art_settings(c):
         c.disc(kx, y, 3.6, 255)
 
 
+# Warfront's radar: its center, rings and the blips on it (Theme.lua sweeps a
+# beam around the same center and lights the same blips)
+WAR_SCOPE = (210, 32)
+WAR_BLIPS = ((0.9, 17), (2.55, 23), (4.35, 12), (5.6, 21))
+
+
+def art_warfront(c):
+    cx, cy = WAR_SCOPE
+    # the scope: rings, cross hairs and a bezel of ticks
+    c.ring(cx, cy, 28, 1.6, 235)
+    c.ring(cx, cy, 19, 0.9, 120)
+    c.ring(cx, cy, 10, 0.9, 105)
+    c.line([(cx - 27, cy), (cx + 27, cy)], 0.7, 70, caps=False)
+    c.line([(cx, cy - 27), (cx, cy + 27)], 0.7, 70, caps=False)
+    for i in range(48):
+        a = math.radians(i * 7.5)
+        r0 = 24.6 if i % 4 else 23.0
+        c.line([(cx + r0 * math.cos(a), cy + r0 * math.sin(a)), (cx + 27 * math.cos(a), cy + 27 * math.sin(a))],
+               0.8, 170 if i % 4 == 0 else 110, caps=False)
+    c.disc(cx, cy, 1.8, 220)
+    for ang, r in WAR_BLIPS:
+        x, y = cx + r * math.cos(ang), cy + r * math.sin(ang)
+        c.poly([(x, y - 2.6), (x + 2.6, y), (x, y + 2.6), (x - 2.6, y)], 110)
+    # our side pressing in: chevrons, three columns deep, toward the fighting
+    for i, y in enumerate((15, 32, 49)):
+        x = 96 + (5 if i == 1 else 0)
+        for k, a in enumerate((90, 160, 235)):
+            xx = x + k * 8
+            c.line([(xx - 4.5, y - 6), (xx + 2, y), (xx - 4.5, y + 6)], 1.8, a)
+    # an advance, dashed, curving in from the left
+    pts = [(54 + t * 66, 58 - 30 * math.sin(t * math.pi * 0.5)) for t in [i / 30 for i in range(31)]]
+    for i in range(0, 30, 3):
+        c.line([pts[i], pts[i + 1]], 1.1, 140, caps=False)
+    # range marks from the fight to the scope
+    for x in (171, 175, 179):
+        c.disc(x, 32, 0.9, 150)
+    return ("warfront-swords", (150, 32))
+
+
 ART = {
     "Guild": art_guild, "Finder": art_finder, "Muster": art_muster, "Pathfinder": art_pathfinder,
-    "Codex": art_codex, "Exchange": art_exchange, "Settings": art_settings,
+    "Codex": art_codex, "Exchange": art_exchange, "Settings": art_settings, "Warfront": art_warfront,
 }
 
 
@@ -412,6 +484,20 @@ def make_art(name):
         layer = Image.new("L", alpha.size, 0)
         layer.paste(em, (171 * 2 - 22, 12 * 2))
         alpha = ImageChops.lighter(alpha, layer)
+    if extra and extra[0] == "warfront-swords":
+        # crossed swords where the fighting is, with a clear ring around them
+        x, y = extra[1]
+        size = 30
+        ring = Canvas(AW, AH, 2 * SS)
+        ring.disc(x, y, size / 2 + 2.5)
+        alpha = ImageChops.subtract(alpha, ring.alpha(AW * 2, AH * 2))
+        sw = glyph_alpha("Warfront", size * 2)
+        layer = Image.new("L", alpha.size, 0)
+        layer.paste(sw, (int(x * 2 - size), int(y * 2 - size)))
+        alpha = ImageChops.lighter(alpha, layer)
+        halo = Canvas(AW, AH, 2 * SS)
+        halo.ring(x, y, size / 2 + 4.5, 0.9, 150)
+        alpha = ImageChops.lighter(alpha, halo.alpha(AW * 2, AH * 2))
     return white(fade_left(alpha))
 
 
@@ -422,6 +508,18 @@ def control(name, draw, size=32):
 
 
 def main():
+    only = sys.argv[1:]          # e.g. Warfront: draw just that module's art
+    if only:
+        made = []
+        for name in only:
+            if name in GLYPHS:
+                made.append(save("Icon" + name, white(glyph_alpha(name))))
+            if name in COLORS and name != "Guild":
+                made.append(save("Badge" + name, badge(name, COLORS[name])))
+            if name in ART:
+                made.append(save("Art" + name, make_art(name)))
+        print("drew %d textures into %s" % (len(made), os.path.normpath(MEDIA)))
+        return
     made = []
     for name in GLYPHS:
         made.append(save("Icon" + name, white(glyph_alpha(name))))

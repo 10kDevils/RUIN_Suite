@@ -146,7 +146,10 @@ def page_html(dump):
     regs = dump["regions"]
     # crop to the RUIN window: the largest region drawn
     win = max(regs, key=lambda e: e["w"] * e["h"] if e["k"] == "t" else 0)
-    ox, oy, W, H = win["x"] - 6, win["y"] - 6, win["w"] + 12, win["h"] + 12
+    # and the tabs that stand out from its left side
+    left = min([win["x"]] + [e["x"] for e in regs if win["x"] - 170 <= e["x"] < win["x"] and e["w"] > 0
+                             and win["y"] <= e["y"] < win["y"] + win["h"]])
+    ox, oy, W, H = left - 6, win["y"] - 6, win["w"] + (win["x"] - left) + 12, win["h"] + 12
     body = "\n".join(region(e, ox, oy) for e in regs)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;background:#1a1d22}}
