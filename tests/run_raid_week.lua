@@ -172,7 +172,7 @@ do
     local saved = {}
     for _, c in ipairs({ alice, cara }) do saved[c] = { c.env.IsInGroup, c.env.UnitExists, c.env.UnitName, c.env.UnitLevel, c.mns.RUIN_Pathfinder.QB.Log, c.env.C_QuestLog, c.mns.RUIN_Pathfinder.QB.CanTakeNow, c.env.GetNumGroupMembers, c.env.IsInRaid } end
     joinParty({ alice, cara })
-    local logs = { [alice] = { { id = 100, ready = false }, { id = 101, ready = true }, { id = 300, ready = false } }, [cara] = { { id = 100, ready = false }, { id = 101, ready = false }, { id = 200, ready = false } } }
+    local logs = { [alice] = { { id = 100, title = "Quest 100", ready = false }, { id = 101, title = "Quest 101", ready = true }, { id = 300, title = "Quest 300", ready = false } }, [cara] = { { id = 100, title = "Quest 100", ready = false }, { id = 101, title = "Quest 101", ready = false }, { id = 200, title = "Quest 200", ready = false } } }
     local objs = { [alice] = { [100] = { { numFulfilled = 3, numRequired = 8 } }, [101] = {} }, [cara] = { [100] = { { numFulfilled = 8, numRequired = 8 } }, [101] = { { numFulfilled = 1, numRequired = 4 } } } }
     for _, c in ipairs({ alice, cara }) do
         local QB = c.mns.RUIN_Pathfinder.QB
