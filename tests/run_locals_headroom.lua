@@ -13,7 +13,7 @@ do
     for i = 1, EXTRA do extra[i] = "local __headroom" .. i .. " = " .. i end
     extra = "\n" .. table.concat(extra, "\n") .. "\n"
     local files = 0
-    for _, folder in ipairs({ "RUIN_Core", "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster" }) do
+    for _, folder in ipairs({ "RUIN_Core", "RUIN_Finder", "RUIN_Pathfinder", "RUIN_Codex", "RUIN_Exchange", "RUIN_Muster", "RUIN_Warfront" }) do
         local toc = io.open(root .. "/" .. folder .. "/" .. folder .. ".toc")
         if toc then
             for line in toc:lines() do
