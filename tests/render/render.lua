@@ -233,6 +233,13 @@ try("warfront", function()
     Server:Advance(12)
     cara.mns.RUIN_Warfront.Sightings.Report("attack", "")
     Server:Advance(5)
+    alice.cvars = alice.cvars or {}
+    alice.cvars.nameplateMaxDistance = "60"
+    -- RENDER_NO_RADAR_WINDOW=1: pictures without the small radar window (store pages)
+    if os.getenv("RENDER_NO_RADAR_WINDOW") then
+        env.RUIN_WarfrontDB.radar.window = false
+        WF.Radar.RefreshWindow()
+    end
     RENDER_WF_UNITS = units
 end)
 -- Ruinous Forever Planner, when a copy is given (RFP_DIR): the Planner page
