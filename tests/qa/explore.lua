@@ -361,7 +361,7 @@ local function wordsOf(fn)
     if not wordsIn[file] then
         local out, had = {}, {}
         local fh = io.open(file)
-        for w in (fh and fh:read("a") or ""):gmatch('[%w_]+ == "([%l][%w%-]+)"') do
+        for w in (fh and fh:read("*a") or ""):gmatch('[%w_]+ == "([%l][%w%-]+)"') do
             if not had[w] and not SKIP_WORD[w] then had[w] = true; out[#out + 1] = w; out[#out + 1] = w .. " Test 5" end
         end
         if fh then fh:close() end

@@ -41,7 +41,7 @@ do
     for _, m in ipairs({ "Finder", "Pathfinder", "Codex", "Exchange", "Muster", "Warfront" }) do
         local mod = T.alice.env.RUIN_API:GetModule(m)
         local fh = io.open((os.getenv("RUIN_CORE_DIR") or "../RUIN_Core") .. "/../RUIN_" .. m .. "/RUIN_" .. m .. ".toc")
-        local toc = fh and fh:read("a"):match("## Version:%s*([%d%.]+)")
+        local toc = fh and fh:read("*a"):match("## Version:%s*([%d%.]+)")
         if fh then fh:close() end
         T.check(mod and toc and mod.info.version == toc, m .. " " .. tostring(toc) .. " (module says " .. tostring(mod and mod.info.version) .. ")")
     end
