@@ -34,6 +34,7 @@ for _, c in ipairs(Server.clients) do
 end
 assert(ui, "no UI client in scenario")
 local API = ui.env.RUIN_API
+for _, c in ipairs(Server.clients) do c.env.ReloadUI = c.env.ReloadUI or function() end end
 
 ---------------------------------------------------------------------------
 -- Findings
@@ -149,10 +150,32 @@ end
 
 local function closePopups()
     for _, n in ipairs({ "RUIN_ConfirmDialog", "RUIN_TextDialog", "RUIN_WhatsNew", "RUIN_ExchangeScan", "RUIN_PathfinderAlerts",
-                         "RUIN_PathfinderWaypointEditor" }) do
+                         "RUIN_PathfinderWaypointEditor", "RUIN_Setup", "RUIN_TourFrame", "RUIN_ContextMenu" }) do
         local f = ui.env[n]
         if f and f.Hide then pcall(f.Hide, f) end
     end
+end
+
+-- a control of the RUIN window that sticks out past its right or bottom edge (the side tabs
+-- hang out on the left on purpose; lists clip what they scroll)
+local function outsideWindow(where)
+    local main = ui.env.RUIN_MainFrame
+    if not (main and visibleChain(main)) then return end
+    local m = F.resolve(main)
+    if not m then return end
+    local function look(fr, clipped)
+        if fr._shown == false or fr == main.side then return end
+        clipped = clipped or fr._type == "ScrollFrame" or fr._clips
+        local s = rawget(fr, "_scripts")
+        if not clipped and s and (s.OnClick or s.OnMouseUp or fr._type == "EditBox") then
+            local r = F.resolve(fr)
+            if r and r.r > r.l and (r.r > m.r + 2 or r.b < m.b - 2) then
+                report("outside-window", where, "'" .. label(fr) .. "' runs out of the RUIN window")
+            end
+        end
+        for _, c in ipairs(rawget(fr, "_children") or {}) do look(c, clipped) end
+    end
+    for _, c in ipairs(rawget(main, "_children") or {}) do look(c, false) end
 end
 
 local dumpN = 0
@@ -163,6 +186,7 @@ local function dump(tag)
         fh:write(F.json({ w = F.SCREEN_W, h = F.SCREEN_H, regions = F.Dump() }))
         fh:close()
     end
+    outsideWindow(tag)
 end
 
 ---------------------------------------------------------------------------
@@ -214,7 +238,7 @@ local function exerciseFrame(where, fr)
 end
 
 local exercised = {}            -- frame -> true, so each control is tried once per run
-local MAX_DEPTH = tonumber(os.getenv("QA_DEPTH") or "") or 2
+local MAX_DEPTH = tonumber(os.getenv("QA_DEPTH") or "") or 4
 local MAX_FRAMES = tonumber(os.getenv("QA_MAX_FRAMES") or "") or 6000
 
 local function drainLayoutErrors(where)
@@ -232,20 +256,47 @@ local function subtabButtons()
 end
 local mainTabs = {}
 
+-- Where the window stands: the module tab, and the sub-tab open on every visible sub-tab row. A
+-- click may lead elsewhere ("Open" on a sighting goes to Muster); the tour comes back before the next one.
+local currentTab
+local function whereNow()
+    local snap = {}
+    for _, st in ipairs(RENDER_SUBTABS or {}) do
+        local o = st.obj
+        if o.selected and o.bar and visibleChain(o.bar) then snap[#snap + 1] = { o = o, i = o.selected } end
+    end
+    return snap
+end
+local function goBack(snap)
+    local moved = false
+    for _, s in ipairs(snap) do
+        if s.o.selected ~= s.i or not visibleChain(s.o.bar) then moved = true end
+    end
+    if #snap == 0 or not moved then return false end
+    API:OpenTab(currentTab)
+    for _, s in ipairs(snap) do if s.o.selected ~= s.i then s.o:Select(s.i) end end
+    return true
+end
+
 local frameCount = 0
-local function exploreState(where, depth)
+-- outer: the controls the states around this one already have on their list. Only what this
+-- state added is tried here: trying them all again at the depth limit used up every sub-tab
+-- without opening it, so only each module's first page was ever tested.
+local function exploreState(where, depth, outer)
     local isSub = subtabButtons()
     local content, tabs = {}, {}
     for _, fr in ipairs(interactive()) do
-        if not mainTabs[label(fr)] then
+        if not mainTabs[label(fr)] and not (outer and outer[fr]) then
             if isSub[fr] then tabs[#tabs + 1] = fr else content[#content + 1] = fr end
         end
     end
     local list = content
     for _, fr in ipairs(tabs) do list[#list + 1] = fr end
-    local known = {}
+    local known = setmetatable({}, { __index = outer })
     for _, fr in ipairs(list) do known[fr] = true end
+    local here0 = whereNow()
     for _, fr in ipairs(list) do
+        protect(where .. " (back)", goBack, here0)
         if frameCount >= MAX_FRAMES then return end
         if not exercised[fr] and visibleChain(fr) then
             exercised[fr] = true
@@ -261,7 +312,7 @@ local function exploreState(where, depth)
                 end
                 if fresh then
                     local sub = where .. " > " .. label(fr)
-                    exploreState(sub, depth + 1)
+                    exploreState(sub, depth + 1, known)
                     protect("dump " .. sub, dump, sub)
                     for _, g in ipairs(interactive()) do known[g] = true end
                 end
@@ -284,6 +335,7 @@ local labels = {}
 protect("TabLabels", function() labels = ui.ns.UI:TabLabels() end)
 for _, t in ipairs(labels) do mainTabs[t] = true end
 for _, tab in ipairs(labels) do
+    currentTab = tab
     protect("open tab " .. tab, function() API:OpenTab(tab) end)
     protect("open tab settle", function() Server:Advance(1) end)
     drainServerErrors("open tab " .. tab)
@@ -301,8 +353,27 @@ for name, fn in pairs(ui.env.SlashCmdList) do
 end
 table.sort(cmds)
 local ranCmds = 0
+-- the words each command really knows, read from the file that defines it (cmd == "word")
+local SKIP_WORD = { leave = true, disband = true, reset = true, wipe = true, reload = true, forget = true }
+local wordsIn = {}
+local function wordsOf(fn)
+    local file = debug.getinfo(fn, "S").source:gsub("^@", "")
+    if not wordsIn[file] then
+        local out, had = {}, {}
+        local fh = io.open(file)
+        for w in (fh and fh:read("a") or ""):gmatch('[%w_]+ == "([%l][%w%-]+)"') do
+            if not had[w] and not SKIP_WORD[w] then had[w] = true; out[#out + 1] = w; out[#out + 1] = w .. " Test 5" end
+        end
+        if fh then fh:close() end
+        wordsIn[file] = out
+    end
+    return wordsIn[file]
+end
 for _, name in ipairs(cmds) do
-    for _, a in ipairs(ARGS) do
+    local args = {}
+    for _, a in ipairs(ARGS) do args[#args + 1] = a end
+    for _, a in ipairs(wordsOf(ui.env.SlashCmdList[name])) do args[#args + 1] = a end
+    for _, a in ipairs(args) do
         ranCmds = ranCmds + 1
         protect("/" .. name:lower() .. " " .. a:sub(1, 16), ui.env.SlashCmdList[name], a)
         protect("/" .. name:lower() .. " settle", function() Server:Advance(0.3) end)

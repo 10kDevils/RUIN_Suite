@@ -14,8 +14,9 @@ world, fix what's really broken, make the addons lighter, and check again.
   one and verified on the other's screen. Failed checks become `org-link` findings. Also runs in
   `tests/run.sh`.
 - **The explorer (`qa/explore.lua`):** clicks, hovers and types into every control on every
-  tab, sub-tab and dialog it opens (two levels deep). It also runs every slash command with
-  odd arguments, fires about 70 game events at every client and lets 2 hours of game time pass.
+  tab, sub-tab and dialog it opens (four levels deep, about 900 controls), and coming back
+  when a click leads to another page. Controls that run out of the window are findings. It also runs every slash command with
+  every word it knows and odd arguments, fires about 70 game events at every client and lets 2 hours of game time pass.
   It records Lua errors, endless loops (a watchdog), timer leaks, slow timers and bad saved
   data.
 - **The linter (`qa/lint.py`):** checks every page dump for overlapping or cut-off text,

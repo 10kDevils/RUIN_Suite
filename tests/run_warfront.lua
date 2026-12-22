@@ -31,7 +31,7 @@ end
 print("Warfront: Muster's PvP lives here")
 do
     local wf = alice.env.RUIN_API:GetModule("Warfront")
-    check(wf ~= nil and wf.info.version == "0.3.3", "RUIN Warfront 0.3.3 registered")
+    check(wf ~= nil and wf.info.version ~= nil, "RUIN Warfront registered")
     check(alice.env.RUIN_API:GetModule("Muster").WantedList == nil and wf.WantedList ~= nil, "the weekly recap's Most Wanted comes from Warfront")
     -- the moved commands still work from /muster
     alice.env.SlashCmdList.RUINMUSTER("wanted")

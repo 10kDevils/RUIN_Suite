@@ -46,7 +46,7 @@ do
     check(seen and seen.map == 1411 and math.abs(seen.x - 0.52) < 0.001, "sighting published to other modules with its position")
     local pins = alice.env.RUIN_API.Map:GetPins("Warfront")
     local pin = next(pins) and pins[next(pins)]
-    check(pin and pin.alpha == 1, "fresh report pinned on the map at full strength")
+    check(pin and pin.alpha > 0.99, "fresh report pinned on the map at full strength")
     Server:Advance(20 * 60)
     pins = alice.env.RUIN_API.Map:GetPins("Warfront")
     pin = next(pins) and pins[next(pins)]

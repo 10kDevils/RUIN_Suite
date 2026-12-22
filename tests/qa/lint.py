@@ -235,7 +235,7 @@ def lint_page(page, data):
             out.append(finding(page, "text-clipped", "medium",
                                f"wrapped text needs ~{lines} lines (~{round(h)}px) but its box is {round(r['h'])}px", r))
         for pat, why in BAD:
-            if pat.search(plain(text)):
+            if pat.search(plain(text).replace("%s %d %%", "")):        # (what the explorer types into boxes)
                 out.append(finding(page, "bad-text", "medium", why + ": " + plain(text)[:60], r))
                 break
         cc = bad_color_codes(text)
@@ -264,6 +264,11 @@ def lint_page(page, data):
             if ov <= 0:
                 continue
             small = min(ba[2] * ba[3], bb[2] * bb[3])
+            # where they cross, a dialog may be covering the one underneath
+            x0, y0 = max(ba[0], bb[0]), max(ba[1], bb[1])
+            cross = (x0, y0, min(ba[0] + ba[2], bb[0] + bb[2]) - x0, min(ba[1] + ba[3], bb[1] + bb[3]) - y0)
+            if occluded(regs, min(ia, ib), cross):
+                continue
             if small > 0 and ov / small > 0.35 and ov > 40:
                 ca, cb = ra.get("clip"), rb.get("clip")
                 # text from another window showing through a see-through panel (the pop-out chat's
