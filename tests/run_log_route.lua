@@ -57,6 +57,14 @@ do
     check(cdb.route == "log" and cdb.logRoute and #cdb.logRoute.steps == #steps, "starting it plans it and keeps the plan")
     local r = pf.LogRoute()
     check(r and r.steps == cdb.logRoute.steps, "while you follow it the steps stay as planned")
+    check(pf:GetRoute("log") == pf:GetRoute("log"), "asking for it again gives the same route, not a new copy (the arrow asks 20 times a second)")
+    -- following it must not pile up memory (it kept every copy: hundreds of MB in a long session)
+    collectgarbage(); collectgarbage()
+    local before = collectgarbage("count")
+    for _ = 1, 3000 do pf.PinInfo() end
+    collectgarbage(); collectgarbage()
+    local grew = collectgarbage("count") - before
+    check(grew < 50, ("following it for a while keeps memory level (%.0f KB more)"):format(grew))
     -- an empty log: nothing to start
     log = {}
     check(pf.PickerRoutes()[1] ~= "log", "with an empty log it isn't offered")

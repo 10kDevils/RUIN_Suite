@@ -38,6 +38,14 @@ do
     check(#spots > 0 and spots[1].map == 1429, "where its targets are: Kobold Camp Cleanup's vermin in Elwynn (" .. #spots .. " places)")
     local f = QB.Spot(2, "finish")
     check(f and f.map and f.x > 0 and f.x < 1, "where it's handed in, on a map")
+    -- places asked for are kept only up to a limit, and what's in use stays
+    do
+        local kept = QB.Spots(7, "objective")
+        for id in pairs(D.q) do QB.Spots(id, "objective"); QB.Spots(7, "objective") end
+        local held, limit = QB.SpotsHeld()
+        check(held > 0 and held < limit * 2 + 10000, ("the whole world's quest places aren't all kept (%d held)"):format(held))
+        check(QB.Spots(7, "objective") == kept, "a quest still being asked about keeps its places")
+    end
     -- a zone's quests for this character
     local zones = QB.Zones()
     check(#zones > 20, "zone routes for the world (" .. #zones .. " parts)")
