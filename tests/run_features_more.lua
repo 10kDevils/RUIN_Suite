@@ -364,7 +364,7 @@ do
     drive._scripts.OnUpdate(drive, 0.1)
     check(pinFrame.card:IsShown() and pinFrame.markerStyle == "emblem", "Reset brings the look back")
     ed:Hide()
-    -- long text: the tracker widens first, then grows taller, so all of it shows
+    -- long text: the tracker grows taller (up to four lines), then wider, then taller again, so all of it shows
     do
         local st = tr.step
         local realW, realH, realSize, realGW, realGH = st.SetWidth, st.GetStringHeight, tr.SetSize, tr.GetWidth, tr.GetHeight
@@ -379,7 +379,10 @@ do
         local curStep = alice.env.RUIN_PathfinderCharDB.step
         alice.env.RUIN_PathfinderCharDB.step = 1
         pf.UpdateTracker()
-        check(tr._sw and tr._sw > 320 and tr._sh == 66, "a longer step widens the tracker (" .. tostring(tr._sw) .. " x " .. tostring(tr._sh) .. ")")
+        check(tr._sh > 66 and tr._sw == 320, "a longer step makes the tracker taller, not wider (" .. tostring(tr._sw) .. " x " .. tostring(tr._sh) .. ")")
+        r.steps[1].text = string.rep("Four lines and a bit more. ", 9)
+        pf.UpdateTracker()
+        check(tr._sw > 320 and tr._sw < 640 and tr._sh <= 26 + 4 * 14 + 10, "it widens only when four lines aren't enough (" .. tostring(tr._sw) .. " x " .. tostring(tr._sh) .. ")")
         r.steps[1].text = string.rep("A very long step description. ", 30)
         pf.UpdateTracker()
         check(tr._sw == 640 and tr._sh > 66, "past the widest it grows taller, so nothing is cut off (" .. tostring(tr._sw) .. " x " .. tostring(tr._sh) .. ")")
