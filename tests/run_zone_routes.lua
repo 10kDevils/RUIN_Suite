@@ -32,7 +32,10 @@ do
     local seq, pos = {}, {}
     for i, s in ipairs(full and full.steps or {}) do seq[i] = s.act .. ":" .. (s.quest or ""); pos[seq[i]] = pos[seq[i]] or i end
     local function before(a, b) return pos[a] and pos[b] and pos[a] < pos[b] end
-    check(seq[1] == "accept:A Torn Map", "a quest from another zone that unlocks one comes first (" .. tostring(seq[1]) .. ")")
+    check(before("turnin:A Torn Map", "accept:Map to the Farm"), "a quest from another zone that unlocks one comes before it")
+    local nine
+    for i, s in ipairs(full and full.steps or {}) do if s.reach == 9 then nine = i end end
+    check(nine and nine < pos["accept:A Torn Map"] and pos["accept:Farm Chores"] < nine, "and, needing level 9 on a route from level 5, comes after a step that says so")
     check(before("turnin:Farm Chores", "accept:More Farm Chores"), "a follow-up waits for the round after its quest is handed in")
     check(not pos["accept:Daily Milk"], "repeatable quests are left out")
     check(pos["complete:Farm Chores"] and not pos["complete:Map to the Farm"], "quests with something to do get a do step")

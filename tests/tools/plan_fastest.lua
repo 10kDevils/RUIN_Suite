@@ -37,6 +37,7 @@ local QB = pf.QB
 local pns = alice.mns.RUIN_Pathfinder
 
 env.UnitFactionGroup = function() return "Alliance", "Alliance" end
+env.UnitLevel = function() return 60 end        -- the planner itself keeps quests to the character's level
 env.UnitClass = function() return "Warrior", "WARRIOR", 1 end
 -- zone (area) names: the game gives them in play (C_Map.GetAreaInfo); here, Classic's IDs
 -- plus WoW Forever's own zones, as their quests place them (Coming of Age is on Zephras
@@ -200,7 +201,8 @@ end
 local function newChar(L)
     -- done: quests turned in (or handled) so far on this character's way, across every route it took;
     -- skip: quests a visit couldn't finish and hand in (never offered again, but not done either)
-    return { L = L, xp = 0, done = {}, skip = {}, t = 0, zone = nil, area = nil, steps = {}, zones = {}, zoneList = {} }
+    -- sure: the level the route's start or a grinding step makes certain (the rest is estimated)
+    return { L = L, xp = 0, sure = L, done = {}, skip = {}, t = 0, zone = nil, area = nil, steps = {}, zones = {}, zoneList = {} }
 end
 local function copyChar(c)
     local n = newChar(c.L)
@@ -227,12 +229,21 @@ local function ready(qid, c, inSet)
     return true
 end
 
+-- one step of a route, with the level and time it's reached at
+local function addStep(c, s)
+    s.lv = math.min(60, math.floor(levelF(c) * 10 + 1e-6) / 10)      -- rounded down: 10.9 isn't 11 yet
+    s.t = math.floor(c.t / 60 + 0.5)                   -- minutes since the route's start
+    c.steps[#c.steps + 1] = s
+end
+local V = dofile(here .. "/plan_visit.lua")({ QB = QB, D = env.RUIN_QuestData, level = level, req = req, questXP = questXP,
+    objectiveCost = objectiveCost, xpToLevel = xpToLevel, levelF = levelF, gain = gain, addStep = addStep, RUN = RUN, PER_QUEST = PER_QUEST })
+
 -- the quests of a group worth doing now
 local function doable(cl, c)
     local list, inSet = {}, {}
     for _, q in ipairs(cl.quests) do
         local ql = level(q)
-        if not c.done[q] and not c.skip[q] and req(q) <= c.L + 1 and ql <= c.L + 3 and c.L - ql <= 6 then
+        if not c.done[q] and not c.skip[q] and req(q) <= c.L + 1 and ql <= c.L + 3 and c.L - ql <= 6 and not V.tooTough(c, q) then
             -- only quests that pay better than grinding (slow drops and long walks are left out)
             local s, kx = objectiveCost(q, c.L)
             local eff = (questXP(ql, c.L) + kx) / (PER_QUEST + s + 60) * 3600
@@ -244,7 +255,8 @@ local function doable(cl, c)
         for q in pairs(inSet) do if not ready(q, c, inSet) then inSet[q] = nil end end
     end
     for _, q in ipairs(cl.quests) do if inSet[q] then list[#list + 1] = q end end
-    return list
+    -- a quest a level above you counts only when the others here get you to it
+    return V.reach(c, list)
 end
 
 -- experience an hour from doing a group's quests now, and what goes into it
@@ -272,10 +284,12 @@ local function tripTo(cl, c)
     return (c.zone == nil or c.zone == cl.name) and (c.area == cl.area .. ":" .. cl.part and 0 or SAME_ZONE_HOP)
         or (c.land and c.land ~= cl.land) and SEA_TRIP or ZONE_TRIP
 end
+-- (which quests open on the way depends on how far into the level you are too)
+local function levelKey(c) return ("%d:%d:%d"):format(c.L, math.floor(c.xp / xpToLevel(c.L) * 10), c.sure or 0) end
 local function value(cl, c)
     local done = 0
     for _, q in ipairs(cl.quests) do if c.done[q] or c.skip[q] then done = done + 1 end end
-    local key = cl.name .. ":" .. cl.area .. ":" .. cl.part .. ":" .. c.L .. ":" .. done
+    local key = cl.name .. ":" .. cl.area .. ":" .. cl.part .. ":" .. levelKey(c) .. ":" .. done
     c.vcache = c.vcache or {}
     local hit = c.vcache[key]
     if not hit then
@@ -286,13 +300,6 @@ local function value(cl, c)
     if hit.xp == 0 then return 0 end
     local secs = hit.secs + tripTo(cl, c)
     return hit.xp / secs * 3600, hit.list, hit.xp, secs
-end
-
--- step texts
-local function addStep(c, s)
-    s.lv = math.floor(levelF(c) * 10 + 0.5) / 10
-    s.t = math.floor(c.t / 60 + 0.5)           -- minutes since the route's start
-    c.steps[#c.steps + 1] = s
 end
 
 -- do a group's quests, in Pathfinder's planned order
@@ -317,82 +324,13 @@ local function run(c, cl, list)
     end
     c.area = cl.area .. ":" .. cl.part
     if not c.zones[cl.name] then c.zones[cl.name] = true; c.zoneList[#c.zoneList + 1] = cl.name end
-    local steps = QB.ZoneRoute(list) or {}
-    -- Only what this visit can finish: a quest done earlier on the way (even in an
-    -- earlier route, or brought back as a prerequisite from another zone) isn't
-    -- offered again, and a quest the visit doesn't hand in isn't taken on (it
-    -- would sit in the log at the route's end).
-    do
-        local handIn = {}
-        for _, s in ipairs(steps) do if s.act == "turnin" and s.qid and not c.done[s.qid] then handIn[s.qid] = true end end
-        -- and a quest that waits on one of those dropped can't be taken either
-        local changed = true
-        while changed do
-            changed = false
-            for q in pairs(handIn) do
-                for _, p in ipairs(QB.Prereqs(q)) do
-                    if not c.done[p] and not handIn[p] then handIn[q] = nil; changed = true; break end
-                end
-            end
+    V.visit(c, cl.name, list, function(c)
+        if not c.leveled then return end
+        c.leveled = nil
+        if c.L % 2 == 0 and c.L >= 4 then
+            addStep(c, { act = "note", train = c.L, text = ("Level %d: visit your class trainer for new spells when you're next in town."):format(c.L) })
         end
-        local keepQ = function(q) return q and not c.done[q] and handIn[q] end
-        local kept = {}
-        for _, s in ipairs(steps) do
-            if s.act == "complete" and s.qids and #s.qids > 1 then
-                local ids, names = {}, {}
-                for _, q in ipairs(s.qids) do
-                    if keepQ(q) then ids[#ids + 1] = q; local i = QB.Quest(q); names[#names + 1] = i and i.name or ("Quest " .. q) end
-                end
-                if #ids > 0 then
-                    if #ids < #s.qids then
-                        s.qid, s.qids = ids[1], ids
-                        s.quest = (#names <= 2 and table.concat(names, " + ") or ("%s + %d more"):format(names[1], #names - 1)):sub(1, 60)
-                    end
-                    kept[#kept + 1] = s
-                end
-            elseif s.act == "accept" or s.act == "complete" or s.act == "turnin" then
-                if keepQ(s.qid) then kept[#kept + 1] = s end
-            else
-                kept[#kept + 1] = s
-            end
-        end
-        for _, q in ipairs(list) do if not handIn[q] and not c.done[q] then c.skip[q] = true end end
-        steps = kept
-    end
-    local xpOf, timeOf = {}, {}
-    for _, q in ipairs(list) do
-        local s, kx = objectiveCost(q, c.L)
-        timeOf[q], xpOf[q] = s, kx
-    end
-    local tasks = QB.Planner.build(list, nil, nil)
-    local _, yards = QB.Plan(list, nil)
-    local walkPer = (yards or 0) / RUN / math.max(1, #steps)
-    for _, s in ipairs(steps) do
-        c.t = c.t + walkPer + 10
-        local qids = s.qids or { s.qid }
-        if s.act == "complete" then
-            for _, q in ipairs(qids) do
-                if timeOf[q] then c.t = c.t + timeOf[q]; gain(c, xpOf[q] or 0); timeOf[q] = nil end
-            end
-        elseif s.act == "turnin" and s.qid and not c.done[s.qid] then
-            c.t = c.t + PER_QUEST * 0.5
-            gain(c, questXP(level(s.qid), c.L))
-            c.done[s.qid] = true
-        elseif s.act == "accept" then
-            c.t = c.t + PER_QUEST * 0.5
-        end
-        if s.qid and (s.act == "accept" or s.act == "turnin" or s.act == "complete") and not s.zone then s.zone = cl.name end
-        addStep(c, s)
-        if c.leveled then
-            c.leveled = nil
-            if c.L % 2 == 0 and c.L >= 4 then
-                addStep(c, { act = "note", train = c.L, text = ("Level %d: visit your class trainer for new spells when you're next in town."):format(c.L) })
-            end
-        end
-    end
-    -- quests in a prerequisite chain from elsewhere count as done once they're in the steps,
-    -- and every quest this visit took on is handled (one with no hand-in step won't be offered again)
-    for _, s in ipairs(steps) do if s.act == "turnin" and s.qid then c.done[s.qid] = true end end
+    end)
 end
 
 ---------------------------------------------------------------------------
@@ -422,6 +360,7 @@ local function grindTo(c, T, zone, why)
     c.t = c.t + need / grindRate(c.L) * 3600
     local from = c.L
     gain(c, need)
+    c.sure = math.max(c.sure or 1, math.floor(levelF(c) + 1e-6))      -- the step says to kill until then
     -- one step for one stretch of grinding in one place
     local last = c.steps[#c.steps]
     if last and last.grind and last.zone == zone then
@@ -443,7 +382,7 @@ local function unlockAt(cl, c, few)
     local opens = {}
     for _, q in ipairs(cl.quests) do
         if not c.done[q] and not c.skip[q] and ready(q, c) then
-            local need = math.max(req(q) - 1, level(q) - 3)
+            local need = math.max(req(q), level(q) - 3)
             if need > levelF(c) then opens[#opens + 1] = need end
         end
     end
@@ -462,10 +401,10 @@ local DUNGEON_LAND = { ["Ragefire Chasm"] = "K", ["Wailing Caverns"] = "K", ["Bl
     ["Razorfen Downs"] = "K", ["Zul'Farrak"] = "K", ["Maraudon"] = "K", ["Dire Maul"] = "K" }
 local function dungeonQuests(d, c)
     local list, set = {}, {}
-    for _, e in ipairs(QB.DungeonQuests(d) or {}) do
+    for _, e in ipairs(QB.OneOfEach(QB.DungeonQuests(d) or {})) do
         local q = e.id
         local ql = level(q)
-        if allianceQuest(q) and not c.done[q] and not c.skip[q] and req(q) <= c.L + 1 and ql <= c.L + 4 and c.L - ql <= 5 then
+        if allianceQuest(q) and not c.done[q] and not c.skip[q] and V.high(c, q) and not V.tooTough(c, q) and ql <= c.L + 4 and c.L - ql <= 5 then
             list[#list + 1] = e; set[q] = true
         end
     end
@@ -546,7 +485,7 @@ for _, d in ipairs(pns.DungeonQuestIndex or {}) do if not d.raid then dungeons[#
 
 local SEA_STAY = 0.75          -- a zone across the sea is worth this much of its rate (the trip breaks the flow)
 local BACK_AGAIN = 0.75        -- a zone you already left, for fewer than a dozen quests
-local BRIDGE = 2.0             -- grind up to this many levels where you are to open the next quests here
+local BRIDGE = 0.3             -- grind up to this many levels where you are to open the next quests here
 local c = newChar(START_LEVEL)
 local guard = 0
 while c.L < 60 and guard < 500 do
@@ -585,7 +524,7 @@ while c.L < 60 and guard < 500 do
         if T and T - levelF(c) <= BRIDGE then
             local c2 = copyChar(c)
             local gx = xpTo(c2, T)
-            gain(c2, gx); c2.zone, c2.area, c2.land = c.zone, c.area, c.land
+            gain(c2, gx); c2.sure = math.floor(levelF(c2) + 1e-6); c2.zone, c2.area, c2.land = c.zone, c.area, c.land
             local qv, qx, qs = 0, 0, 0
             for _, cl in ipairs(cls) do
                 if cl.name == c.zone then
@@ -687,6 +626,28 @@ end
 ---------------------------------------------------------------------------
 local function q(s) return ("%q"):format(s) end
 local src = io.open(PF .. "/Routes.lua"):read("*a")
+-- the ids that go away: a character on one of them carries on with the route for the same level
+do
+    local now, gone = {}, {}
+    for _, r in ipairs(routes) do now[r.id] = true end
+    for lv in src:gmatch('\n        id = "fast_a_(%d+)"') do gone["fast_a_" .. lv] = tonumber(lv) end
+    for lv in src:gmatch('\n    fast_a_(%d+) = "') do gone["fast_a_" .. lv] = tonumber(lv) end      -- gone before
+    src = src:gsub('\n    fast_a_%d+ = "[%w_]+",', "")
+    local rows = {}
+    for id, lv in pairs(gone) do
+        if not now[id] then
+            local to = routes[1].id
+            for _, r in ipairs(routes) do if r.startLevel <= lv then to = r.id end end
+            rows[#rows + 1] = ("\n    %s = %q,"):format(id, to)
+            io.stderr:write(("route id gone: %s -> %s\n"):format(id, to))
+        end
+    end
+    table.sort(rows)
+    local open = "ns.RouteAliases = {"
+    local _, e = src:find(open, 1, true)
+    assert(e, "Routes.lua: no RouteAliases")
+    src = src:sub(1, e) .. table.concat(rows) .. src:sub(e + 1)
+end
 -- drop the old fastest routes (each starts at "\n    {\n        id = \"fast_" and ends at its "\n    },")
 while true do
     local s = src:find('\n    {\n        id = "fast_', 1, true)
@@ -706,6 +667,7 @@ for _, r in ipairs(routes) do
         q(r.id), q(r.title), q(r.zones[1] or ""), q(r.startLevel .. "-" .. r.endLevel)))
     w(("        startLevel = %d, endLevel = %d, minutes = %d, xph = %d, zones = { %s }, next = { %s },"):format(
         r.startLevel, r.endLevel, r.minutes, r.xph, table.concat(zs, ", "), table.concat(nx, ", ")))
+    w(("        built = %d,"):format(V.stamp(r.steps)))
     w("        steps = {")
     for _, s in ipairs(r.steps) do
         local parts = { "act = " .. q(s.act) }
