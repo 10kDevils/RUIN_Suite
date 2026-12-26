@@ -21,15 +21,15 @@ MEDIA = os.environ.get("RUIN_MEDIA") or os.path.join(HERE, "..", "..", "RUIN_Cor
 SS = 4          # supersampling
 
 COLORS = {
-    "Guild":      (1.00, 0.74, 0.22),
-    "Finder":     (0.96, 0.18, 0.52),
-    "Muster":     (0.98, 0.36, 0.05),
-    "Pathfinder": (0.22, 0.70, 0.12),
-    "Codex":      (0.56, 0.22, 0.98),
-    "Exchange":   (0.95, 0.64, 0.03),
-    "Settings":   (0.12, 0.74, 0.95),
-    "Planner":    (0.18, 0.60, 0.90),
-    "Warfront":   (0.90, 0.05, 0.17),
+    "Guild":      (0.95, 0.73, 0.30),
+    "Finder":     (0.89, 0.25, 0.53),
+    "Muster":     (0.92, 0.37, 0.11),
+    "Pathfinder": (0.27, 0.65, 0.18),
+    "Codex":      (0.55, 0.27, 0.91),
+    "Exchange":   (0.90, 0.62, 0.10),
+    "Settings":   (0.23, 0.73, 0.90),
+    "Planner":    (0.27, 0.61, 0.84),
+    "Warfront":   (0.84, 0.09, 0.20),
 }
 
 
