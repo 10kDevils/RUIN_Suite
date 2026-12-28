@@ -67,6 +67,15 @@ Server:Advance(3)
 for _, m in ipairs(copy(evan).members) do if m.rank == 0 then gm = (gm and gm .. "," or "") .. m.name end end
 check(gm == "Sova Light", "a stranger's change can't crown or remove a guild master (" .. tostring(gm) .. ")")
 
+print("Leaders who are away")
+big[1].online, big[1].lastOnline = false, { 0, 0, 9, 0 }
+sova.env.C_GuildInfo.GuildRoster()
+Server:Advance(400)
+local away = false
+for _, c in ipairs({ sova, evan }) do for _, line in ipairs(c.chat) do if tostring(line):find("has been away", 1, true) then away = true end end end
+check(sova.ns.roster[sova.ns.NormalizeName("Sova Light")].lastOnline and not away, "nobody's absence is announced in chat")
+big[1].online, big[1].lastOnline = true, nil
+
 print("Your own characters")
 sova.ns.db.ownRoster = nil
 local k = evan.ns.Org:Get()
