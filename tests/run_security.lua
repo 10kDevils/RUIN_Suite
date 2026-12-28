@@ -343,7 +343,10 @@ do
     send(mal, "GCHAT", { a = "Alice Ash", g = G.alice, gu = "Ashen Order", t = "FAKE from the admin", c = "WARRIOR" }, "ORG")
     Server:Advance(2)
     local l2 = chatLine(eve, "FAKE from the admin")
-    check(l2 and l2:find("(via Mal Mischief)", 1, true), "a relayed line always says who relayed it")
+    check(l2 and not l2:find("(via", 1, true), "a relayed line shows without who relayed it")
+    local kept
+    for _, h in ipairs(eve.ns.Chat.history) do if h.text == "FAKE from the admin" then kept = h.via end end
+    check(kept and kept:find("Mal Mischief", 1, true), "but the chat history keeps who did")
     -- officer chat: verified only when the author sent it
     Server:GuildSay("Ashen Order", { name = "Olga Oak", guid = G.olga }, "officer line from Olga", true)
     Server:Advance(3)

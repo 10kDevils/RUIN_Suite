@@ -117,7 +117,7 @@ print("Unified guild chat")
 ---------------------------------------------------------------------------
 Server:GuildSay("Ashen Order", { name = "Alice Ash", guid = alice.guid }, "hello from ashen")
 Server:Advance(3)
-check(chatHas(cara, "[RUIN·Ashen Order]") and chatHas(cara, "hello from ashen"), "Briar sees Alice's line")
+check(chatHas(cara, "[Ashen Order]") and chatHas(cara, "hello from ashen"), "Briar sees Alice's line")
 check(chatCount(eve, "hello from ashen") == 1, "Eve sees it exactly once")
 check(not chatHas(bob, "hello from ashen"), "Bob (same guild) gets no duplicate")
 
@@ -139,7 +139,7 @@ print("Cross-guild officer chat")
 Server:Advance(30)  -- let attestation go out
 Server:GuildSay("Briar Fang", { name = "Dan Dusk", guid = dan.guid }, "officer plans", true)
 Server:Advance(3)
-check(chatHas(alice, "[RUIN Officer·Briar]") and chatHas(alice, "officer plans"), "Alice (officer) sees Briar officer line")
+check(chatHas(alice, "[Officer·Briar]") and chatHas(alice, "officer plans"), "Alice (officer) sees Briar officer line")
 check(not chatHas(alice, "(unverified)"), "line is verified by attestation")
 check(not chatHas(bob, "officer plans"), "Bob (member) does not")
 
