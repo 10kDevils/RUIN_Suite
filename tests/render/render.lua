@@ -433,6 +433,16 @@ alice.ns.UI:ResetTabOrder()
 API:OpenTab("Guild"); sub("Guild", "Roster")
 for _, fr in ipairs(alice.frames) do if fr.e and fr.e.name == "Shade" and fr._scripts.OnMouseUp then fr._scripts.OnMouseUp(fr) end end
 write("guild--roster-selected")
+-- Kick + letter's window on its own
+do
+    local mainFrame, e = alice.env.RUIN_MainFrame, nil
+    for _, m in ipairs(alice.ns.OrgRoster:Members()) do if m.own and m.rank > 1 then e = m end end
+    alice.env.CanGuildRemove = function() return true end
+    alice.ns.GuildUI.RefreshRoster(); write("guild--roster-officer")
+    if mainFrame then mainFrame:Hide() end
+    if e and alice.ns.OffGuild.Open(e) then write("guild--kick-letter"); alice.ns.OffGuild.Close() end
+    if mainFrame then mainFrame:Show() end
+end
 -- the What's new letter on its own (the main window hidden so the shot crops to it)
 do
     local mainFrame = alice.env.RUIN_MainFrame
