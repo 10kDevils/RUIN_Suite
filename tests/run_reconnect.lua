@@ -75,6 +75,32 @@ mia = login("Mia Moss", G.mia, nil, nil, xdb, OLD)
 Server:Advance(900)
 check(mia.ns.Org:Rev() < evan.ns.Org:Rev(), "someone no longer on the guild's roster isn't sent the new key")
 
+print("A member who never had the org key, and no guild master online")
+local RANK6 = "Player-1-0000F006"
+table.insert(Server.guilds["Big Guild"], { name = "Asta Ash", rank = 6, guid = RANK6 })
+local zed = login("Zed Zane", "Player-1-00000008", "Big Guild", 8, nil, OLD)
+table.insert(Server.guilds["Big Guild"], { name = "Zed Zane", rank = 8, guid = "Player-1-00000008" })
+Server:Advance(120)
+check(zed.ns.Org:Get() == nil, "has no key")
+Server:Logout(evan)
+local asta = login("Asta Ash", RANK6, "Big Guild", 6, evan.ns.db)      -- the admin's low-ranked character
+Server:Advance(90)
+local d = zed.env.RUIN_ConfirmDialog
+check(zed.ns.Org:Get() == nil and d and d.onAccept, "is asked, not signed up without a word")
+local offers = 0
+Server.tap = function(c, _, text, ct) if c == asta and ct == "WHISPER" and text:find("FULLKEY", 1, true) then offers = offers + 1 end end
+Server:Advance(600)
+Server.tap = nil
+check(offers == 0, "and only once")
+if d and d.onAccept then d.onAccept() end
+Server:Advance(90)
+check(zed.ns.Org:Rev() == asta.ns.Org:Rev() and not zed.ns.Org:HasOfficerPart(), "gets the member key on a yes")
+check(zed.ns.Org:DataKey() ~= nil and connected(asta, zed), "and is connected")
+Server:Logout(asta)
+evan = login("Evan Ash", G.evan, "Small Guild", 0, asta.ns.db)
+Server:Advance(200)
+check(connected(evan, zed), "also with the other guild")
+
 print("A channel the game isn't ready to send on")
 local real, fails = evan.env.C_ChatInfo.SendAddonMessage, 0
 evan.env.C_ChatInfo.SendAddonMessage = function(p, t, ct, tg) if ct == "CHANNEL" and fails < 2 then fails = fails + 1; return 7 end return real(p, t, ct, tg) end
