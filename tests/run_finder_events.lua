@@ -9,6 +9,7 @@ do
     local now = alice.env.GetServerTime()
     local when = os.date("%Y-%m-%d %H:%M", now + 5 * 86400)
     local dun = amu:Create("Deadmines run", when, { kind = "Dungeon" })
+    Server:Advance(1)       -- Muster ids hold the second plus two random digits: two in one second can clash
     local soon = os.date("%Y-%m-%d %H:%M", now + 3600 * 5)
     local lvl = amu:Create("Questing night", soon, { kind = "Leveling" })
     -- (wait for both to reach Eve: other traffic can hold them up a while)
