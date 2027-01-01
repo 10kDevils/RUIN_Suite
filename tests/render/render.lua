@@ -55,6 +55,7 @@ try("muster", function()
     local ev = mu:Create("Molten Core", os.date("%Y-%m-%d %H:%M", os.time() + 3 * 3600),
         { kind = "Raid", desc = "Bring fire resist", size = "40", need = { 5, 10, 25 }, weekly = true, rally = true })
     mu:Create("Scarlet run", os.date("%Y-%m-%d %H:%M", os.time() + 5 * 3600), { kind = "Dungeon", size = "5", need = { 1, 1, 3 } })
+    mu:Create("Test Event Sign Up If You See It Leveling Groups Welcome", os.date("%Y-%m-%d %H:%M", os.time() + 30 * 3600), { kind = "Raid", size = "40", need = { 5, 10, 25 } })
     mu:Create("Tarren Mill push", os.date("%Y-%m-%d %H:%M", os.time() + 26 * 3600), { kind = "PvP" })
     Server:Advance(3)
     cara.env.RUIN_API:GetModule("Muster"):SignUp(ev.id, "T")
