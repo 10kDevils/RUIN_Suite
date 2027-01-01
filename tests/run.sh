@@ -9,7 +9,7 @@ if [ -z "$LUA" ] && ! command -v lua5.1 >/dev/null 2>&1 && command -v texlua >/d
 fi
 LUA="${LUA:-lua5.1}"
 status=0
-for t in run.lua run_modules.lua run_features.lua run_security.lua run_rosters.lua run_off_guild.lua qa/sim_org.lua qa/sim_org_live.lua; do
+for t in run.lua run_modules.lua run_features.lua run_security.lua run_rosters.lua run_off_guild.lua run_reconnect.lua qa/sim_org.lua qa/sim_org_live.lua; do
   echo "== $t"
   # the live org runs encrypted and with WoW Forever's names (UnitName gives only
   # the first word), as real orgs do
