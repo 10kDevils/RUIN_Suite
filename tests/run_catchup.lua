@@ -51,33 +51,39 @@ do
     errorsSoFar("asks")
 end
 
+-- A message can wait behind RUIN's regular ones (one a second goes out, up to
+-- ten seconds when several meet): wait until it's there, up to 30 s.
+local function await(fn)
+    for _ = 1, 30 do Server:Advance(1); if fn() then return end end
+end
+
 print("Muster: a deleted event stays deleted, a withdrawn sign-up stays withdrawn")
 do
     local MA, MC = alice.env.RUIN_API:GetModule("Muster"), cara.env.RUIN_API:GetModule("Muster")
     local da, dc = alice.env.RUIN_MusterDB, cara.env.RUIN_MusterDB
     local when = alice.env.date("%Y-%m-%d %H:%M", now() + 86400)
     local ev = MA:Create("Ghost Raid", when, { kind = "Raid", calendar = false })
-    Server:Advance(5)
+    await(function() return dc.events[ev.id] end)
     check(ev and dc.events[ev.id], "Cara has the event")
     MC:SignUp(ev.id, "H")
-    Server:Advance(5)
     local cg = cara.env.RUIN_API:GetPlayerGUID()
+    await(function() return da.events[ev.id].signups[cg] end)
     check(da.events[ev.id].signups[cg], "and signed up")
     -- an officer's older copy, from before she withdrew
     local old = alice.ns.DeepCopy(da.events[ev.id])
     Server:Advance(5)
     MC:SignUp(ev.id, nil)
-    Server:Advance(5)
+    await(function() return not da.events[ev.id].signups[cg] end)
     check(not da.events[ev.id].signups[cg], "Cara withdraws")
     MA:Send("EVENT", old, "ORG")
     Server:Advance(5)
     check(not dc.events[ev.id].signups[cg], "an older copy of the event doesn't sign her up again")
     MC:SignUp(ev.id, "M")
-    Server:Advance(5)
+    await(function() return da.events[ev.id].signups[cg] end)
     check(da.events[ev.id].signups[cg] and da.events[ev.id].signups[cg].role == "M", "she can sign up again")
     -- deleted while someone was away
     MA:Delete(ev.id)
-    Server:Advance(5)
+    await(function() return not dc.events[ev.id] end)
     check(not dc.events[ev.id], "Alice deletes the event")
     MC:Send("EVENT", old, "ORG")          -- Cara's stand-in for an officer who missed it
     MA:Send("EVENT", old, "ORG")
@@ -130,11 +136,11 @@ do
     alice.env.RUIN_WarfrontDB.practice, cara.env.RUIN_WarfrontDB.practice = false, false
     local da, dc = alice.env.RUIN_WarfrontDB, cara.env.RUIN_WarfrontDB
     local b = WC.Bounties.Post("Comebackkid", "Player", "5g")
-    Server:Advance(5)
+    await(function() return da.bounties[b.id] end)
     check(b and da.bounties[b.id], "Cara's bounty reaches Alice")
     local copy = alice.ns.DeepCopy(b)
     WA.Bounties.Remove(b.id)
-    Server:Advance(5)
+    await(function() return not da.bounties[b.id] and not dc.bounties[b.id] end)
     check(not da.bounties[b.id] and not dc.bounties[b.id], "Alice (an officer) takes it down")
     dc.bountiesGone = {}
     dc.bounties[b.id] = copy              -- as if Cara had been offline

@@ -244,7 +244,8 @@ function Server:NewClient(opts)
     end
     env.C_GuildInfo = { GuildRoster = function() schedule(Server.time + 0.1, function() fire(c, "GUILD_ROSTER_UPDATE") end) end }
     env.GetGuildRosterLastOnline = function(i) local m = roster()[i]; if m and m.lastOnline then return unpack(m.lastOnline) end end
-    env.SendChatMessage = function(text, chatType)
+    -- as in WoW Forever: only in C_ChatInfo, the old global is gone
+    env.C_ChatInfo.SendChatMessage = function(text, chatType)
         c.sentChat = c.sentChat or {}
         table.insert(c.sentChat, { text, chatType })
         if (chatType == "PARTY" or chatType == "INSTANCE_CHAT") and c.partyOf then
